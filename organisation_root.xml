@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<organisation xmlns="http://cpee.org/ns/organisation/1.0">
+  <units>
+    <unit id="A">
+      <relation unit="C"/>
+      <permissions/>
+    </unit>
+    <unit id="B">
+      <relation unit="J"/>
+      <permissions/>
+    </unit>
+    <unit id="J">
+      <relation unit="A"/>
+      <permissions/>
+    </unit>
+    <unit id="C">
+      <relation unit="B"/>
+      <permissions/>
+    </unit>
+    <unit id="D">
+      <relation unit="C"/>
+      <permissions/>
+    </unit>
+    <unit id="E">
+      <relation unit="D"/>
+      <permissions/>
+    </unit>
+    <unit id="F">
+      <relation unit="J"/>
+      <relation unit="G"/>
+      <permissions/>
+    </unit>
+    <unit id="G">
+      <relation unit="H"/>
+      <permissions/>
+    </unit>
+    <unit id="H">
+      <relation unit="F"/>
+      <permissions/>
+    </unit>
+    <unit id="X">
+      <permissions/>
+    </unit>
+    <unit id="S">
+      <permissions/>
+    </unit>
+    <unit id="T">
+      <relation unit="S"/>
+      <permissions/>
+    </unit>
+  </units>
+  <roles/>
+  <users/>
+</organisation>
+<!--
+  * Schleifenfrei
+  * keine Rollen ohne Aktoren (transitiv)
+  * keine Aktoren ohne Rollen (transitiv)
+-->

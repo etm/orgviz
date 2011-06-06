@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<organisation xmlns="http://cpee.org/ns/organisation/1.0">
+  <units>
+    <unit id="A">
+      <relation unit="C"/>
+      <permissions/>
+    </unit>
+    <unit id="B">
+      <relation unit="J"/>
+      <permissions/>
+    </unit>
+    <unit id="J">
+      <relation unit="A"/>
+      <relation unit="X"/>
+      <permissions/>
+    </unit>
+    <unit id="C">
+      <relation unit="B"/>
+      <permissions/>
+    </unit>
+    <unit id="X">
+      <relation unit="Y"/>
+      <permissions/>
+    </unit>
+    <unit id="Y">
+      <relation unit="B"/>
+      <permissions/>
+    </unit>
+  </units>
+  <roles/>
+  <users/>
+</organisation>

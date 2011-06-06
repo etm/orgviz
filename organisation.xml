@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<organisation xmlns="http://cpee.org/ns/organisation/1.0">
+  <units>
+    <unit id="WebBank">
+      <permissions/>
+    </unit>
+    <unit id="Marketing">
+      <relation unit="WebBank"/>
+      <permissions/>
+    </unit>
+    <unit id="Accounting">
+      <relation unit="WebBank"/>
+      <permissions/>
+    </unit>
+  </units>
+  <roles>
+    <role id="Secretary">
+      <relation unit="Marketing"/>
+      <relation unit="Accounting"/>
+      <permissions/>
+    </role>
+    <role id="JA">
+      <relation unit="Accounting"/>
+      <permissions/>
+    </role>
+    <role id="Analyst">
+      <relation unit="Marketing"/>
+      <permissions/>
+    </role>
+    <role id="SA">
+      <relation unit="Accounting"/>
+      <permissions/>
+    </role>
+  </roles>
+  <users>
+    <user id="Black">
+      <relation role="Secretary"/>
+      <relation unit="Accounting"/>
+    </user>
+    <user id="Jones">
+      <relation unit="Accounting"/>
+      <relation role="SA"/>
+    </user>
+    <user id="Red">
+      <relation unit="Accounting"/>
+      <relation role="JA"/>
+    </user>
+    <user id="Green">
+      <relation unit="Accounting"/>
+      <relation role="JA"/>
+      <relation role="SA"/>
+    </user>
+    <user id="Smith">
+      <relation unit="Marketing"/>
+      <relation role="Analyst"/>
+    </user>
+    <user id="Sharp">
+      <relation unit="Marketing"/>
+      <relation role="Analyst"/>
+    </user>
+    <user id="Moss">
+      <relation unit="Marketing"/>
+      <relation role="Secretary"/>
+    </user>
+  </users>
+</organisation>
+<!--
+  * Schleifenfrei
+  * keine Rollen ohne Aktoren (transitiv)
+  * keine Aktoren ohne Rollen (transitiv)
+-->

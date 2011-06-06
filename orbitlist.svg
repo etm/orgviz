@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <defs>
+    <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
+      <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
+    </filter>
+    <style type="text/css"><![CDATA[
+      .ou {
+        fill: #729fcf;
+        stroke: #204a87;
+        stroke-width:1.5;
+      }
+      text {
+        font-size:10px;
+        font-style:normal;
+        font-variant:normal;
+        font-weight:normal;
+        font-stretch:normal;
+        line-height:100%;
+        letter-spacing:0px;
+        word-spacing:0px;
+        writing-mode:lr-tb;
+        text-anchor:start;
+        fill:#000000;
+        fill-opacity:1;
+        stroke:none;
+        font-family:Arial;
+      }
+      .btext {
+        fill: #ffffff;
+        stroke: #ffffff;
+        stroke-opacity: 1;
+        stroke-width: 2.5;
+      }
+      .text {
+        fill: #000000;
+        stroke: #000000;
+        stroke-opacity: 1;
+        stroke-width: 0.5;
+      }
+      .left {
+        text-align: end;
+        text-anchor: end;
+      }
+      .right {
+        text-align: start;
+        text-anchor: start;
+      }
+      .center {
+        text-align: center;
+      }
+      .orbit {
+        fill: none;
+        stroke: black;
+        stroke-width:1;
+        stroke-opacity:0.1;
+      }
+      .ouconnect {
+        fill:none;
+        stroke: #204a87;
+        stroke-width:1;
+      }
+    ]]></style>
+    <script type="text/javascript"><![CDATA[
+    ]]></script>
+  </defs>
+  <rect class='ou' fill-opacity='0.332225913621262' x="60" y="10" width="62.364" height="40"/>
+  <text x='63' y='30.0' class='center btext'>WebBank</text>
+  <text x='63' y='30.0' class='center'>WebBank</text>
+  <rect class='ou' fill-opacity='0.332225913621262' x="60" y="60" width="62.364" height="40"/>
+  <text x='63' y='80.0' class='center btext'>Marketing</text>
+  <text x='63' y='80.0' class='center'>Marketing</text>
+  <rect class='ou' fill-opacity='100.0' x="60" y="110" width="62.364" height="40"/>
+  <text x='63' y='130.0' class='center btext'>Accounting</text>
+  <text x='63' y='130.0' class='center'>Accounting</text>
+  <path class='ouconnect' d="M 60 80 h -10 a 10 10 0 0 1 -10 -10 V 40 a 10 10 0 0 1 10 -10 h 10 "/>
+  <path class='ouconnect' d="M 60 130 h -17 a 10 10 0 0 1 -10 -10 V 40 a 10 10 0 0 1 10 -10 h 17 "/>
+</svg>

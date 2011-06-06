@@ -1,0 +1,86 @@
+require "prawn"
+$pdoc = Prawn::Document.new
+
+class SVG
+  def initialize
+    @res = ''
+    @css = ''
+    @defs = ''
+    @js = ''
+    @svg = File.read(File.expand_path(File.dirname(__FILE__) + '/svg.template'))
+  end
+  def add_css(name,content)
+    @css << " " * 6 << name << " {\n" << content.gsub(/^\s*/, ' ' * 8) << " " * 6 << "}\n"
+  end
+
+  def dump
+    (@svg % [@css,@js,@defs,@res]).gsub(/\n+/,"\n")
+  end  
+
+  def add_path(d,cls=nil)
+    @res << "  <path class='#{cls}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
+  end
+  def add_circle(cx,cy,radius,cls=nil)
+    @res << "  <circle class='#{cls}' cx=\"#{cx}\" cy=\"#{cy}\" r=\"#{radius}\"/>\n"
+  end
+  def add_rectangle(lx,ly,opacity,lwidth,lheight, cls=nil)
+     @res << "  <rect class='#{cls}' fill-opacity='#{opacity}' x=\"#{lx}\" y=\"#{ly}\" width=\"#{lwidth}\" height=\"#{lheight}\"/>\n"
+  end
+  def add_text(x,y,options={})
+    options[:cls] ||= nil
+    options[:transform] ||= nil
+    opts = []
+    opts << (options[:transform] ? "transform='#{options[:transform]}'" : nil)
+    opts << (options[:cls] ? "class='#{options[:cls]}'" : nil)
+    opts.compact!
+    @res << "  <text x='#{x}' y='#{y}' #{opts.join(" ")}>"
+    @res << yield.to_s.strip
+    @res << "</text>\n"
+  end
+
+  def add_orbit(center_x,center_y,angle1,angle2,radius,oradius,cls=nil)
+    x1,y1 = SVG::circle_point(center_x,center_y,radius,angle1)
+    x2,y2 = SVG::circle_point(center_x,center_y,radius,angle2)
+
+    bogerl = 10
+    sect = (bogerl / (2.0 * (radius+oradius) * Math::PI)) * 360 
+    #sect = 0
+
+    ovx1,ovy1 = SVG::circle_point(center_x,center_y,radius+oradius-bogerl,angle1)
+    obx1 = center_x + Math.cos(SVG::degrees_to_rad(angle1 - sect)) * (radius+oradius)
+    oby1 = center_y - Math.sin(SVG::degrees_to_rad(angle1 - sect)) * (radius+oradius)
+
+    ovx2,ovy2 = SVG::circle_point(center_x,center_y,radius+oradius-bogerl,angle2)
+    obx2 = center_x + Math.cos(SVG::degrees_to_rad(angle2 + sect)) * (radius+oradius)
+    oby2 = center_y - Math.sin(SVG::degrees_to_rad(angle2 + sect)) * (radius+oradius)
+
+    if angle1 - angle2 >= 180
+      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 1 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",cls)
+    else  
+      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 0 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",cls)
+    end  
+  end
+  
+  def add_rectorbit(lx1,ly1,lx2,ly2,b,lheight,lwidth,cls=nil)
+    bogerl = 10
+    add_path("M #{lx1} #{ly1+(lheight/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(ly2+(lheight/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
+  end
+  
+  def self.width_of(str)
+    $pdoc.width_of(str)
+  end  
+  def self.height_of(str)
+    $pdoc.height_of(str)
+  end  
+  def self.circle_line_from(cx, cy, r, angle)
+    ["M", cx, cy, "L"] + self::circle_point(cx, cy, r, angle)
+  end
+  def self.circle_point(cx, cy, r, angle)
+    x1 = cx + r * Math.cos(self::degrees_to_rad(angle))
+    y1 = cy - r * Math.sin(self::degrees_to_rad(angle))
+    [x1, y1]
+  end
+  def self.degrees_to_rad(d)
+    d * Math::PI / 180
+  end 
+end
