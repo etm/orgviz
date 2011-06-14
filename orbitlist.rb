@@ -48,6 +48,8 @@ end
 
 ### Zeichnen
 s = SVG.new
+s.add_radialGradient("gradgray_radial", 'white', 'black')
+
 s.add_css '.ou', <<-end
   fill: #729fcf;
 	stroke: #204a87;
@@ -73,7 +75,7 @@ s.add_css '.btext', <<-end
 	fill: #ffffff;
 	stroke: #ffffff;
 	stroke-opacity: 1;
-	stroke-width: 2.5;
+	stroke-width: 1.5;
 end
 s.add_css '.text', <<-end
 	fill: #000000;
@@ -106,7 +108,34 @@ s.add_css '.ouconnect', <<-end
 	stroke: #204a87;
 	stroke-width:1;
 end
-
+s.add_css '.user', <<-end
+  fill: url(#gradgray_radial);
+	stroke: #000000;
+	stroke-width:1;
+end
+s.add_css '.usernumber', <<-end
+  font-size:5px;
+	font-style:normal;
+	font-variant:normal;
+	font-weight:normal;
+	font-stretch:normal;
+	line-height:100%;
+	letter-spacing:0px;
+	word-spacing:0px;
+	writing-mode:lr-tb;
+	text-anchor:start;
+	fill:#ffffff;
+	fill-opacity:1;
+	stroke:none;
+	font-family:Arial;
+end
+s.add_css '.busernumber', <<-end
+  font-size:5px;
+	fill: #000000;
+	stroke: #000000;
+	stroke-opacity: 1;
+	stroke-width: 1;
+end
 
 ind=0
 cls='center'
@@ -114,6 +143,8 @@ textposy=0
 gw.nodes.each do |n|
 	textposy=ly[ind].to_s.to_i + 0.5*n.lheight
 	s.add_rectangle(maxx,ly[ind],n.lopacity,maxtextwidth,n.lheight,'ou')
+  
+  s.add_user(maxx+maxtextwidth,ly[ind].to_s.to_i,n.radius,'user','usernumber','busernumber')
 	
 	s.add_text(maxx+textgap, textposy, :cls => cls + ' btext') do
 		n.id

@@ -26,6 +26,14 @@ class SVG
   def add_rectangle(lx,ly,opacity,lwidth,lheight, cls=nil)
      @res << "  <rect class='#{cls}' fill-opacity='#{opacity}' x=\"#{lx}\" y=\"#{ly}\" width=\"#{lwidth}\" height=\"#{lheight}\"/>\n"
   end
+  def add_radialGradient(id, cls1=nil,cls2=nil)
+     @defs<< "  <radialGradient id=\"#{id}\" cx=\"50%\" cy=\"50%\" r=\"70%\" fx=\"70%\" fy=\"30%\">\n <stop offset=\"0%\" stop-color=\"#{cls1}\" stop-opacity=\"1\"/>\n <stop offset=\"100%\" stop-color=\"#{cls2}\" stop-opacity=\"1\"/>\n</radialGradient>\n"
+  end
+  def add_number(x,y,number,cls=nil)
+    @res << "  <text class='#{cls}' x='#{x}' y='#{y}'>"
+    @res << number.to_s.strip
+    @res << "</text>\n"
+  end
   def add_text(x,y,options={})
     options[:cls] ||= nil
     options[:transform] ||= nil
@@ -64,6 +72,24 @@ class SVG
   def add_rectorbit(lx1,ly1,lx2,ly2,b,lheight,lwidth,cls=nil)
     bogerl = 10
     add_path("M #{lx1} #{ly1+(lheight/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(ly2+(lheight/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
+  end
+  
+  def add_user (x,y,number,cls=nil,clsnumber=nil,clsglow=nil)
+     bogerl = 1
+     head = 3
+     add_path("M #{x} #{y} L #{5+x} #{y+10} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{bogerl} h #{-8} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} z",cls)
+     add_circle(x,y,head,cls)
+     
+     if (number<10)
+      add_number(x-1, y+10, number, clsglow)
+      add_number(x-1, y+10, number, clsnumber)
+     elsif (number<100)
+       add_number(x-2.5, y+10, number, clsglow)
+      add_number(x-2.5, y+10, number, clsnumber)
+     else
+      add_number(x-4, y+10, number, clsglow)
+      add_number(x-4, y+10, number, clsnumber)
+     end
   end
   
   def self.width_of(str)

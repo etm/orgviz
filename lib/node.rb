@@ -14,7 +14,7 @@ class Node
     @angle = 0
     ###for list
     @lopacity=1/(rand(10)+0.01)
-    @lheight=40;
+    @lheight=20;
     
   end
 
