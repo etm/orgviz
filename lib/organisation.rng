@@ -10,56 +10,33 @@
   <define name="units">
     <element name='units'>
       <zeroOrMore>
-        <ref name="unit"/>
-      </zeroOrMore>
-    </element>
-  </define>
-
-  <define name="unit">
-    <element name='unit'>
-      <attribute name="id">
-        <data type="string"/>
-      </attribute>
-      <zeroOrMore>
-        <element name='relation'>
-          <attribute name="unit">
-            <data type="string"/>
-          </attribute>
+        <element name='unit'>
+          <ref name="thing"/>
         </element>
       </zeroOrMore>
-      <ref name="permissions"/>
     </element>
   </define>
 
   <define name="roles">
     <element name='roles'>
       <zeroOrMore>
-        <ref name="role"/>
+        <element name='role'>
+          <ref name="thing"/>
+        </element>
       </zeroOrMore>
     </element>
   </define>
 
-  <define name="role">
-    <element name='role'>
-      <attribute name="id">
+  <define name="thing">
+    <attribute name="id">
+      <data type="string"/>
+    </attribute>
+    <zeroOrMore>
+      <element name='parent'>
         <data type="string"/>
-      </attribute>
-      <zeroOrMore>
-        <choice>
-          <element name='relation'>
-            <attribute name="role">
-              <data type="string"/>
-            </attribute>
-          </element>
-          <element name='relation'>
-            <attribute name="unit">
-              <data type="string"/>
-            </attribute>
-          </element>
-        </choice>
-      </zeroOrMore>
-      <ref name="permissions"/>
-    </element>
+      </element>
+    </zeroOrMore>
+    <ref name="permissions"/>
   </define>
 
   <define name="users">
@@ -81,8 +58,6 @@
             <attribute name="role">
               <data type="string"/>
             </attribute>
-          </element>
-          <element name='relation'>
             <attribute name="unit">
               <data type="string"/>
             </attribute>

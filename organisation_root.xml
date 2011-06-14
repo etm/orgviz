@@ -2,58 +2,55 @@
 <organisation xmlns="http://cpee.org/ns/organisation/1.0">
   <units>
     <unit id="A">
-      <relation unit="C"/>
+      <parent>C</parent>
+      <parent>X</parent>
       <permissions/>
     </unit>
     <unit id="B">
-      <relation unit="J"/>
+      <parent>J</parent>
       <permissions/>
     </unit>
     <unit id="J">
-      <relation unit="A"/>
+      <parent>A</parent>
       <permissions/>
     </unit>
     <unit id="C">
-      <relation unit="B"/>
+      <parent>B</parent>
       <permissions/>
     </unit>
     <unit id="D">
-      <relation unit="C"/>
+      <parent>C</parent>
       <permissions/>
     </unit>
     <unit id="E">
-      <relation unit="D"/>
+      <parent>D</parent>
       <permissions/>
     </unit>
     <unit id="F">
-      <relation unit="J"/>
-      <relation unit="G"/>
+      <parent>J</parent>
+      <parent>G</parent>
       <permissions/>
     </unit>
     <unit id="G">
-      <relation unit="H"/>
+      <parent>H</parent>
       <permissions/>
     </unit>
     <unit id="H">
-      <relation unit="F"/>
+      <parent>F</parent>
       <permissions/>
     </unit>
-    <unit id="X">
+  </units>  
+  <roles>
+    <role id="X">
       <permissions/>
-    </unit>
-    <unit id="S">
+    </role>
+    <role id="S">
       <permissions/>
-    </unit>
-    <unit id="T">
-      <relation unit="S"/>
+    </role>
+    <role id="T">
+      <parent>S</parent>
       <permissions/>
-    </unit>
-  </units>
-  <roles/>
+    </role>
+  </roles>
   <users/>
 </organisation>
-<!--
-  * Schleifenfrei
-  * keine Rollen ohne Aktoren (transitiv)
-  * keine Aktoren ohne Rollen (transitiv)
--->

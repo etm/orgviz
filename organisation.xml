@@ -5,67 +5,55 @@
       <permissions/>
     </unit>
     <unit id="Marketing">
-      <relation unit="WebBank"/>
+      <parent>WebBank</parent>
       <permissions/>
     </unit>
     <unit id="Accounting">
-      <relation unit="WebBank"/>
+      <parent>WebBank</parent>
       <permissions/>
     </unit>
   </units>
   <roles>
     <role id="Secretary">
-      <relation unit="Marketing"/>
-      <relation unit="Accounting"/>
+      <parent>Marketing</parent>
+      <parent>Accounting</parent>
       <permissions/>
     </role>
     <role id="JA">
-      <relation unit="Accounting"/>
+      <parent>Accounting</parent>
       <permissions/>
     </role>
     <role id="Analyst">
-      <relation unit="Marketing"/>
+      <parent>Marketing</parent>
       <permissions/>
     </role>
     <role id="SA">
-      <relation unit="Accounting"/>
+      <parent>Accounting</parent>
       <permissions/>
     </role>
   </roles>
   <users>
     <user id="Black">
-      <relation role="Secretary"/>
-      <relation unit="Accounting"/>
+      <relation unit="Accounting" role="Secretary"/>
     </user>
     <user id="Jones">
-      <relation unit="Accounting"/>
-      <relation role="SA"/>
+      <relation unit="Accounting" role="SA"/>
     </user>
     <user id="Red">
-      <relation unit="Accounting"/>
-      <relation role="JA"/>
+      <relation unit="Accounting" role="JA"/>
     </user>
     <user id="Green">
-      <relation unit="Accounting"/>
-      <relation role="JA"/>
-      <relation role="SA"/>
+      <relation unit="Accounting" role="JA"/>
+      <relation unit="Accounting" role="SA"/>
     </user>
     <user id="Smith">
-      <relation unit="Marketing"/>
-      <relation role="Analyst"/>
+      <relation unit="Marketing" role="Analyst"/>
     </user>
     <user id="Sharp">
-      <relation unit="Marketing"/>
-      <relation role="Analyst"/>
+      <relation unit="Marketing" role="Analyst"/>
     </user>
     <user id="Moss">
-      <relation unit="Marketing"/>
-      <relation role="Secretary"/>
+      <relation unit="Marketing" role="Secretary"/>
     </user>
   </users>
 </organisation>
-<!--
-  * Schleifenfrei
-  * keine Rollen ohne Aktoren (transitiv)
-  * keine Aktoren ohne Rollen (transitiv)
--->

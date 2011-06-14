@@ -18,10 +18,10 @@ class GraphWorker
 
         node = Node.new(id,type)
         @nodes << node
-        ru.find('o:relation').each do |pa|
-          type = pa.attributes.to_a[0].name.to_sym
-          id = pa.attributes.to_a[0].value
-          node.parents << [type, id]
+        ru.find('o:parent').each do |pa|
+          ru.find("../*[@id=\"#{pa.to_s}\"]").each do |pid|
+            node.parents << [type, pa.to_s]
+          end  
         end
       end  
     end # }}}

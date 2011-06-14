@@ -27,7 +27,7 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit")
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role")
 gw.rank_long!
 puts gw.debug if debug
 
@@ -58,9 +58,14 @@ center_x = radius + maxnoderadius + maxtextwidth + nodegap + 100
 
 ### Zeichnen
 s = SVG.new
-s.add_css '.ou', <<-end
+s.add_css '.unit', <<-end
   fill: #729fcf;
 	stroke: #204a87;
+	stroke-width:1.5;
+end
+s.add_css '.role', <<-end
+  fill: #ad7fa8;
+  stroke: #5c3566;
 	stroke-width:1.5;
 end
 s.add_css 'text', <<-end
@@ -104,9 +109,14 @@ s.add_css '.orbit', <<-end
 	stroke-width:1;
   stroke-opacity:0.1;
 end
-s.add_css '.ouconnect', <<-end
+s.add_css '.unitconnect', <<-end
   fill:none;
   stroke: #204a87;
+  stroke-width:1;
+end
+s.add_css '.roleconnect', <<-end
+  fill:none;
+  stroke: #5c3566;
   stroke-width:1;
 end
 
@@ -117,23 +127,23 @@ gw.nodes.each do |n|
   n.parents.each do |p|
     a1, a2 = [n.angle, p.angle].sort{|a,b|b<=>a}
     orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-    orbits << [orb,a1,a2]
+    orbits << [orb,a1,a2,"#{n.type}connect"]
   end
 end
 
 ocount = 2
 orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
   if o[0] == 1
-    s.add_orbit(center_x,center_y,o[1],o[2],radius,maxnoderadius+o[0]*5+5,'ouconnect')
+    s.add_orbit(center_x,center_y,o[1],o[2],radius,maxnoderadius+o[0]*5+5,o[3])
   else
-    s.add_orbit(center_x,center_y,o[1],o[2],radius,maxnoderadius+ocount*5+5,'ouconnect')
+    s.add_orbit(center_x,center_y,o[1],o[2],radius,maxnoderadius+ocount*5+5,o[3])
     ocount += 1
   end
 end
 
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
-  s.add_circle x, y, n.radius, 'ou'
+  s.add_circle x, y, n.radius, n.type
 
   cls = ''
   textrot = 0
