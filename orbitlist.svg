@@ -32,29 +32,6 @@
         stroke-opacity: 1;
         stroke-width: 1.5;
       }
-      .text {
-        fill: #000000;
-        stroke: #000000;
-        stroke-opacity: 1;
-        stroke-width: 0.5;
-      }
-      .left {
-        text-align: end;
-        text-anchor: end;
-      }
-      .right {
-        text-align: start;
-        text-anchor: start;
-      }
-      .center {
-        text-align: center;
-      }
-      .orbit {
-        fill: none;
-        stroke: black;
-        stroke-width:1;
-        stroke-opacity:0.1;
-      }
       .ouconnect {
         fill:none;
         stroke: #204a87;
@@ -104,20 +81,20 @@
   <path class='user' d="M 92.364 5 L 97.364 15 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
   <circle class='user' cx="92.364" cy="5" r="3"/>
   <text x='92.364' y='15' class='number'><tspan class='numberglow' x='92.364' y='15'>0</tspan><tspan class='numbernormal' x='92.364' y='15'>0</tspan></text>
-  <text x='33' y='14.7104' class='center btext'>WebBank</text>
-  <text x='33' y='14.7104' class='center'>WebBank</text>
+  <text x='33' y='14.7104' class='btext'>WebBank</text>
+  <text x='33' y='14.7104' >WebBank</text>
   <rect class='ou' fill-opacity='0.6' x="30" y="23.872" width="62.364" height="13.872"/>
   <path class='user' d="M 92.364 23.872 L 97.364 33.872 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
   <circle class='user' cx="92.364" cy="23.872" r="3"/>
   <text x='92.364' y='33.872' class='number'><tspan class='numberglow' x='92.364' y='33.872'>3</tspan><tspan class='numbernormal' x='92.364' y='33.872'>3</tspan></text>
-  <text x='33' y='33.5824' class='center btext'>Marketing</text>
-  <text x='33' y='33.5824' class='center'>Marketing</text>
+  <text x='33' y='33.5824' class='btext'>Marketing</text>
+  <text x='33' y='33.5824' >Marketing</text>
   <rect class='ou' fill-opacity='1.0' x="30" y="42.744" width="62.364" height="13.872"/>
   <path class='user' d="M 92.364 42.744 L 97.364 52.744 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
   <circle class='user' cx="92.364" cy="42.744" r="3"/>
   <text x='92.364' y='52.744' class='number'><tspan class='numberglow' x='92.364' y='52.744'>5</tspan><tspan class='numbernormal' x='92.364' y='52.744'>5</tspan></text>
-  <text x='33' y='52.4544' class='center btext'>Accounting</text>
-  <text x='33' y='52.4544' class='center'>Accounting</text>
+  <text x='33' y='52.4544' class='btext'>Accounting</text>
+  <text x='33' y='52.4544' >Accounting</text>
   <path class='ouconnect' d="M 30 30.808 h -10 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 10 "/>
   <path class='ouconnect' d="M 30 49.68 h -17 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 17 "/>
 </svg>

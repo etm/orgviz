@@ -84,32 +84,7 @@ s.add_css '.btext', <<-end
 	stroke-opacity: 1;
 	stroke-width: 1.5;
 end
-s.add_css '.text', <<-end
-	fill: #000000;
-	stroke: #000000;
-	stroke-opacity: 1;
-	stroke-width: 0.5;
-end
 
-s.add_css '.left', <<-end
-	text-align: end;
-	text-anchor: end;
-end
-s.add_css '.right', <<-end
-	text-align: start;
-	text-anchor: start;
-end
-
-s.add_css '.center', <<-end
-	text-align: center;
-end
-
-s.add_css '.orbit', <<-end
-	fill: none;
-	stroke: black;
-	stroke-width:1;
-	stroke-opacity:0.1;
-end
 s.add_css '.ouconnect', <<-end
 	fill:none;
 	stroke: #204a87;
@@ -150,16 +125,12 @@ end
 
 gw.nodes.each_with_index do |n,ind|
 	textposy = ly[ind] + lineheight - lineheight * 0.3
-
 	s.add_rectangle(maxx,ly[ind],n.opacity,maxtextwidth,lineheight,'ou')
-  
   s.add_user(maxx+maxtextwidth,ly[ind],n.users,'user','number','numbernormal','numberglow')
-	
-	s.add_text(maxx+textgap, textposy, :cls => 'center' + ' btext') do
+	s.add_text(maxx+textgap, textposy, :cls => 'btext') do
 		n.id
 	end
-	
-	s.add_text(maxx+textgap, textposy, :cls => 'center') do
+	s.add_text(maxx+textgap, textposy) do
 		n.id
 	end
 end
