@@ -113,28 +113,32 @@ s.add_css '.user', <<-end
 	stroke: #000000;
 	stroke-width:1;
 end
-s.add_css '.usernumber', <<-end
+s.add_css '.number', <<-end
   font-size:5px;
 	font-style:normal;
 	font-variant:normal;
-	font-weight:normal;
+	font-weight:bold;
 	font-stretch:normal;
 	line-height:100%;
 	letter-spacing:0px;
 	word-spacing:0px;
 	writing-mode:lr-tb;
 	text-anchor:start;
-	fill:#ffffff;
+	fill:#00000;
 	fill-opacity:1;
 	stroke:none;
 	font-family:Arial;
 end
-s.add_css '.busernumber', <<-end
-  font-size:5px;
-	fill: #000000;
-	stroke: #000000;
+s.add_css '.numbernormal', <<-end
+  text-anchor:middle;
+  text-align:center;
+end
+s.add_css '.numberglow', <<-end
+	stroke: #ffffff;
 	stroke-opacity: 1;
 	stroke-width: 1;
+  text-anchor:middle;
+  text-align:center;
 end
 
 ind=0
@@ -144,7 +148,7 @@ gw.nodes.each do |n|
 	textposy=ly[ind].to_s.to_i + 0.5*n.lheight
 	s.add_rectangle(maxx,ly[ind],n.lopacity,maxtextwidth,n.lheight,'ou')
   
-  s.add_user(maxx+maxtextwidth,ly[ind].to_s.to_i,n.radius,'user','usernumber','busernumber')
+  s.add_user(maxx+maxtextwidth,ly[ind].to_s.to_i,n.radius,'user','number','numbernormal','numberglow')
 	
 	s.add_text(maxx+textgap, textposy, :cls => cls + ' btext') do
 		n.id
@@ -177,8 +181,4 @@ orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
 	end
 end
   
-
-
-
-
 File.open('orbitlist.svg','w'){|f|f.write s.dump}

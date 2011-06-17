@@ -27,12 +27,7 @@ class SVG
      @res << "  <rect class='#{cls}' fill-opacity='#{opacity}' x=\"#{lx}\" y=\"#{ly}\" width=\"#{lwidth}\" height=\"#{lheight}\"/>\n"
   end
   def add_radialGradient(id, cls1=nil,cls2=nil)
-     @defs<< "  <radialGradient id=\"#{id}\" cx=\"50%\" cy=\"50%\" r=\"70%\" fx=\"70%\" fy=\"30%\">\n <stop offset=\"0%\" stop-color=\"#{cls1}\" stop-opacity=\"1\"/>\n <stop offset=\"100%\" stop-color=\"#{cls2}\" stop-opacity=\"1\"/>\n</radialGradient>\n"
-  end
-  def add_number(x,y,number,cls=nil)
-    @res << "  <text class='#{cls}' x='#{x}' y='#{y}'>"
-    @res << number.to_s.strip
-    @res << "</text>\n"
+     @defs<< "  <radialGradient id=\"#{id}\" cx=\"50%\" cy=\"50%\" r=\"70%\" fx=\"70%\" fy=\"30%\">\n    <stop offset=\"0%\" stop-color=\"#{cls1}\" stop-opacity=\"1\"/>\n    <stop offset=\"100%\" stop-color=\"#{cls2}\" stop-opacity=\"1\"/>\n  </radialGradient>\n"
   end
   def add_text(x,y,options={})
     options[:cls] ||= nil
@@ -45,6 +40,26 @@ class SVG
     @res << yield.to_s.strip
     @res << "</text>\n"
   end
+  def add_tspan(options=[])
+    options[:x] ||= nil
+    options[:y] ||= nil
+    options[:dx] ||= nil
+    options[:dy] ||= nil
+    options[:cls] ||= nil
+    options[:transform] ||= nil
+    opts = []
+    opts << (options[:transform] ? "transform='#{options[:transform]}'" : nil)
+    opts << (options[:cls] ? "class='#{options[:cls]}'" : nil)
+    opts << (options[:dx] ? "dx='#{options[:dx]}'" : nil)
+    opts << (options[:dy] ? "dy='#{options[:dy]}'" : nil)
+    opts << (options[:x] ? "x='#{options[:x]}'" : nil)
+    opts << (options[:y] ? "y='#{options[:y]}'" : nil)
+    opts.compact!
+    @res << "<tspan #{opts.join(" ")}>"
+    @res << yield.to_s.strip
+    @res << "</tspan>"
+    ''
+  end  
 
   def add_orbit(center_x,center_y,angle1,angle2,radius,oradius,cls=nil)
     x1,y1 = SVG::circle_point(center_x,center_y,radius,angle1)
@@ -74,21 +89,15 @@ class SVG
     add_path("M #{lx1} #{ly1+(lheight/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(ly2+(lheight/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
   end
   
-  def add_user (x,y,number,cls=nil,clsnumber=nil,clsglow=nil)
+  def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
      bogerl = 1
      head = 3
-     add_path("M #{x} #{y} L #{5+x} #{y+10} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{bogerl} h #{-8} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} z",cls)
-     add_circle(x,y,head,cls)
+     add_path("M #{x} #{y} L #{5+x} #{y+10} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{bogerl} h #{-8} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} z",clsbody)
+     add_circle(x,y,head,clsbody)
      
-     if (number<10)
-      add_number(x-1, y+10, number, clsglow)
-      add_number(x-1, y+10, number, clsnumber)
-     elsif (number<100)
-       add_number(x-2.5, y+10, number, clsglow)
-      add_number(x-2.5, y+10, number, clsnumber)
-     else
-      add_number(x-4, y+10, number, clsglow)
-      add_number(x-4, y+10, number, clsnumber)
+     add_text(x, y+10,:cls => clsnumber) do
+       add_tspan(:x => x,:y => y+10,:cls => clsnumberglow) { number }
+       add_tspan(:x => x,:y => y+10,:cls => clsnumbernormal) { number }
      end
   end
   

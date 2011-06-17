@@ -65,57 +65,57 @@
         stroke: #000000;
         stroke-width:1;
       }
-      .usernumber {
+      .number {
         font-size:5px;
         font-style:normal;
         font-variant:normal;
-        font-weight:normal;
+        font-weight:bold;
         font-stretch:normal;
         line-height:100%;
         letter-spacing:0px;
         word-spacing:0px;
         writing-mode:lr-tb;
         text-anchor:start;
-        fill:#ffffff;
+        fill:#00000;
         fill-opacity:1;
         stroke:none;
         font-family:Arial;
       }
-      .busernumber {
-        font-size:5px;
-        fill: #000000;
-        stroke: #000000;
+      .numbernormal {
+        text-anchor:middle;
+        text-align:center;
+      }
+      .numberglow {
+        stroke: #ffffff;
         stroke-opacity: 1;
         stroke-width: 1;
+        text-anchor:middle;
+        text-align:center;
       }
     ]]></style>
-    
     <script type="text/javascript"><![CDATA[
     ]]></script>
   <radialGradient id="gradgray_radial" cx="50%" cy="50%" r="70%" fx="70%" fy="30%">
- <stop offset="0%" stop-color="white" stop-opacity="1"/>
- <stop offset="100%" stop-color="black" stop-opacity="1"/>
-</radialGradient>
+    <stop offset="0%" stop-color="white" stop-opacity="1"/>
+    <stop offset="100%" stop-color="black" stop-opacity="1"/>
+  </radialGradient>
   </defs>
-  <rect class='ou' fill-opacity='0.249376558603491' x="60" y="10" width="62.364" height="20"/>
+  <rect class='ou' fill-opacity='0.110987791342952' x="60" y="10" width="62.364" height="20"/>
   <path class='user' d="M 122.364 10 L 127.364 20 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
   <circle class='user' cx="122.364" cy="10" r="3"/>
-  <text class='busernumber' x='121.364' y='20'>5</text>
-  <text class='usernumber' x='121.364' y='20'>5</text>
+  <text x='122.364' y='20' class='number'><tspan class='numberglow' x='122.364' y='20'>7</tspan><tspan class='numbernormal' x='122.364' y='20'>7</tspan></text>
   <text x='63' y='20.0' class='center btext'>WebBank</text>
   <text x='63' y='20.0' class='center'>WebBank</text>
-  <rect class='ou' fill-opacity='0.332225913621262' x="60" y="40" width="62.364" height="20"/>
+  <rect class='ou' fill-opacity='0.497512437810945' x="60" y="40" width="62.364" height="20"/>
   <path class='user' d="M 122.364 40 L 127.364 50 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
   <circle class='user' cx="122.364" cy="40" r="3"/>
-  <text class='busernumber' x='119.864' y='50'>22</text>
-  <text class='usernumber' x='119.864' y='50'>22</text>
+  <text x='122.364' y='50' class='number'><tspan class='numberglow' x='122.364' y='50'>13</tspan><tspan class='numbernormal' x='122.364' y='50'>13</tspan></text>
   <text x='63' y='50.0' class='center btext'>Marketing</text>
   <text x='63' y='50.0' class='center'>Marketing</text>
-  <rect class='ou' fill-opacity='100.0' x="60" y="70" width="62.364" height="20"/>
+  <rect class='ou' fill-opacity='0.199600798403194' x="60" y="70" width="62.364" height="20"/>
   <path class='user' d="M 122.364 70 L 127.364 80 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
   <circle class='user' cx="122.364" cy="70" r="3"/>
-  <text class='busernumber' x='119.864' y='80'>15</text>
-  <text class='usernumber' x='119.864' y='80'>15</text>
+  <text x='122.364' y='80' class='number'><tspan class='numberglow' x='122.364' y='80'>19</tspan><tspan class='numbernormal' x='122.364' y='80'>19</tspan></text>
   <text x='63' y='80.0' class='center btext'>Accounting</text>
   <text x='63' y='80.0' class='center'>Accounting</text>
   <path class='ouconnect' d="M 60 50 h -10 a 10 10 0 0 1 -10 -10 V 30 a 10 10 0 0 1 10 -10 h 10 "/>

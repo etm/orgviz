@@ -13,9 +13,8 @@ class Node
     @radius = rand(20) + 5 
     @angle = 0
     ###for list
-    @lopacity=1/(rand(10)+0.01)
-    @lheight=20;
-    
+    @lopacity = 1/(rand(10)+0.01)
+    @lheight = 20;
   end
 
   def to_s
