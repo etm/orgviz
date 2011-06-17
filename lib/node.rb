@@ -1,20 +1,21 @@
 class Node
-  attr_reader :rank, :id, :type, :radius, :twidth, :lheight, :lopacity
-  attr_accessor :parents, :rank, :order, :angle, :group, :lwidth
+  attr_reader :rank, :id, :type, :twidth
+  attr_accessor :parents, :rank, :order, :group, :users
 
-  def initialize(id,type)
+  def initialize(id,type,opts)
     @type = type
     @id = id
     @rank = 0
     @parents = []
     @group = 0
+    @users = 0
     @twidth = SVG::width_of(id)
-    ###for circle
-    @radius = rand(20) + 5 
-    @angle = 0
-    ###for list
-    @lopacity = 1/(rand(10)+0.01)
-    @lheight = 20;
+    opts.each do |k,v|
+      instance_variable_set(:"@#{k}",v)
+      (class << self; self; end).class_eval do
+        attr_accessor k.to_sym
+      end
+    end
   end
 
   def to_s

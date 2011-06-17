@@ -27,7 +27,7 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role")
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :radius => 5, :angle => 0)
 gw.rank_long!
 puts gw.debug if debug
 
@@ -39,7 +39,11 @@ nodegap = 10
 circumference = 0
 maxnoderadius = 0
 maxtextwidth = 0
+maxradius = 25
 gw.nodes.each do |n|
+  if n.users > 0 && gw.maxusers > 0
+    n.radius = n.radius + n.users * (maxradius / gw.maxusers)
+  end
   circumference += (n.radius * 2) + nodegap
   maxnoderadius = n.radius if maxnoderadius < n.radius
   maxtextwidth = n.twidth if maxtextwidth < n.twidth
@@ -119,6 +123,33 @@ s.add_css '.roleconnect', <<-end
   stroke: #5c3566;
   stroke-width:1;
 end
+s.add_css '.number', <<-end
+  font-size:8px;
+	font-style:normal;
+	font-variant:normal;
+	font-weight:bold;
+	font-stretch:normal;
+	line-height:100%;
+	letter-spacing:0px;
+	word-spacing:0px;
+	writing-mode:lr-tb;
+	text-anchor:start;
+	fill:#00000;
+	fill-opacity:1;
+	stroke:none;
+	font-family:Arial;
+end
+s.add_css '.numbernormal', <<-end
+  text-anchor:middle;
+  text-align:center;
+end
+s.add_css '.numberglow', <<-end
+	stroke: #ffffff;
+	stroke-opacity: 1;
+	stroke-width: 1;
+  text-anchor:middle;
+  text-align:center;
+end
 
 s.add_circle center_x,center_y,radius,'planet'
 
@@ -144,6 +175,11 @@ end
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
   s.add_circle x, y, n.radius, n.type
+
+  s.add_text(x, y, :cls => 'number') do
+    s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numberglow') { n.users }
+    s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numbernormal') { n.users }
+  end  
 
   cls = ''
   textrot = 0

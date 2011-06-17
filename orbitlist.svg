@@ -100,24 +100,24 @@
     <stop offset="100%" stop-color="black" stop-opacity="1"/>
   </radialGradient>
   </defs>
-  <rect class='ou' fill-opacity='0.110987791342952' x="60" y="10" width="62.364" height="20"/>
-  <path class='user' d="M 122.364 10 L 127.364 20 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
-  <circle class='user' cx="122.364" cy="10" r="3"/>
-  <text x='122.364' y='20' class='number'><tspan class='numberglow' x='122.364' y='20'>7</tspan><tspan class='numbernormal' x='122.364' y='20'>7</tspan></text>
-  <text x='63' y='20.0' class='center btext'>WebBank</text>
-  <text x='63' y='20.0' class='center'>WebBank</text>
-  <rect class='ou' fill-opacity='0.497512437810945' x="60" y="40" width="62.364" height="20"/>
-  <path class='user' d="M 122.364 40 L 127.364 50 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
-  <circle class='user' cx="122.364" cy="40" r="3"/>
-  <text x='122.364' y='50' class='number'><tspan class='numberglow' x='122.364' y='50'>13</tspan><tspan class='numbernormal' x='122.364' y='50'>13</tspan></text>
-  <text x='63' y='50.0' class='center btext'>Marketing</text>
-  <text x='63' y='50.0' class='center'>Marketing</text>
-  <rect class='ou' fill-opacity='0.199600798403194' x="60" y="70" width="62.364" height="20"/>
-  <path class='user' d="M 122.364 70 L 127.364 80 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
-  <circle class='user' cx="122.364" cy="70" r="3"/>
-  <text x='122.364' y='80' class='number'><tspan class='numberglow' x='122.364' y='80'>19</tspan><tspan class='numbernormal' x='122.364' y='80'>19</tspan></text>
-  <text x='63' y='80.0' class='center btext'>Accounting</text>
-  <text x='63' y='80.0' class='center'>Accounting</text>
-  <path class='ouconnect' d="M 60 50 h -10 a 10 10 0 0 1 -10 -10 V 30 a 10 10 0 0 1 10 -10 h 10 "/>
-  <path class='ouconnect' d="M 60 80 h -17 a 10 10 0 0 1 -10 -10 V 30 a 10 10 0 0 1 10 -10 h 17 "/>
+  <rect class='ou' fill-opacity='0' x="30" y="5" width="62.364" height="13.872"/>
+  <path class='user' d="M 92.364 5 L 97.364 15 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
+  <circle class='user' cx="92.364" cy="5" r="3"/>
+  <text x='92.364' y='15' class='number'><tspan class='numberglow' x='92.364' y='15'>0</tspan><tspan class='numbernormal' x='92.364' y='15'>0</tspan></text>
+  <text x='33' y='14.7104' class='center btext'>WebBank</text>
+  <text x='33' y='14.7104' class='center'>WebBank</text>
+  <rect class='ou' fill-opacity='0.6' x="30" y="23.872" width="62.364" height="13.872"/>
+  <path class='user' d="M 92.364 23.872 L 97.364 33.872 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
+  <circle class='user' cx="92.364" cy="23.872" r="3"/>
+  <text x='92.364' y='33.872' class='number'><tspan class='numberglow' x='92.364' y='33.872'>3</tspan><tspan class='numbernormal' x='92.364' y='33.872'>3</tspan></text>
+  <text x='33' y='33.5824' class='center btext'>Marketing</text>
+  <text x='33' y='33.5824' class='center'>Marketing</text>
+  <rect class='ou' fill-opacity='1.0' x="30" y="42.744" width="62.364" height="13.872"/>
+  <path class='user' d="M 92.364 42.744 L 97.364 52.744 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
+  <circle class='user' cx="92.364" cy="42.744" r="3"/>
+  <text x='92.364' y='52.744' class='number'><tspan class='numberglow' x='92.364' y='52.744'>5</tspan><tspan class='numbernormal' x='92.364' y='52.744'>5</tspan></text>
+  <text x='33' y='52.4544' class='center btext'>Accounting</text>
+  <text x='33' y='52.4544' class='center'>Accounting</text>
+  <path class='ouconnect' d="M 30 30.808 h -10 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 10 "/>
+  <path class='ouconnect' d="M 30 49.68 h -17 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 17 "/>
 </svg>

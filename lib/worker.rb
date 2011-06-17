@@ -1,9 +1,9 @@
 RNG = File.expand_path(File.dirname(__FILE__) + '/organisation.rng')
 
 class GraphWorker
-  attr_reader :nodes, :paths, :roots
+  attr_reader :nodes, :paths, :roots, :maxusers
 
-  def initialize(file,xpath)
+  def initialize(file,xpath,users,nopts)
     ### build node list with string ids referencing parents # {{{
     @nodes = []
     schema = XML::Smart.open(RNG)
@@ -16,7 +16,8 @@ class GraphWorker
         type = ru.name.to_s.to_sym
         id = ru.attributes['id'].to_s
 
-        node = Node.new(id,type)
+        node = Node.new(id,type,nopts)
+        node.users = doc.find("count(#{users.sub(/\/*$/,'')}/o:relation[@#{type}=\"#{id}\"])").to_i
         @nodes << node
         ru.find('o:parent').each do |pa|
           ru.find("../*[@id=\"#{pa.to_s}\"]").each do |pid|
@@ -27,7 +28,9 @@ class GraphWorker
     end # }}}
 
     ### replace string ids with references to actual parent nodes # {{{
+    @maxusers = 0
     @nodes.each do |n|
+      @maxusers = n.users if @maxusers < n.users
       unless n.parents.empty?
         tparents = []
         n.parents.each do |p|

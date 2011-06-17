@@ -27,23 +27,30 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit")
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit", "/o:organisation/o:users/o:user", :opacity => 1.0)
 gw.rank_long!
 puts gw.debug if debug
 
 ### Rechteckbreite, x breite, y positionen
 textgap = 3
-maxx=0
-ly=[]
-y=10
-xgap=10
-textheight = SVG::height_of('Text')
+maxx    = 0
+ly      = []
+y       = 5
+xgap    = 10
+ygap    = 5
+lineheight   = SVG::height_of('Text')
 maxtextwidth = 0
+
 gw.nodes.each do |n|
-	maxx=maxx+10+xgap
-	ly << [y]
-	y=y+n.lheight+10
+	maxx = maxx + xgap
+	ly << y
+	y = y + lineheight + ygap
 	maxtextwidth = (n.twidth + textgap) if maxtextwidth < n.twidth 
+  if n.users > 0 && gw.maxusers > 0
+    n.opacity = n.users * (n.opacity / gw.maxusers)
+  else  
+    n.opacity = 0
+  end
 end
 
 ### Zeichnen
@@ -141,24 +148,20 @@ s.add_css '.numberglow', <<-end
   text-align:center;
 end
 
-ind=0
-cls='center'
-textposy=0
-gw.nodes.each do |n|
-	textposy=ly[ind].to_s.to_i + 0.5*n.lheight
-	s.add_rectangle(maxx,ly[ind],n.lopacity,maxtextwidth,n.lheight,'ou')
+gw.nodes.each_with_index do |n,ind|
+	textposy = ly[ind] + lineheight - lineheight * 0.3
+
+	s.add_rectangle(maxx,ly[ind],n.opacity,maxtextwidth,lineheight,'ou')
   
-  s.add_user(maxx+maxtextwidth,ly[ind].to_s.to_i,n.radius,'user','number','numbernormal','numberglow')
+  s.add_user(maxx+maxtextwidth,ly[ind],n.users,'user','number','numbernormal','numberglow')
 	
-	s.add_text(maxx+textgap, textposy, :cls => cls + ' btext') do
+	s.add_text(maxx+textgap, textposy, :cls => 'center' + ' btext') do
 		n.id
 	end
 	
-	s.add_text(maxx+textgap, textposy, :cls => cls) do
+	s.add_text(maxx+textgap, textposy, :cls => 'center') do
 		n.id
 	end
-	
-	ind=ind+1
 end
 
 orbits = []
@@ -172,11 +175,10 @@ end
 
 ocount = 2
 orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
-
 	if o[0] == 1 
-		s.add_rectorbit(maxx,ly[o[1]].to_s.to_i ,maxx,ly[o[2]].to_s.to_i ,o[0]*5+5,gw.nodes[o[1]].lheight,maxtextwidth,'ouconnect')
+		s.add_rectorbit(maxx,ly[o[1]],maxx,ly[o[2]],o[0]*5+5,lineheight,maxtextwidth,'ouconnect')
 	else
-		s.add_rectorbit(maxx,ly[o[1]].to_s.to_i,maxx,ly[o[2]].to_s.to_i,o[0]+ocount*5+5,gw.nodes[o[1]].lheight,maxtextwidth,'ouconnect')
+		s.add_rectorbit(maxx,ly[o[1]],maxx,ly[o[2]],o[0]+ocount*5+5,lineheight,maxtextwidth,'ouconnect')
 		ocount += 1
 	end
 end
