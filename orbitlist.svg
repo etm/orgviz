@@ -5,9 +5,14 @@
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
     <style type="text/css"><![CDATA[
-      .ou {
+      .unit {
         fill: #729fcf;
         stroke: #204a87;
+        stroke-width:1.5;
+      }
+      .role {
+        fill: #ad7fa8;
+        stroke: #5c3566;
         stroke-width:1.5;
       }
       text {
@@ -32,9 +37,14 @@
         stroke-opacity: 1;
         stroke-width: 1.5;
       }
-      .ouconnect {
+      .unitconnect {
         fill:none;
         stroke: #204a87;
+        stroke-width:1;
+      }
+      .roleconnect {
+        fill:none;
+        stroke: #5c3566;
         stroke-width:1;
       }
       .user {
@@ -53,7 +63,7 @@
         word-spacing:0px;
         writing-mode:lr-tb;
         text-anchor:start;
-        fill:#00000;
+        fill:#ffffff;
         fill-opacity:1;
         stroke:none;
         font-family:Arial;
@@ -63,9 +73,9 @@
         text-align:center;
       }
       .numberglow {
-        stroke: #ffffff;
+        stroke: #000000;
         stroke-opacity: 1;
-        stroke-width: 1;
+        stroke-width: 3;
         text-anchor:middle;
         text-align:center;
       }
@@ -77,24 +87,48 @@
     <stop offset="100%" stop-color="black" stop-opacity="1"/>
   </radialGradient>
   </defs>
-  <rect class='ou' fill-opacity='0' x="30" y="5" width="62.364" height="13.872"/>
-  <path class='user' d="M 92.364 5 L 97.364 15 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
-  <circle class='user' cx="92.364" cy="5" r="3"/>
-  <text x='92.364' y='15' class='number'><tspan class='numberglow' x='92.364' y='15'>0</tspan><tspan class='numbernormal' x='92.364' y='15'>0</tspan></text>
-  <text x='33' y='14.7104' class='btext'>WebBank</text>
-  <text x='33' y='14.7104' >WebBank</text>
-  <rect class='ou' fill-opacity='0.6' x="30" y="23.872" width="62.364" height="13.872"/>
-  <path class='user' d="M 92.364 23.872 L 97.364 33.872 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
-  <circle class='user' cx="92.364" cy="23.872" r="3"/>
-  <text x='92.364' y='33.872' class='number'><tspan class='numberglow' x='92.364' y='33.872'>3</tspan><tspan class='numbernormal' x='92.364' y='33.872'>3</tspan></text>
-  <text x='33' y='33.5824' class='btext'>Marketing</text>
-  <text x='33' y='33.5824' >Marketing</text>
-  <rect class='ou' fill-opacity='1.0' x="30" y="42.744" width="62.364" height="13.872"/>
-  <path class='user' d="M 92.364 42.744 L 97.364 52.744 a 1 1 0 0 1 -1 1 h -8 a 1 1 0 0 1 -1 -1 z"/>
-  <circle class='user' cx="92.364" cy="42.744" r="3"/>
-  <text x='92.364' y='52.744' class='number'><tspan class='numberglow' x='92.364' y='52.744'>5</tspan><tspan class='numbernormal' x='92.364' y='52.744'>5</tspan></text>
-  <text x='33' y='52.4544' class='btext'>Accounting</text>
-  <text x='33' y='52.4544' >Accounting</text>
-  <path class='ouconnect' d="M 30 30.808 h -10 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 10 "/>
-  <path class='ouconnect' d="M 30 49.68 h -17 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 17 "/>
+  <rect class='unit' fill-opacity='0' x="70" y="5" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 5 L 137.364 12 A 1 1 0 0 1 127.364 12 z"/>
+  <circle class='user' cx="132.364" cy="5" r="3"/>
+  <text x='132.364' y='15' class='number'><tspan class='numberglow' x='132.364' y='15'>0</tspan><tspan class='numbernormal' x='132.364' y='15'>0</tspan></text>
+  <text x='73' y='14.7104' class='btext'>WebBank</text>
+  <text x='73' y='14.7104' >WebBank</text>
+  <rect class='unit' fill-opacity='0.6' x="70" y="23.872" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 23.872 L 137.364 30.872 A 1 1 0 0 1 127.364 30.872 z"/>
+  <circle class='user' cx="132.364" cy="23.872" r="3"/>
+  <text x='132.364' y='33.872' class='number'><tspan class='numberglow' x='132.364' y='33.872'>3</tspan><tspan class='numbernormal' x='132.364' y='33.872'>3</tspan></text>
+  <text x='73' y='33.5824' class='btext'>Marketing</text>
+  <text x='73' y='33.5824' >Marketing</text>
+  <rect class='unit' fill-opacity='1.0' x="70" y="42.744" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 42.744 L 137.364 49.744 A 1 1 0 0 1 127.364 49.744 z"/>
+  <circle class='user' cx="132.364" cy="42.744" r="3"/>
+  <text x='132.364' y='52.744' class='number'><tspan class='numberglow' x='132.364' y='52.744'>5</tspan><tspan class='numbernormal' x='132.364' y='52.744'>5</tspan></text>
+  <text x='73' y='52.4544' class='btext'>Accounting</text>
+  <text x='73' y='52.4544' >Accounting</text>
+  <rect class='role' fill-opacity='0.4' x="70" y="61.616" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 61.616 L 137.364 68.616 A 1 1 0 0 1 127.364 68.616 z"/>
+  <circle class='user' cx="132.364" cy="61.616" r="3"/>
+  <text x='132.364' y='71.616' class='number'><tspan class='numberglow' x='132.364' y='71.616'>2</tspan><tspan class='numbernormal' x='132.364' y='71.616'>2</tspan></text>
+  <text x='73' y='71.3264' class='btext'>Secretary</text>
+  <text x='73' y='71.3264' >Secretary</text>
+  <rect class='role' fill-opacity='0.4' x="70" y="80.488" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 80.488 L 137.364 87.488 A 1 1 0 0 1 127.364 87.488 z"/>
+  <circle class='user' cx="132.364" cy="80.488" r="3"/>
+  <text x='132.364' y='90.488' class='number'><tspan class='numberglow' x='132.364' y='90.488'>2</tspan><tspan class='numbernormal' x='132.364' y='90.488'>2</tspan></text>
+  <text x='73' y='90.1984' class='btext'>JA</text>
+  <text x='73' y='90.1984' >JA</text>
+  <rect class='role' fill-opacity='0.4' x="70" y="99.36" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 99.36 L 137.364 106.36 A 1 1 0 0 1 127.364 106.36 z"/>
+  <circle class='user' cx="132.364" cy="99.36" r="3"/>
+  <text x='132.364' y='109.36' class='number'><tspan class='numberglow' x='132.364' y='109.36'>2</tspan><tspan class='numbernormal' x='132.364' y='109.36'>2</tspan></text>
+  <text x='73' y='109.0704' class='btext'>Analyst</text>
+  <text x='73' y='109.0704' >Analyst</text>
+  <rect class='role' fill-opacity='0.4' x="70" y="118.232" width="62.364" height="13.872"/>
+  <path class='user' d="M 132.364 118.232 L 137.364 125.232 A 1 1 0 0 1 127.364 125.232 z"/>
+  <circle class='user' cx="132.364" cy="118.232" r="3"/>
+  <text x='132.364' y='128.232' class='number'><tspan class='numberglow' x='132.364' y='128.232'>2</tspan><tspan class='numbernormal' x='132.364' y='128.232'>2</tspan></text>
+  <text x='73' y='127.9424' class='btext'>SA</text>
+  <text x='73' y='127.9424' >SA</text>
+  <path class='unitconnect' d="M 70 30.808 h -10 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 10 "/>
+  <path class='unitconnect' d="M 70 49.68 h -17 a 10 10 0 0 1 -10 -10 V 21.936 a 10 10 0 0 1 10 -10 h 17 "/>
 </svg>

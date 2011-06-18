@@ -27,23 +27,26 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit", "/o:organisation/o:users/o:user", :opacity => 1.0)
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :opacity => 1.0, :ly =>0, :lx =>0)
 gw.rank_long!
 puts gw.debug if debug
 
 ### Rechteckbreite, x breite, y positionen
 textgap = 3
-maxx    = 0
-ly      = []
+maxx	= 0
 y       = 5
 xgap    = 10
 ygap    = 5
+connectgap	= 20
 lineheight   = SVG::height_of('Text')
 maxtextwidth = 0
+unit = "unit"
+
 
 gw.nodes.each do |n|
+
 	maxx = maxx + xgap
-	ly << y
+	n.ly = y
 	y = y + lineheight + ygap
 	maxtextwidth = (n.twidth + textgap) if maxtextwidth < n.twidth 
   if n.users > 0 && gw.maxusers > 0
@@ -53,13 +56,21 @@ gw.nodes.each do |n|
   end
 end
 
+
+
+
 ### Zeichnen
 s = SVG.new
 s.add_radialGradient("gradgray_radial", 'white', 'black')
 
-s.add_css '.ou', <<-end
+s.add_css '.unit', <<-end
   fill: #729fcf;
 	stroke: #204a87;
+	stroke-width:1.5;
+end
+s.add_css '.role', <<-end
+  fill: #ad7fa8;
+  stroke: #5c3566;
 	stroke-width:1.5;
 end
 s.add_css 'text', <<-end
@@ -84,11 +95,15 @@ s.add_css '.btext', <<-end
 	stroke-opacity: 1;
 	stroke-width: 1.5;
 end
-
-s.add_css '.ouconnect', <<-end
-	fill:none;
-	stroke: #204a87;
-	stroke-width:1;
+s.add_css '.unitconnect', <<-end
+  fill:none;
+  stroke: #204a87;
+  stroke-width:1;
+end
+s.add_css '.roleconnect', <<-end
+  fill:none;
+  stroke: #5c3566;
+  stroke-width:1;
 end
 s.add_css '.user', <<-end
   fill: url(#gradgray_radial);
@@ -106,7 +121,7 @@ s.add_css '.number', <<-end
 	word-spacing:0px;
 	writing-mode:lr-tb;
 	text-anchor:start;
-	fill:#00000;
+	fill:#ffffff;
 	fill-opacity:1;
 	stroke:none;
 	font-family:Arial;
@@ -116,21 +131,22 @@ s.add_css '.numbernormal', <<-end
   text-align:center;
 end
 s.add_css '.numberglow', <<-end
-	stroke: #ffffff;
+	stroke: #000000;
 	stroke-opacity: 1;
-	stroke-width: 1;
+	stroke-width: 3;
   text-anchor:middle;
   text-align:center;
 end
 
-gw.nodes.each_with_index do |n,ind|
-	textposy = ly[ind] + lineheight - lineheight * 0.3
-	s.add_rectangle(maxx,ly[ind],n.opacity,maxtextwidth,lineheight,'ou')
-  s.add_user(maxx+maxtextwidth,ly[ind],n.users,'user','number','numbernormal','numberglow')
-	s.add_text(maxx+textgap, textposy, :cls => 'btext') do
+gw.nodes.each do |n|
+	n.lx=maxx
+	textposy = n.ly + lineheight - lineheight * 0.3
+	s.add_rectangle(n.lx,n.ly,n.opacity,maxtextwidth,lineheight,n.type)
+	s.add_user(n.lx+maxtextwidth,n.ly,n.users,'user','number','numbernormal','numberglow')
+	s.add_text(n.lx+textgap, textposy, :cls => 'btext') do
 		n.id
 	end
-	s.add_text(maxx+textgap, textposy) do
+	s.add_text(n.lx+textgap, textposy) do
 		n.id
 	end
 end
@@ -138,20 +154,22 @@ end
 orbits = []
 gw.nodes.each do |n|
 	n.parents.each do |p|
-		i1, i2 = [gw.nodes.index(n), gw.nodes.index(p)].sort{|a,b|b<=>a}
+		i1, i2 = [n.ly, p.ly].sort{|a,b|b<=>a}
 		orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-		orbits << [orb,i1,i2]
+		orbits << [orb,i1,i2,"#{n.type}connect"]
 	end
 end
 
-ocount = 2
+ocount	= 2
 orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
+
 	if o[0] == 1 
-		s.add_rectorbit(maxx,ly[o[1]],maxx,ly[o[2]],o[0]*5+5,lineheight,maxtextwidth,'ouconnect')
+		s.add_rectorbit(maxx,o[1],maxx,o[2],o[0]*5+5,lineheight,maxtextwidth,o[3])
 	else
-		s.add_rectorbit(maxx,ly[o[1]],maxx,ly[o[2]],o[0]+ocount*5+5,lineheight,maxtextwidth,'ouconnect')
+		s.add_rectorbit(maxx,o[1],maxx,o[2],o[0]+ocount*5+5,lineheight,maxtextwidth,o[3])
 		ocount += 1
 	end
 end
+
   
 File.open('orbitlist.svg','w'){|f|f.write s.dump}

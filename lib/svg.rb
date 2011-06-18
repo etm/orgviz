@@ -92,7 +92,8 @@ class SVG
   def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
      bogerl = 1
      head = 3
-     add_path("M #{x} #{y} L #{5+x} #{y+10} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{bogerl} h #{-8} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} z",clsbody)
+	 add_path("M #{x} #{y} L #{5+x} #{y+7} A #{bogerl} #{bogerl} 0 0 1 #{x-5} #{y+7} z",clsbody)
+    # add_path("M #{x} #{y} L #{5+x} #{y+10} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{bogerl} h #{-8} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} z",clsbody)
      add_circle(x,y,head,clsbody)
      
      add_text(x, y+10,:cls => clsnumber) do
