@@ -15,20 +15,20 @@
   </units>
   <roles>
     <role id="Secretary">
-      <parent>Marketing</parent>
-      <parent>Accounting</parent>
+      <parent>Analyst</parent>
+      <parent>JA</parent>
       <permissions/>
     </role>
     <role id="JA">
-      <parent>Accounting</parent>
+      <parent>Analyst</parent>
       <permissions/>
     </role>
     <role id="Analyst">
-      <parent>Marketing</parent>
+      <parent>SA</parent>
       <permissions/>
     </role>
     <role id="SA">
-      <parent>Accounting</parent>
+      <parent>JA</parent>
       <permissions/>
     </role>
   </roles>
@@ -38,6 +38,7 @@
     </user>
     <user id="Jones">
       <relation unit="Accounting" role="SA"/>
+	  <relation unit="Accounting" role="Secretary"/>
     </user>
     <user id="Red">
       <relation unit="Accounting" role="JA"/>

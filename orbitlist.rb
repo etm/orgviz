@@ -27,27 +27,34 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :opacity => 1.0, :ly =>0, :lx =>0)
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :opacity => 1.0, :ly =>0, :lx =>0, :ry =>0, :rx =>0)
 gw.rank_long!
 puts gw.debug if debug
 
 ### Rechteckbreite, x breite, y positionen
 textgap = 3
-maxx	= 0
-y       = 5
+lmaxx	= 0
+rmaxx	= 0
+ly       = 5
+ry       = 5
 xgap    = 10
 ygap    = 5
-connectgap	= 20
+connectgap	= 30
 lineheight   = SVG::height_of('Text')
 maxtextwidth = 0
-unit = "unit"
 
 
 gw.nodes.each do |n|
+	if n.type.to_s == "unit"
+		lmaxx = lmaxx + xgap
+		ly = ly + lineheight + ygap
+		n.ly =ly
+	elsif n.type.to_s == "role"
+		rmaxx = rmaxx + connectgap
+		ry = ry + lineheight + ygap
+		n.ry =ry
+	end
 
-	maxx = maxx + xgap
-	n.ly = y
-	y = y + lineheight + ygap
 	maxtextwidth = (n.twidth + textgap) if maxtextwidth < n.twidth 
   if n.users > 0 && gw.maxusers > 0
     n.opacity = n.users * (n.opacity / gw.maxusers)
@@ -89,9 +96,13 @@ s.add_css 'text', <<-end
 	stroke:none;
 	font-family:Arial;
 end
+s.add_css '.labeltext', <<-end
+	font-weight:bold;
+end
 s.add_css '.btext', <<-end
 	fill: #ffffff;
 	stroke: #ffffff;
+	font-weight:bold;
 	stroke-opacity: 1;
 	stroke-width: 1.5;
 end
@@ -138,36 +149,62 @@ s.add_css '.numberglow', <<-end
   text-align:center;
 end
 
-gw.nodes.each do |n|
-	n.lx=maxx
-	textposy = n.ly + lineheight - lineheight * 0.3
-	s.add_rectangle(n.lx,n.ly,n.opacity,maxtextwidth,lineheight,n.type)
-	s.add_user(n.lx+maxtextwidth,n.ly,n.users,'user','number','numbernormal','numberglow')
-	s.add_text(n.lx+textgap, textposy, :cls => 'btext') do
+private
+def draw_node(s,x,y,lineheight,maxtextwidth,textgap,n,position)
+	textposy = y + lineheight - lineheight * 0.3
+	s.add_rectangle(x,y,n.opacity,maxtextwidth,lineheight,n.type)
+	if position == "left"
+		s.add_user(x+maxtextwidth,y,n.users,'user','number','numbernormal','numberglow')
+		textgap = 3
+	elsif position == "right"
+		s.add_user(x,y,n.users,'user','number','numbernormal','numberglow')
+		textgap = 8 #0.5* user symbol width + textgap
+	end
+	s.add_text(x+textgap, textposy, :cls => 'btext') do
 		n.id
 	end
-	s.add_text(n.lx+textgap, textposy) do
+	s.add_text(x+textgap, textposy,:cls => 'labeltext') do
 		n.id
 	end
 end
 
 orbits = []
+maxtextwidth = maxtextwidth+5
 gw.nodes.each do |n|
+	if n.type.to_s == "unit"
+		n.lx=lmaxx
+		connectx=n.lx
+		position="left"
+		draw_node(s,n.lx,n.ly,lineheight,maxtextwidth,textgap,n,position)
+	elsif n.type.to_s == "role"
+		n.rx=rmaxx+lmaxx
+		connectx=n.rx+maxtextwidth 
+		position="right"
+		draw_node(s,n.rx,n.ry,lineheight,maxtextwidth,textgap,n,position)
+	end		
 	n.parents.each do |p|
-		i1, i2 = [n.ly, p.ly].sort{|a,b|b<=>a}
+		if position == "left"
+			i1, i2 = [n.ly, p.ly].sort{|a,b|b<=>a}
+		elsif position == "right"
+			i1, i2 = [n.ry, p.ry].sort{|a,b|b<=>a}
+		end
 		orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-		orbits << [orb,i1,i2,"#{n.type}connect"]
+		orbits << [orb,i1,i2,"#{n.type}connect",position,connectx]
 	end
 end
 
-ocount	= 2
+locount	= 2
+rocount	= 2
 orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
 
 	if o[0] == 1 
-		s.add_rectorbit(maxx,o[1],maxx,o[2],o[0]*5+5,lineheight,maxtextwidth,o[3])
-	else
-		s.add_rectorbit(maxx,o[1],maxx,o[2],o[0]+ocount*5+5,lineheight,maxtextwidth,o[3])
-		ocount += 1
+		s.add_rectorbit(o[5],o[1],o[5],o[2],o[0]*5+5,lineheight,o[3],o[4])
+	elsif o[0] != 1 && o[4] == "left"
+		s.add_rectorbit(o[5],o[1],o[5],o[2],o[0]+locount*5+5,lineheight,o[3],o[4])
+		locount += 1
+	elsif o[0] != 1 && o[4] == "right"
+		s.add_rectorbit(o[5],o[1],o[5],o[2],o[0]+rocount*5+5,lineheight,o[3],o[4])
+		rocount += 1
 	end
 end
 

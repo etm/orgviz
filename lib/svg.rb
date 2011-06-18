@@ -84,9 +84,14 @@ class SVG
     end  
   end
   
-  def add_rectorbit(lx1,ly1,lx2,ly2,b,lheight,lwidth,cls=nil)
+  def add_rectorbit(x1,y1,x2,y2,b,height,cls,position)
     bogerl = 10
-    add_path("M #{lx1} #{ly1+(lheight/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(ly2+(lheight/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
+	if position == "left"
+		add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
+	elsif position == "right"
+		add_path("M #{x1} #{y1+(height/2)} h#{b} a #{bogerl} #{bogerl} 0 0 0 #{bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b} ",cls)
+	#  
+	end			
   end
   
   def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
