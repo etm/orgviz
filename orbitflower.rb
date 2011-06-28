@@ -62,7 +62,6 @@ center_x = radius + maxnoderadius + maxtextwidth + nodegap + 100
 
 ### Zeichnen
 s = SVG.new
-s.add_radialGradient("gradgray_radial", 'white', 'black')
 
 s.add_css '.unit', <<-end
   fill: #729fcf;
@@ -125,13 +124,8 @@ s.add_css '.roleconnect', <<-end
   stroke: #5c3566;
   stroke-width:1;
 end
-s.add_css '.user', <<-end
-  fill: url(#gradgray_radial);
-	stroke: #000000;
-	stroke-width:1;
-end
 s.add_css '.number', <<-end
-  font-size:5px;
+  font-size:8px;
 	font-style:normal;
 	font-variant:normal;
 	font-weight:bold;
@@ -141,7 +135,7 @@ s.add_css '.number', <<-end
 	word-spacing:0px;
 	writing-mode:lr-tb;
 	text-anchor:start;
-	fill:#ffffff;
+	fill:#000000;
 	fill-opacity:1;
 	stroke:none;
 	font-family:Arial;
@@ -151,9 +145,9 @@ s.add_css '.numbernormal', <<-end
   text-align:center;
 end
 s.add_css '.numberglow', <<-end
-	stroke: #000000;
+	stroke: #ffffff;
 	stroke-opacity: 1;
-	stroke-width: 3;
+	stroke-width: 1;
   text-anchor:middle;
   text-align:center;
 end
@@ -182,12 +176,11 @@ end
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
   s.add_circle x, y, n.radius, n.type
-  s.add_user(x,y-3.5,n.users,'user','number','numbernormal','numberglow')
 
- # s.add_text(x, y, :cls => 'number') do
- #   s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numberglow') { n.users }
- #   s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numbernormal') { n.users }
- # end  
+  s.add_text(x, y, :cls => 'number') do
+    s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numberglow') { n.users }
+    s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numbernormal') { n.users }
+  end  
 
   cls = ''
   textrot = 0

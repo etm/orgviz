@@ -15,8 +15,6 @@
   </units>
   <roles>
     <role id="Secretary">
-      <parent>Analyst</parent>
-      <parent>JA</parent>
       <permissions/>
     </role>
     <role id="JA">
@@ -24,11 +22,10 @@
       <permissions/>
     </role>
     <role id="Analyst">
-      <parent>SA</parent>
       <permissions/>
     </role>
     <role id="SA">
-      <parent>JA</parent>
+      <parent>Analyst</parent>
       <permissions/>
     </role>
   </roles>
