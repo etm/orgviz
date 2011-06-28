@@ -18,14 +18,13 @@
       <permissions/>
     </role>
     <role id="JA">
-      <parent>Analyst</parent>
+      <parent>SA</parent>
       <permissions/>
     </role>
     <role id="Analyst">
       <permissions/>
     </role>
     <role id="SA">
-      <parent>Analyst</parent>
       <permissions/>
     </role>
   </roles>
@@ -35,7 +34,7 @@
     </user>
     <user id="Jones">
       <relation unit="Accounting" role="SA"/>
-	  <relation unit="Accounting" role="Secretary"/>
+      <relation unit="Accounting" role="Secretary"/>
     </user>
     <user id="Red">
       <relation unit="Accounting" role="JA"/>

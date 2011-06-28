@@ -17,8 +17,8 @@ class SVG
     (@svg % [@css,@js,@defs,@res]).gsub(/\n+/,"\n")
   end  
 
-  def add_path(d,cls=nil)
-    @res << "  <path class='#{cls}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
+  def add_path(d,cls=nil,stl=nil)
+    @res << "  <path class='#{cls}' style='#{stl}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
   end
   def add_circle(cx,cy,radius,cls=nil)
     @res << "  <circle class='#{cls}' cx=\"#{cx}\" cy=\"#{cy}\" r=\"#{radius}\"/>\n"

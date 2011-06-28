@@ -65,13 +65,13 @@ s = SVG.new
 
 s.add_css '.unit', <<-end
   fill: #729fcf;
-	stroke: #204a87;
-	stroke-width:1.5;
+  stroke: #204a87;
+  stroke-width:1.5;
 end
 s.add_css '.role', <<-end
   fill: #ad7fa8;
   stroke: #5c3566;
-	stroke-width:1.5;
+  stroke-width:1.5;
 end
 s.add_css 'text', <<-end
   font-size:10px;
@@ -110,8 +110,8 @@ s.add_css '.planet', <<-end
 end
 s.add_css '.orbit', <<-end
   fill: none;
-	stroke: black;
-	stroke-width:1;
+  stroke: black;
+  stroke-width:1;
   stroke-opacity:0.1;
 end
 s.add_css '.unitconnect', <<-end
@@ -124,35 +124,40 @@ s.add_css '.roleconnect', <<-end
   stroke: #5c3566;
   stroke-width:1;
 end
+s.add_css '.relation', <<-end
+  stroke: #000000;
+  stroke-width:1;
+end
 s.add_css '.number', <<-end
   font-size:8px;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	font-stretch:normal;
-	line-height:100%;
-	letter-spacing:0px;
-	word-spacing:0px;
-	writing-mode:lr-tb;
-	text-anchor:start;
-	fill:#000000;
-	fill-opacity:1;
-	stroke:none;
-	font-family:Arial;
+  font-style:normal;
+  font-variant:normal;
+  font-weight:bold;
+  font-stretch:normal;
+  line-height:100%;
+  letter-spacing:0px;
+  word-spacing:0px;
+  writing-mode:lr-tb;
+  text-anchor:start;
+  fill:#000000;
+  fill-opacity:1;
+  stroke:none;
+  font-family:Arial;
 end
 s.add_css '.numbernormal', <<-end
   text-anchor:middle;
   text-align:center;
 end
 s.add_css '.numberglow', <<-end
-	stroke: #ffffff;
-	stroke-opacity: 1;
-	stroke-width: 1;
+  stroke: #ffffff;
+  stroke-opacity: 1;
+  stroke-width: 1;
   text-anchor:middle;
   text-align:center;
 end
 
-s.add_circle center_x,center_y,radius,'planet'
+### Peter meint dieser weg, weil sonst sieht man nicht welche innerhalb verbunden sind
+# s.add_circle center_x,center_y,radius,'planet'
 
 orbits = []
 gw.nodes.each do |n|
@@ -172,6 +177,23 @@ orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
     ocount += 1
   end
 end
+
+userintensity = {}
+maxuserintensity = 0
+gw.users.each do |u|
+  u.relations.each do |r|
+    x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
+    x2,y2 = SVG::circle_point(center_x,center_y,radius,r.role.angle)
+    userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,x1,y1,x2,y2]
+    userintensity["#{r.unit.id}--#{r.role.id}"][0] += 1
+    maxuserintensity = userintensity["#{r.unit.id}--#{r.role.id}"][0] if userintensity["#{r.unit.id}--#{r.role.id}"][0] > maxuserintensity
+  end
+end  
+
+userintensity.each do |key,ui|
+  opacity = 2.9 / maxuserintensity * ui[0]
+  s.add_path("M #{ui[1]} #{ui[2]} L #{ui[3]} #{ui[4]}", "relation", "stroke-width: #{opacity}")
+end  
 
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)

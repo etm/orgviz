@@ -1,7 +1,11 @@
+require File.expand_path(File.dirname(__FILE__) + '/utils')
+require File.expand_path(File.dirname(__FILE__) + '/node')
+require File.expand_path(File.dirname(__FILE__) + '/user')
+
 RNG = File.expand_path(File.dirname(__FILE__) + '/organisation.rng')
 
 class GraphWorker
-  attr_reader :nodes, :paths, :roots, :maxusers
+  attr_reader :nodes, :paths, :roots, :users, :maxusers
 
   def initialize(file,xpath,users,nopts)
     ### build node list with string ids referencing parents # {{{
@@ -25,6 +29,18 @@ class GraphWorker
           end  
         end
       end  
+
+      ### users
+      @users = []
+      doc.find("#{users.sub(/\/*$/,'')}").each do |u|
+        user = User.new(u.attributes['id'].to_s)
+        u.find("o:relation").each do |r|
+          unit = nodes.find{|n| n.id == r.attributes['unit'].to_s}
+          role = nodes.find{|n| n.id == r.attributes['role'].to_s}
+          user.relations << Relation.new(unit,role) if !unit.nil? && !role.nil? && unit.type == :unit && role.type == :role
+        end
+        @users << user
+      end
     end # }}}
 
     ### replace string ids with references to actual parent nodes # {{{
