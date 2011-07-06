@@ -12,10 +12,20 @@ class SVG
   def add_css(name,content)
     @css << " " * 6 << name << " {\n" << content.gsub(/^\s*/, ' ' * 8) << " " * 6 << "}\n"
   end
+  def add_js(content)
+    @js << content.gsub(/^\s*/, ' ' * 6) << "\n"
+  end
 
   def dump
     (@svg % [@css,@js,@defs,@res]).gsub(/\n+/,"\n")
   end  
+
+  def add_group(nid,options={})
+    opts = options.map{ |name,value| "#{name}=\"#{value}\"" }.join(' ')
+    @res << "<g id='#{nid}'#{opts == '' ? '' : " #{opts}"}>\n"
+    yield.to_s.strip
+    @res << "</g>\n"
+  end
 
   def add_path(d,cls=nil,stl=nil)
     @res << "  <path class='#{cls}' style='#{stl}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
@@ -86,12 +96,11 @@ class SVG
   
   def add_rectorbit(x1,y1,x2,y2,b,height,cls,position)
     bogerl = 10
-	if position == "left"
-		add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
-	elsif position == "right"
-		add_path("M #{x1} #{y1+(height/2)} h#{b} a #{bogerl} #{bogerl} 0 0 0 #{bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b} ",cls)
-	#  
-	end			
+    if position == "left"
+      add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
+    elsif position == "right"
+      add_path("M #{x1} #{y1+(height/2)} h#{b} a #{bogerl} #{bogerl} 0 0 0 #{bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b} ",cls)
+    end			
   end
   
   def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
@@ -102,7 +111,7 @@ class SVG
      add_circle(x,y,head,clsbody)
      
      add_text(x, y+10,:cls => clsnumber) do
-       add_tspan(:x => x,:y => y+10,:cls => clsnumberglow) { number }
+       #add_tspan(:x => x,:y => y+10,:cls => clsnumberglow) { number }
        add_tspan(:x => x,:y => y+10,:cls => clsnumbernormal) { number }
      end
   end

@@ -43,7 +43,6 @@ connectgap  = 30
 lineheight   = SVG::height_of('Text')
 maxtextwidth = 0
 
-
 gw.nodes.each do |n|
   if n.type == :unit
     lmaxx = lmaxx + xgap
@@ -63,12 +62,14 @@ gw.nodes.each do |n|
   end
 end
 
-
-
-
 ### Zeichnen
 s = SVG.new
 s.add_radialGradient("gradgray_radial", 'white', 'black')
+
+s.add_js <<-end
+  function mymousover(nid){
+  }
+end
 
 s.add_css '.unit', <<-end
   fill: #729fcf;
@@ -125,6 +126,16 @@ s.add_css '.user', <<-end
   stroke: #000000;
   stroke-width:1;
 end
+s.add_css '.userunit', <<-end
+  fill:#ffffff;
+  stroke: #204a87;
+  stroke-width:1;
+end
+s.add_css '.userrole', <<-end
+  fill:#ffffff;
+  stroke: #5c3566;
+  stroke-width:1;
+end
 s.add_css '.number', <<-end
   font-size:5px;
   font-style:normal;
@@ -136,7 +147,8 @@ s.add_css '.number', <<-end
   word-spacing:0px;
   writing-mode:lr-tb;
   text-anchor:start;
-  fill:#ffffff;
+# fill:#ffffff;
+  fill:#000000;
   fill-opacity:1;
   stroke:none;
   font-family:Arial;
@@ -146,46 +158,51 @@ s.add_css '.numbernormal', <<-end
   text-align:center;
 end
 s.add_css '.numberglow', <<-end
-  stroke: #000000;
-  stroke-opacity: 1;
-  stroke-width: 3;
-  text-anchor:middle;
-  text-align:center;
+ stroke: #000000;
+ stroke-opacity: 1;
+ stroke-width: 3;
+ text-anchor:middle;
+ text-align:center;
 end
 
-private
-def draw_node(s,x,y,lineheight,maxtextwidth,textgap,n,position)
+
+
+def draw_node(s,x,y,lineheight,maxtextwidth,textgap,n,position,nid)
   textposy = y + lineheight - lineheight * 0.3
-  s.add_rectangle(x,y,n.opacity,maxtextwidth,lineheight,n.type)
-  if position == "left"
-    s.add_user(x+maxtextwidth,y,n.users,'user','number','numbernormal','numberglow')
-    textgap = 3
-  elsif position == "right"
-    s.add_user(x,y,n.users,'user','number','numbernormal','numberglow')
-    textgap = 8 #0.5* user symbol width + textgap
-  end
-  s.add_text(x+textgap, textposy, :cls => 'btext') do
-    n.id
-  end
-  s.add_text(x+textgap, textposy,:cls => 'labeltext') do
-    n.id
-  end
+  s.add_group(nid,:onmouseover=>'mymousover(self)') do
+    s.add_rectangle(x,y,n.opacity,maxtextwidth,lineheight,n.type)
+    if position == "left"
+      s.add_user(x+maxtextwidth,y,n.users,'userunit','number','numbernormal','numberglow')
+      #s.add_user(x+maxtextwidth,y,n.users,'user','number','numbernormal','numberglow')
+      textgap = 3
+    elsif position == "right"
+      s.add_user(x,y,n.users,'userrole','number','numbernormal','numberglow')
+      #s.add_user(x,y,n.users,'user','number','numbernormal','numberglow')
+      textgap = 8 #0.5* user symbol width + textgap
+    end
+    s.add_text(x+textgap, textposy, :cls => 'btext') do
+      n.id
+    end
+    s.add_text(x+textgap, textposy,:cls => 'labeltext') do
+      n.id
+    end
+  end  
 end
 
 userintensity = {}
 maxuserintensity = 0
 maxtextwidth = maxtextwidth+5
-  gw.users.each do |u|
-    u.relations.each do |r|
-      x1 = lmaxx+maxtextwidth
-      y1 = r.unit.ly + 0.5*lineheight
-      x2 = rmaxx+lmaxx
-      y2 = r.role.ry
-      userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,x1,y1,x2,y2]
-      userintensity["#{r.unit.id}--#{r.role.id}"][0] += 1
-      maxuserintensity = userintensity["#{r.unit.id}--#{r.role.id}"][0] if userintensity["#{r.unit.id}--#{r.role.id}"][0] > maxuserintensity
-    end
-  end 
+gw.users.each do |u|
+  u.relations.each do |r|
+    x1 = lmaxx+maxtextwidth
+    y1 = r.unit.ly + 0.5*lineheight
+    x2 = rmaxx+lmaxx
+    y2 = r.role.ry + 0.5*lineheight
+    userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,x1,y1,x2,y2]
+    userintensity["#{r.unit.id}--#{r.role.id}"][0] += 1
+    maxuserintensity = userintensity["#{r.unit.id}--#{r.role.id}"][0] if userintensity["#{r.unit.id}--#{r.role.id}"][0] > maxuserintensity
+  end
+end 
 
 userintensity.each do |key,ui|
   opacity = 2.9 / maxuserintensity * ui[0]
@@ -193,17 +210,21 @@ userintensity.each do |key,ui|
 end
 
 orbits = []
+unodes = 0
+rnodes = 0
 gw.nodes.each do |n|
   if n.type == :unit
+    unodes += 1
     n.lx=lmaxx
     connectx=n.lx
     position="left"
-    draw_node(s,n.lx,n.ly,lineheight,maxtextwidth,textgap,n,position)
+    draw_node(s,n.lx,n.ly,lineheight,maxtextwidth,textgap,n,position,"u#{unodes}")
   elsif n.type == :role
+    rnodes += 1
     n.rx=rmaxx+lmaxx
     connectx=n.rx+maxtextwidth 
     position="right"
-    draw_node(s,n.rx,n.ry,lineheight,maxtextwidth,textgap,n,position)
+    draw_node(s,n.rx,n.ry,lineheight,maxtextwidth,textgap,n,position,"r#{rnodes}")
   end    
   n.parents.each do |p|
     if position == "left"

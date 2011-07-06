@@ -60,6 +60,16 @@
         stroke: #000000;
         stroke-width:1;
       }
+      .userunit {
+        fill:#ffffff;
+        stroke: #204a87;
+        stroke-width:1;
+      }
+      .userrole {
+        fill:#ffffff;
+        stroke: #5c3566;
+        stroke-width:1;
+      }
       .number {
         font-size:5px;
         font-style:normal;
@@ -71,7 +81,8 @@
         word-spacing:0px;
         writing-mode:lr-tb;
         text-anchor:start;
-        fill:#ffffff;
+        # fill:#ffffff;
+        fill:#000000;
         fill-opacity:1;
         stroke:none;
         font-family:Arial;
@@ -89,59 +100,76 @@
       }
     ]]></style>
     <script type="text/javascript"><![CDATA[
+      function mymousover(nid){
+      type = 'user';
+      }
     ]]></script>
   <radialGradient id="gradgray_radial" cx="50%" cy="50%" r="70%" fx="70%" fy="30%">
     <stop offset="0%" stop-color="white" stop-opacity="1"/>
     <stop offset="100%" stop-color="black" stop-opacity="1"/>
   </radialGradient>
   </defs>
-  <path class='relation' style='stroke-width: 2.9' d="M 97.364 68.552 L 150 42.744"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 97.364 68.552 L 150 23.872"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 97.364 68.552 L 150 80.488"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 97.364 49.68 L 150 61.616"/>
-  <path class='relation' style='stroke-width: 1.45' d="M 97.364 49.68 L 150 23.872"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 97.364 68.552 L 150 49.68"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 97.364 68.552 L 150 30.808"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 97.364 68.552 L 150 87.424"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 97.364 49.68 L 150 68.552"/>
+  <path class='relation' style='stroke-width: 1.45' d="M 97.364 49.68 L 150 30.808"/>
+<g id='u1' onmouseover="mymousover(self)">
   <rect class='unit' fill-opacity='0' x="30" y="23.872" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 97.364 23.872 L 102.364 30.872 A 1 1 0 0 1 92.364 30.872 z"/>
-  <circle class='user' cx="97.364" cy="23.872" r="3"/>
-  <text x='97.364' y='33.872' class='number'><tspan class='numberglow' x='97.364' y='33.872'>0</tspan><tspan class='numbernormal' x='97.364' y='33.872'>0</tspan></text>
+  <path class='userunit' style='' d="M 97.364 23.872 L 102.364 30.872 A 1 1 0 0 1 92.364 30.872 z"/>
+  <circle class='userunit' cx="97.364" cy="23.872" r="3"/>
+  <text x='97.364' y='33.872' class='number'><tspan class='numbernormal' x='97.364' y='33.872'>0</tspan></text>
   <text x='33' y='33.5824' class='btext'>WebBank</text>
   <text x='33' y='33.5824' class='labeltext'>WebBank</text>
+</g>
+<g id='u2' onmouseover="mymousover(self)">
   <rect class='unit' fill-opacity='0.5' x="30" y="42.744" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 97.364 42.744 L 102.364 49.744 A 1 1 0 0 1 92.364 49.744 z"/>
-  <circle class='user' cx="97.364" cy="42.744" r="3"/>
-  <text x='97.364' y='52.744' class='number'><tspan class='numberglow' x='97.364' y='52.744'>3</tspan><tspan class='numbernormal' x='97.364' y='52.744'>3</tspan></text>
+  <path class='userunit' style='' d="M 97.364 42.744 L 102.364 49.744 A 1 1 0 0 1 92.364 49.744 z"/>
+  <circle class='userunit' cx="97.364" cy="42.744" r="3"/>
+  <text x='97.364' y='52.744' class='number'><tspan class='numbernormal' x='97.364' y='52.744'>3</tspan></text>
   <text x='33' y='52.4544' class='btext'>Marketing</text>
   <text x='33' y='52.4544' class='labeltext'>Marketing</text>
+</g>
+<g id='u3' onmouseover="mymousover(self)">
   <rect class='unit' fill-opacity='1.0' x="30" y="61.616" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 97.364 61.616 L 102.364 68.616 A 1 1 0 0 1 92.364 68.616 z"/>
-  <circle class='user' cx="97.364" cy="61.616" r="3"/>
-  <text x='97.364' y='71.616' class='number'><tspan class='numberglow' x='97.364' y='71.616'>6</tspan><tspan class='numbernormal' x='97.364' y='71.616'>6</tspan></text>
+  <path class='userunit' style='' d="M 97.364 61.616 L 102.364 68.616 A 1 1 0 0 1 92.364 68.616 z"/>
+  <circle class='userunit' cx="97.364" cy="61.616" r="3"/>
+  <text x='97.364' y='71.616' class='number'><tspan class='numbernormal' x='97.364' y='71.616'>6</tspan></text>
   <text x='33' y='71.3264' class='btext'>Accounting</text>
   <text x='33' y='71.3264' class='labeltext'>Accounting</text>
+</g>
+<g id='r1' onmouseover="mymousover(self)">
   <rect class='role' fill-opacity='0.5' x="150" y="23.872" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 150 23.872 L 155 30.872 A 1 1 0 0 1 145 30.872 z"/>
-  <circle class='user' cx="150" cy="23.872" r="3"/>
-  <text x='150' y='33.872' class='number'><tspan class='numberglow' x='150' y='33.872'>3</tspan><tspan class='numbernormal' x='150' y='33.872'>3</tspan></text>
+  <path class='userrole' style='' d="M 150 23.872 L 155 30.872 A 1 1 0 0 1 145 30.872 z"/>
+  <circle class='userrole' cx="150" cy="23.872" r="3"/>
+  <text x='150' y='33.872' class='number'><tspan class='numbernormal' x='150' y='33.872'>3</tspan></text>
   <text x='158' y='33.5824' class='btext'>Secretary</text>
   <text x='158' y='33.5824' class='labeltext'>Secretary</text>
+</g>
+<g id='r2' onmouseover="mymousover(self)">
   <rect class='role' fill-opacity='0.333333333333333' x="150" y="42.744" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 150 42.744 L 155 49.744 A 1 1 0 0 1 145 49.744 z"/>
-  <circle class='user' cx="150" cy="42.744" r="3"/>
-  <text x='150' y='52.744' class='number'><tspan class='numberglow' x='150' y='52.744'>2</tspan><tspan class='numbernormal' x='150' y='52.744'>2</tspan></text>
+  <path class='userrole' style='' d="M 150 42.744 L 155 49.744 A 1 1 0 0 1 145 49.744 z"/>
+  <circle class='userrole' cx="150" cy="42.744" r="3"/>
+  <text x='150' y='52.744' class='number'><tspan class='numbernormal' x='150' y='52.744'>2</tspan></text>
   <text x='158' y='52.4544' class='btext'>JA</text>
   <text x='158' y='52.4544' class='labeltext'>JA</text>
+</g>
+<g id='r3' onmouseover="mymousover(self)">
   <rect class='role' fill-opacity='0.333333333333333' x="150" y="61.616" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 150 61.616 L 155 68.616 A 1 1 0 0 1 145 68.616 z"/>
-  <circle class='user' cx="150" cy="61.616" r="3"/>
-  <text x='150' y='71.616' class='number'><tspan class='numberglow' x='150' y='71.616'>2</tspan><tspan class='numbernormal' x='150' y='71.616'>2</tspan></text>
+  <path class='userrole' style='' d="M 150 61.616 L 155 68.616 A 1 1 0 0 1 145 68.616 z"/>
+  <circle class='userrole' cx="150" cy="61.616" r="3"/>
+  <text x='150' y='71.616' class='number'><tspan class='numbernormal' x='150' y='71.616'>2</tspan></text>
   <text x='158' y='71.3264' class='btext'>Analyst</text>
   <text x='158' y='71.3264' class='labeltext'>Analyst</text>
+</g>
+<g id='r4' onmouseover="mymousover(self)">
   <rect class='role' fill-opacity='0.333333333333333' x="150" y="80.488" width="67.364" height="13.872"/>
-  <path class='user' style='' d="M 150 80.488 L 155 87.488 A 1 1 0 0 1 145 87.488 z"/>
-  <circle class='user' cx="150" cy="80.488" r="3"/>
-  <text x='150' y='90.488' class='number'><tspan class='numberglow' x='150' y='90.488'>2</tspan><tspan class='numbernormal' x='150' y='90.488'>2</tspan></text>
+  <path class='userrole' style='' d="M 150 80.488 L 155 87.488 A 1 1 0 0 1 145 87.488 z"/>
+  <circle class='userrole' cx="150" cy="80.488" r="3"/>
+  <text x='150' y='90.488' class='number'><tspan class='numbernormal' x='150' y='90.488'>2</tspan></text>
   <text x='158' y='90.1984' class='btext'>SA</text>
   <text x='158' y='90.1984' class='labeltext'>SA</text>
+</g>
   <path class='unitconnect' style='' d="M 30 49.68 h -10 a 10 10 0 0 1 -10 -10 V 40.808 a 10 10 0 0 1 10 -10 h 10 "/>
   <path class='unitconnect' style='' d="M 30 68.552 h -17 a 10 10 0 0 1 -10 -10 V 40.808 a 10 10 0 0 1 10 -10 h 17 "/>
   <path class='roleconnect' style='' d="M 217.364 87.424 h17 a 10 10 0 0 0 10 -10 V 59.68 a 10 10 0 0 0 -10 -10 h -17 "/>
