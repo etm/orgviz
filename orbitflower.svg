@@ -31,6 +31,9 @@
         stroke:none;
         font-family:Arial;
       }
+      .labeltext {
+        font-weight:bold;
+      }
       .btext {
         fill: #ffffff;
         stroke: #ffffff;
@@ -67,7 +70,8 @@
         stroke-width:1;
       }
       .relation {
-        stroke: #000000;
+        fill:none;
+        stroke: #777676;
         stroke-width:1;
       }
       .number {
@@ -104,37 +108,37 @@
   <path class='unitconnect' style='' d="M 270.614954735761 207.352315082997 L 287.970651846809 184.119153916475 A 10 10 0 0 1 301.5930196776 182.553562378996 A 84.2000038380983 84.2000038380983 0 0 1 322.943844729252 215.484090974436 A 10 10 0 0 1 315.955481383844 227.281665298515 L 287.662317768821 233.645382188318"/>
   <path class='unitconnect' style='' d="M 218.141293877999 206.19120403331 L 199.018018098213 178.078923381427 A 10 10 0 0 1 201.95947859726 164.660872314684 A 89.2000038380983 89.2000038380983 0 0 1 327.853781687482 214.377122627214 A 10 10 0 0 1 320.833613041607 226.184472731308 L 287.662317768821 233.645382188318"/>
   <path class='roleconnect' style='' d="M 285.227053140782 261.09200057949 L 321.175256345028 276.215713297808 A 10 10 0 0 1 326.033357050046 289.088134844639 A 94.2000038380983 94.2000038380983 0 0 1 214.451235650976 333.152437531185 A 10 10 0 0 1 209.203362120934 320.433939099684 L 225.118622998429 284.82910134972"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 L 225.118622998429 284.82910134972"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 L 199.947585998037 255.423533414152"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 L 285.227053140782 261.09200057949"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 270.614954735761 207.352315082997 L 260.166037462285 285.604613092788"/>
-  <path class='relation' style='stroke-width: 1.45' d="M 270.614954735761 207.352315082997 L 199.947585998037 255.423533414152"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 Q 243.564003838098 243.564003838098 225.118622998429 284.82910134972"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 Q 243.564003838098 243.564003838098 199.947585998037 255.423533414152"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 Q 243.564003838098 243.564003838098 285.227053140782 261.09200057949"/>
+  <path class='relation' style='stroke-width: 2.9' d="M 270.614954735761 207.352315082997 Q 243.564003838098 243.564003838098 260.166037462285 285.604613092788"/>
+  <path class='relation' style='stroke-width: 1.45' d="M 270.614954735761 207.352315082997 Q 243.564003838098 243.564003838098 199.947585998037 255.423533414152"/>
   <circle class='unit' cx="287.662317768821" cy="233.645382188318" r="5"/>
   <text x='287.662317768821' y='233.645382188318' class='number'><tspan class='numberglow' x='287.662317768821' y='236.419782188318'>0</tspan><tspan class='numbernormal' x='287.662317768821' y='236.419782188318'>0</tspan></text>
   <text x='295.540449426584' y='235.54818962111' class='right btext'>WebBank</text>
-  <text x='295.540449426584' y='235.54818962111' class='right'>WebBank</text>
+  <text x='295.540449426584' y='235.54818962111' class='right labeltext'>WebBank</text>
   <circle class='unit' cx="270.614954735761" cy="207.352315082997" r="17"/>
   <text x='270.614954735761' y='207.352315082997' class='number'><tspan class='numberglow' x='270.614954735761' y='210.126715082997'>3</tspan><tspan class='numbernormal' x='270.614954735761' y='210.126715082997'>3</tspan></text>
   <text x='283.78898407672' y='190.732875778484' class='right btext'>Marketing</text>
-  <text x='283.78898407672' y='190.732875778484' class='right'>Marketing</text>
+  <text x='283.78898407672' y='190.732875778484' class='right labeltext'>Marketing</text>
   <circle class='unit' cx="218.141293877999" cy="206.19120403331" r="29"/>
   <text x='218.141293877999' y='206.19120403331' class='number'><tspan class='numberglow' x='218.141293877999' y='208.96560403331'>6</tspan><tspan class='numbernormal' x='218.141293877999' y='208.96560403331'>6</tspan></text>
   <text x='198.830264536417' y='179.213082300822' class='left btext'>Accounting</text>
-  <text x='198.830264536417' y='179.213082300822' class='left'>Accounting</text>
+  <text x='198.830264536417' y='179.213082300822' class='left labeltext'>Accounting</text>
   <circle class='role' cx="199.947585998037" cy="255.423533414152" r="17"/>
   <text x='199.947585998037' y='255.423533414152' class='number'><tspan class='numberglow' x='199.947585998037' y='258.197933414152'>3</tspan><tspan class='numbernormal' x='199.947585998037' y='258.197933414152'>3</tspan></text>
   <text x='180.543182451149' y='266.819975575066' class='left btext'>Secretary</text>
-  <text x='180.543182451149' y='266.819975575066' class='left'>Secretary</text>
+  <text x='180.543182451149' y='266.819975575066' class='left labeltext'>Secretary</text>
   <circle class='role' cx="225.118622998429" cy="284.82910134972" r="13"/>
   <text x='225.118622998429' y='284.82910134972' class='number'><tspan class='numberglow' x='225.118622998429' y='287.60350134972'>2</tspan><tspan class='numbernormal' x='225.118622998429' y='287.60350134972'>2</tspan></text>
   <text x='216.813536039264' y='310.569380599708' class='left btext'>JA</text>
-  <text x='216.813536039264' y='310.569380599708' class='left'>JA</text>
+  <text x='216.813536039264' y='310.569380599708' class='left labeltext'>JA</text>
   <circle class='role' cx="260.166037462285" cy="285.604613092788" r="13"/>
   <text x='260.166037462285' y='285.604613092788' class='number'><tspan class='numberglow' x='260.166037462285' y='288.379013092788'>2</tspan><tspan class='numbernormal' x='260.166037462285' y='288.379013092788'>2</tspan></text>
   <text x='267.940958231927' y='311.567937736665' class='right btext'>Analyst</text>
-  <text x='267.940958231927' y='311.567937736665' class='right'>Analyst</text>
+  <text x='267.940958231927' y='311.567937736665' class='right labeltext'>Analyst</text>
   <circle class='role' cx="285.227053140782" cy="261.09200057949" r="13"/>
   <text x='285.227053140782' y='261.09200057949' class='number'><tspan class='numberglow' x='285.227053140782' y='263.86640057949'>2</tspan><tspan class='numbernormal' x='285.227053140782' y='263.86640057949'>2</tspan></text>
   <text x='300.209787542197' y='273.069238152263' class='right btext'>SA</text>
-  <text x='300.209787542197' y='273.069238152263' class='right'>SA</text>
+  <text x='300.209787542197' y='273.069238152263' class='right labeltext'>SA</text>
 </svg>

@@ -89,6 +89,9 @@ s.add_css 'text', <<-end
   stroke:none;
   font-family:Arial;
 end
+s.add_css '.labeltext', <<-end
+  font-weight:bold;
+end
 s.add_css '.btext', <<-end
   fill: #ffffff;
   stroke: #ffffff;
@@ -125,7 +128,8 @@ s.add_css '.roleconnect', <<-end
   stroke-width:1;
 end
 s.add_css '.relation', <<-end
-  stroke: #000000;
+  fill:none;
+  stroke: #777676;
   stroke-width:1;
 end
 s.add_css '.number', <<-end
@@ -192,7 +196,7 @@ end
 
 userintensity.each do |key,ui|
   opacity = 2.9 / maxuserintensity * ui[0]
-  s.add_path("M #{ui[1]} #{ui[2]} L #{ui[3]} #{ui[4]}", "relation", "stroke-width: #{opacity}")
+  s.add_path("M #{ui[1]} #{ui[2]} Q #{center_x} #{center_y} #{ui[3]} #{ui[4]}", "relation", "stroke-width: #{opacity}")
 end  
 
 gw.nodes.each do |n|
@@ -235,7 +239,7 @@ gw.nodes.each do |n|
   s.add_text x, y, :cls => cls + ' btext' do
     n.id
   end
-  s.add_text x, y, :cls => cls do
+  s.add_text x, y, :cls => cls + ' labeltext' do
     n.id
   end
 
