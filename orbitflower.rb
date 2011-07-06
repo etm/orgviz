@@ -196,6 +196,7 @@ end
 
 userintensity.each do |key,ui|
   opacity = 2.9 / maxuserintensity * ui[0]
+  #s.add_path("M #{ui[1]} #{ui[2]} C #{center_x-10}, #{center_y-10} #{center_x+10}, #{center_y+10} #{ui[3]}, #{ui[4]}", "relation", "stroke-width: #{opacity}")
   s.add_path("M #{ui[1]} #{ui[2]} Q #{center_x} #{center_y} #{ui[3]} #{ui[4]}", "relation", "stroke-width: #{opacity}")
 end  
 
