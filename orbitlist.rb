@@ -27,31 +27,35 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :opacity => 1.0, :ly =>0, :lx =>0, :ry =>0, :rx =>0)
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :opacity => 1.0, :y =>0, :x =>0, :desc => '')
 gw.rank_long!
 puts gw.debug if debug
 
 ### Rechteckbreite, x breite, y positionen
 textgap = 3
-lmaxx  = 0
-rmaxx  = 0
-ly       = 5
-ry       = 5
-xgap    = 10
+bogerl  = 10
+posx    = {}
+xgap    = 5
 ygap    = 5
+unity   = ygap
+roley   = ygap
 connectgap  = 30
 lineheight   = SVG::height_of('Text')
 maxtextwidth = 0
 
+unodes = 0
+rnodes = 0
 gw.nodes.each do |n|
   if n.type == :unit
-    lmaxx = lmaxx + xgap
-    ly = ly + lineheight + ygap
-    n.ly =ly
+    unodes += 1
+    unity += lineheight + ygap
+    n.y = unity
+    n.desc = "u#{unodes}"
   elsif n.type == :role
-    rmaxx = rmaxx + connectgap
-    ry = ry + lineheight + ygap
-    n.ry =ry
+    rnodes += 1
+    roley += lineheight + ygap
+    n.y = roley
+    n.desc = "r#{rnodes}"
   end
 
   maxtextwidth = (n.twidth + textgap) if maxtextwidth < n.twidth 
@@ -61,13 +65,22 @@ gw.nodes.each do |n|
     n.opacity = 0
   end
 end
+maxtextwidth += 5
 
 ### Zeichnen
 s = SVG.new
 s.add_radialGradient("gradgray_radial", 'white', 'black')
 
 s.add_js <<-end
-  function mymousover(nid){
+  function relover(nid){
+    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).addClass('relation'+$(nid).attr('class'))
+    });  
+  }
+  function relout(nid){
+    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).removeClass('relation'+$(nid).attr('class'))
+    });  
   }
 end
 
@@ -121,6 +134,12 @@ s.add_css '.relation', <<-end
   stroke: #777676;
   stroke-width:1;
 end
+s.add_css '.relationrole', <<-end
+  stroke: #5c3566;
+end
+s.add_css '.relationunit', <<-end
+  stroke: #204a87;
+end
 s.add_css '.user', <<-end
   fill: url(#gradgray_radial);
   stroke: #000000;
@@ -147,7 +166,6 @@ s.add_css '.number', <<-end
   word-spacing:0px;
   writing-mode:lr-tb;
   text-anchor:start;
-# fill:#ffffff;
   fill:#000000;
   fill-opacity:1;
   stroke:none;
@@ -165,91 +183,81 @@ s.add_css '.numberglow', <<-end
  text-align:center;
 end
 
-
-
-def draw_node(s,x,y,lineheight,maxtextwidth,textgap,n,position,nid)
-  textposy = y + lineheight - lineheight * 0.3
-  s.add_group(nid,:onmouseover=>'mymousover(self)') do
-    s.add_rectangle(x,y,n.opacity,maxtextwidth,lineheight,n.type)
-    if position == "left"
-      s.add_user(x+maxtextwidth,y,n.users,'userunit','number','numbernormal','numberglow')
-      #s.add_user(x+maxtextwidth,y,n.users,'user','number','numbernormal','numberglow')
+def draw_node(s,lineheight,maxtextwidth,textgap,n)
+  textposy = n.y + lineheight - lineheight * 0.3
+  s.add_group(n.desc,:class=>n.type,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+    s.add_rectangle(n.x,n.y,n.opacity,maxtextwidth,lineheight,n.type)
+    if n.type == :unit
+      s.add_user(n.x+maxtextwidth,n.y,n.users,'userunit','number','numbernormal','numberglow')
       textgap = 3
-    elsif position == "right"
-      s.add_user(x,y,n.users,'userrole','number','numbernormal','numberglow')
-      #s.add_user(x,y,n.users,'user','number','numbernormal','numberglow')
+    elsif n.type == :role
+      s.add_user(n.x,n.y,n.users,'userrole','number','numbernormal','numberglow')
       textgap = 8 #0.5* user symbol width + textgap
     end
-    s.add_text(x+textgap, textposy, :cls => 'btext') do
+    s.add_text(n.x+textgap, textposy, :cls => 'btext') do
       n.id
     end
-    s.add_text(x+textgap, textposy,:cls => 'labeltext') do
+    s.add_text(n.x+textgap, textposy,:cls => 'labeltext') do
       n.id
     end
   end  
 end
 
-userintensity = {}
-maxuserintensity = 0
-maxtextwidth = maxtextwidth+5
-gw.users.each do |u|
-  u.relations.each do |r|
-    x1 = lmaxx+maxtextwidth
-    y1 = r.unit.ly + 0.5*lineheight
-    x2 = rmaxx+lmaxx
-    y2 = r.role.ry + 0.5*lineheight
-    userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,x1,y1,x2,y2]
-    userintensity["#{r.unit.id}--#{r.role.id}"][0] += 1
-    maxuserintensity = userintensity["#{r.unit.id}--#{r.role.id}"][0] if userintensity["#{r.unit.id}--#{r.role.id}"][0] > maxuserintensity
-  end
-end 
-
-userintensity.each do |key,ui|
-  opacity = 2.9 / maxuserintensity * ui[0]
-  s.add_path("M #{ui[1]} #{ui[2]} L #{ui[3]} #{ui[4]}", "relation", "stroke-width: #{opacity}")
-end
-
 orbits = []
-unodes = 0
-rnodes = 0
 gw.nodes.each do |n|
-  if n.type == :unit
-    unodes += 1
-    n.lx=lmaxx
-    connectx=n.lx
-    position="left"
-    draw_node(s,n.lx,n.ly,lineheight,maxtextwidth,textgap,n,position,"u#{unodes}")
-  elsif n.type == :role
-    rnodes += 1
-    n.rx=rmaxx+lmaxx
-    connectx=n.rx+maxtextwidth 
-    position="right"
-    draw_node(s,n.rx,n.ry,lineheight,maxtextwidth,textgap,n,position,"r#{rnodes}")
-  end    
   n.parents.each do |p|
-    if position == "left"
-      i1, i2 = [n.ly, p.ly].sort{|a,b|b<=>a}
-    elsif position == "right"
-      i1, i2 = [n.ry, p.ry].sort{|a,b|b<=>a}
+    if n.type == :unit
+      i1, i2 = [n.y, p.y].sort{|a,b|b<=>a}
+    elsif n.type == :role
+      i1, i2 = [n.y, p.y].sort{|a,b|b<=>a}
     end
     orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-    orbits << [orb,i1,i2,"#{n.type}connect",position,connectx]
+    orbits << [orb,i1,i2,"#{n.type}connect",n.type]
   end
- end
- 
-locount  = 2
-rocount  = 2
-orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
+end
+orbits = orbits.sort{|a,b|a[0]<=>b[0]}
 
+locount = rocount  = 1
+orbits.each do |o|
   if o[0] == 1 
-    s.add_rectorbit(o[5],o[1],o[5],o[2],o[0]*5+5,lineheight,o[3],o[4])
-  elsif o[0] != 1 && o[4] == "left"
-    s.add_rectorbit(o[5],o[1],o[5],o[2],o[0]+locount*5+5,lineheight,o[3],o[4])
+    o[5] = xgap
+  elsif o[0] != 1 && o[4] == :unit
     locount += 1
-  elsif o[0] != 1 && o[4] == "right"
-    s.add_rectorbit(o[5],o[1],o[5],o[2],o[0]+rocount*5+5,lineheight,o[3],o[4])
+    o[5] = locount*xgap
+  elsif o[0] != 1 && o[4] == :role
     rocount += 1
+    o[5] = rocount*xgap
   end
+end
+posx[:unit] = xgap + locount * xgap + bogerl
+posx[:role] = xgap + locount * xgap + bogerl + maxtextwidth + connectgap + maxtextwidth
+
+orbits.each do |o|
+  s.add_rectorbit(posx[o[4]],o[1],posx[o[4]],o[2],o[5],lineheight,o[3],o[4] == :unit ? :left : :right,bogerl)
+end
+posx[:role] = posx[:role] - maxtextwidth
+
+userintensity = {}
+maxuserintensity = 0
+gw.users.each do |u|
+  u.relations.each do |r|
+    x1 = posx[:unit] + maxtextwidth
+    y1 = r.unit.y + 0.5*lineheight
+    x2 = posx[:role]
+    y2 = r.role.y + 0.5*lineheight
+    userintensity["#{r.unit.desc}--#{r.role.desc}"] ||= [0,r.unit.desc,r.role.desc,x1,y1,x2,y2]
+    userintensity["#{r.unit.desc}--#{r.role.desc}"][0] += 1
+    maxuserintensity = userintensity["#{r.unit.desc}--#{r.role.desc}"][0] if userintensity["#{r.unit.desc}--#{r.role.desc}"][0] > maxuserintensity
+  end
+end 
+userintensity.each do |key,ui|
+  opacity = 2.9 / maxuserintensity * ui[0]
+  s.add_path("M #{ui[3]} #{ui[4]} L #{ui[5]} #{ui[6]}", "relation #{ui[1]} #{ui[2]}", "stroke-width: #{opacity}")
+end
+
+gw.nodes.each do |n|
+  n.x = posx[n.type]
+  draw_node(s,lineheight,maxtextwidth,textgap,n)
 end
 
 File.open('orbitlist.svg','w'){|f|f.write s.dump}

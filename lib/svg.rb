@@ -94,20 +94,18 @@ class SVG
     end  
   end
   
-  def add_rectorbit(x1,y1,x2,y2,b,height,cls,position)
-    bogerl = 10
-    if position == "left"
-      add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl} #{-bogerl} h #{b} ",cls)
-    elsif position == "right"
-      add_path("M #{x1} #{y1+(height/2)} h#{b} a #{bogerl} #{bogerl} 0 0 0 #{bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b} ",cls)
+  def add_rectorbit(x1,y1,x2,y2,b,height,cls,position,bogerl=10)
+    if position == :left
+      add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl}  #{-bogerl} h #{b} ",cls)
+    elsif position == :right
+      add_path("M #{x1} #{y1+(height/2)} h #{b}  a #{bogerl} #{bogerl} 0 0 0 #{bogerl}  #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b}",cls)
     end			
   end
   
   def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
-     bogerl = 1
      head = 3
-	 add_path("M #{x} #{y} L #{5+x} #{y+7} A #{bogerl} #{bogerl} 0 0 1 #{x-5} #{y+7} z",clsbody)
-    # add_path("M #{x} #{y} L #{5+x} #{y+10} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{bogerl} h #{-8} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} z",clsbody)
+	 bogerl = 11+head
+     add_path("M #{x} #{y} L #{5+x} #{y+11} A #{bogerl} #{bogerl} 0 0 1 #{x-5} #{y+11} z",clsbody)
      add_circle(x,y,head,clsbody)
      
      add_text(x, y+10,:cls => clsnumber) do

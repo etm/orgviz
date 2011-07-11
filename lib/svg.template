@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1">
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
@@ -7,7 +7,10 @@
     <style type="text/css"><![CDATA[
 %s
     ]]></style>
-    <script type="text/javascript"><![CDATA[
+    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-1.6.2.min.js"/>
+    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
+    <script type="text/ecmascript"><![CDATA[
+
 %s
     ]]></script>
 %s

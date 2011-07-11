@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1">
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
@@ -102,7 +102,9 @@
         text-align:center;
       }
     ]]></style>
-    <script type="text/javascript"><![CDATA[
+    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-1.6.2.min.js"/>
+    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
+    <script type="text/ecmascript"><![CDATA[
     ]]></script>
   </defs>
   <path class='unitconnect' style='' d="M 270.614954735761 207.352315082997 L 287.970651846809 184.119153916475 A 10 10 0 0 1 301.5930196776 182.553562378996 A 84.2000038380983 84.2000038380983 0 0 1 322.943844729252 215.484090974436 A 10 10 0 0 1 315.955481383844 227.281665298515 L 287.662317768821 233.645382188318"/>
