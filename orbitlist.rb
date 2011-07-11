@@ -39,12 +39,12 @@ xgap    = 5
 ygap    = 5
 unity   = ygap
 roley   = ygap
-connectgap  = 30
-lineheight   = SVG::height_of('Text')
+connectgap   = 30
+lineheight   = SVG::height_of('Text') + textgap
 maxtextwidth = 0
+usersymbolwidth = 5
 
-unodes = 0
-rnodes = 0
+unodes = rnodes = 0
 gw.nodes.each do |n|
   if n.type == :unit
     unodes += 1
@@ -69,7 +69,6 @@ maxtextwidth += 5
 
 ### Zeichnen
 s = SVG.new
-s.add_radialGradient("gradgray_radial", 'white', 'black')
 
 s.add_js <<-end
   function relover(nid){
@@ -140,11 +139,6 @@ end
 s.add_css '.relationunit', <<-end
   stroke: #204a87;
 end
-s.add_css '.user', <<-end
-  fill: url(#gradgray_radial);
-  stroke: #000000;
-  stroke-width:1;
-end
 s.add_css '.userunit', <<-end
   fill:#ffffff;
   stroke: #204a87;
@@ -183,21 +177,20 @@ s.add_css '.numberglow', <<-end
  text-align:center;
 end
 
-def draw_node(s,lineheight,maxtextwidth,textgap,n)
-  textposy = n.y + lineheight - lineheight * 0.3
+def draw_node(s,lineheight,maxtextwidth,textgap,usersymbolwidth,n)
+  textposy = n.y + lineheight - textgap / 2 - lineheight * 0.2
   s.add_group(n.desc,:class=>n.type,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
     s.add_rectangle(n.x,n.y,n.opacity,maxtextwidth,lineheight,n.type)
     if n.type == :unit
       s.add_user(n.x+maxtextwidth,n.y,n.users,'userunit','number','numbernormal','numberglow')
-      textgap = 3
     elsif n.type == :role
       s.add_user(n.x,n.y,n.users,'userrole','number','numbernormal','numberglow')
-      textgap = 8 #0.5* user symbol width + textgap
+      textgap += usersymbolwidth
     end
-    s.add_text(n.x+textgap, textposy, :cls => 'btext') do
+    s.add_text(n.x + textgap, textposy, :cls => 'btext') do
       n.id
     end
-    s.add_text(n.x+textgap, textposy,:cls => 'labeltext') do
+    s.add_text(n.x + textgap, textposy,:cls => 'labeltext') do
       n.id
     end
   end  
@@ -257,7 +250,7 @@ end
 
 gw.nodes.each do |n|
   n.x = posx[n.type]
-  draw_node(s,lineheight,maxtextwidth,textgap,n)
+  draw_node(s,lineheight,maxtextwidth,textgap,usersymbolwidth,n)
 end
 
 File.open('orbitlist.svg','w'){|f|f.write s.dump}
