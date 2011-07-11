@@ -48,13 +48,13 @@ rnodes = 0
 gw.nodes.each do |n|
   if n.type == :unit
     unodes += 1
-    unity += lineheight + ygap
     n.y = unity
+    unity += lineheight + ygap
     n.desc = "u#{unodes}"
   elsif n.type == :role
     rnodes += 1
-    roley += lineheight + ygap
     n.y = roley
+    roley += lineheight + ygap
     n.desc = "r#{rnodes}"
   end
 
