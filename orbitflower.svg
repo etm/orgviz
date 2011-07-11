@@ -74,6 +74,12 @@
         stroke: #777676;
         stroke-width:1;
       }
+      .relationrole {
+        stroke: #5c3566;
+      }
+      .relationunit {
+        stroke: #204a87;
+      }
       .number {
         font-size:8px;
         font-style:normal;
@@ -105,42 +111,66 @@
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-1.6.2.min.js"/>
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
     <script type="text/ecmascript"><![CDATA[
+      function relover(nid){
+      $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).addClass('relation'+$(nid).attr('class'))
+      });  
+      }
+      function relout(nid){
+      $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).removeClass('relation'+$(nid).attr('class'))
+      });  
+      }
     ]]></script>
   </defs>
-  <path class='unitconnect' style='' d="M 270.614954735761 207.352315082997 L 287.970651846809 184.119153916475 A 10 10 0 0 1 301.5930196776 182.553562378996 A 84.2000038380983 84.2000038380983 0 0 1 322.943844729252 215.484090974436 A 10 10 0 0 1 315.955481383844 227.281665298515 L 287.662317768821 233.645382188318"/>
-  <path class='unitconnect' style='' d="M 218.141293877999 206.19120403331 L 199.018018098213 178.078923381427 A 10 10 0 0 1 201.95947859726 164.660872314684 A 89.2000038380983 89.2000038380983 0 0 1 327.853781687482 214.377122627214 A 10 10 0 0 1 320.833613041607 226.184472731308 L 287.662317768821 233.645382188318"/>
-  <path class='roleconnect' style='' d="M 285.227053140782 261.09200057949 L 321.175256345028 276.215713297808 A 10 10 0 0 1 326.033357050046 289.088134844639 A 94.2000038380983 94.2000038380983 0 0 1 214.451235650976 333.152437531185 A 10 10 0 0 1 209.203362120934 320.433939099684 L 225.118622998429 284.82910134972"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 Q 243.564003838098 243.564003838098 225.118622998429 284.82910134972"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 Q 243.564003838098 243.564003838098 199.947585998037 255.423533414152"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 218.141293877999 206.19120403331 Q 243.564003838098 243.564003838098 285.227053140782 261.09200057949"/>
-  <path class='relation' style='stroke-width: 2.9' d="M 270.614954735761 207.352315082997 Q 243.564003838098 243.564003838098 260.166037462285 285.604613092788"/>
-  <path class='relation' style='stroke-width: 1.45' d="M 270.614954735761 207.352315082997 Q 243.564003838098 243.564003838098 199.947585998037 255.423533414152"/>
-  <circle class='unit' cx="287.662317768821" cy="233.645382188318" r="5"/>
-  <text x='287.662317768821' y='233.645382188318' class='number'><tspan class='numberglow' x='287.662317768821' y='236.419782188318'>0</tspan><tspan class='numbernormal' x='287.662317768821' y='236.419782188318'>0</tspan></text>
-  <text x='295.540449426584' y='235.54818962111' class='right btext'>WebBank</text>
-  <text x='295.540449426584' y='235.54818962111' class='right labeltext'>WebBank</text>
-  <circle class='unit' cx="270.614954735761" cy="207.352315082997" r="17"/>
-  <text x='270.614954735761' y='207.352315082997' class='number'><tspan class='numberglow' x='270.614954735761' y='210.126715082997'>3</tspan><tspan class='numbernormal' x='270.614954735761' y='210.126715082997'>3</tspan></text>
-  <text x='283.78898407672' y='190.732875778484' class='right btext'>Marketing</text>
-  <text x='283.78898407672' y='190.732875778484' class='right labeltext'>Marketing</text>
-  <circle class='unit' cx="218.141293877999" cy="206.19120403331" r="29"/>
-  <text x='218.141293877999' y='206.19120403331' class='number'><tspan class='numberglow' x='218.141293877999' y='208.96560403331'>6</tspan><tspan class='numbernormal' x='218.141293877999' y='208.96560403331'>6</tspan></text>
-  <text x='198.830264536417' y='179.213082300822' class='left btext'>Accounting</text>
-  <text x='198.830264536417' y='179.213082300822' class='left labeltext'>Accounting</text>
-  <circle class='role' cx="199.947585998037" cy="255.423533414152" r="17"/>
-  <text x='199.947585998037' y='255.423533414152' class='number'><tspan class='numberglow' x='199.947585998037' y='258.197933414152'>3</tspan><tspan class='numbernormal' x='199.947585998037' y='258.197933414152'>3</tspan></text>
-  <text x='180.543182451149' y='266.819975575066' class='left btext'>Secretary</text>
-  <text x='180.543182451149' y='266.819975575066' class='left labeltext'>Secretary</text>
-  <circle class='role' cx="225.118622998429" cy="284.82910134972" r="13"/>
-  <text x='225.118622998429' y='284.82910134972' class='number'><tspan class='numberglow' x='225.118622998429' y='287.60350134972'>2</tspan><tspan class='numbernormal' x='225.118622998429' y='287.60350134972'>2</tspan></text>
-  <text x='216.813536039264' y='310.569380599708' class='left btext'>JA</text>
-  <text x='216.813536039264' y='310.569380599708' class='left labeltext'>JA</text>
-  <circle class='role' cx="260.166037462285" cy="285.604613092788" r="13"/>
-  <text x='260.166037462285' y='285.604613092788' class='number'><tspan class='numberglow' x='260.166037462285' y='288.379013092788'>2</tspan><tspan class='numbernormal' x='260.166037462285' y='288.379013092788'>2</tspan></text>
-  <text x='267.940958231927' y='311.567937736665' class='right btext'>Analyst</text>
-  <text x='267.940958231927' y='311.567937736665' class='right labeltext'>Analyst</text>
-  <circle class='role' cx="285.227053140782" cy="261.09200057949" r="13"/>
-  <text x='285.227053140782' y='261.09200057949' class='number'><tspan class='numberglow' x='285.227053140782' y='263.86640057949'>2</tspan><tspan class='numbernormal' x='285.227053140782' y='263.86640057949'>2</tspan></text>
-  <text x='300.209787542197' y='273.069238152263' class='right btext'>SA</text>
-  <text x='300.209787542197' y='273.069238152263' class='right labeltext'>SA</text>
+  <path class='unitconnect' style='' d="M 142.846486350664 54.4113109918617 L 157.975841730508 34.5089843492206 A 10 10 0 0 1 171.596004479581 33.0743501172109 A 81.1549334966497 81.1549334966497 0 0 1 191.427078052524 64.0997884754583 A 10 10 0 0 1 184.406081387521 75.8587261196887 L 159.990567494769 81.2329871249643"/>
+  <path class='unitconnect' style='' d="M 89.0131590135277 52.9530028308098 L 72.1775470526563 28.1223328861031 A 10 10 0 0 1 75.149313525967 14.7259746273815 A 86.1549334966497 86.1549334966497 0 0 1 196.344363428529 63.01449601908 A 10 10 0 0 1 189.289184166071 74.7838739186336 L 159.990567494769 81.2329871249643"/>
+  <path class='roleconnect' style='' d="M 157.476149237941 109.009956184784 L 185.140432545719 120.615447517209 A 10 10 0 0 1 189.967478732993 133.460424577283 A 86.1549334966497 86.1549334966497 0 0 1 89.5202027648963 173.482277270301 A 10 10 0 0 1 84.1911327629644 160.837324779982 L 96.2941876226587 133.387077730762"/>
+  <path class='relation u3 r2' style='stroke-width: 2.9' d="M 89.0131590135277 52.9530028308098 Q 114.914710694508 91.1549334966497 96.2941876226587 133.387077730762"/>
+  <path class='relation u3 r1' style='stroke-width: 2.9' d="M 89.0131590135277 52.9530028308098 Q 114.914710694508 91.1549334966497 70.4421248690864 103.502686169935"/>
+  <path class='relation u3 r4' style='stroke-width: 2.9' d="M 89.0131590135277 52.9530028308098 Q 114.914710694508 91.1549334966497 157.476149237941 109.009956184784"/>
+  <path class='relation u2 r3' style='stroke-width: 2.9' d="M 142.846486350664 54.4113109918617 Q 114.914710694508 91.1549334966497 131.998412638795 134.031792219729"/>
+  <path class='relation u2 r1' style='stroke-width: 1.45' d="M 142.846486350664 54.4113109918617 Q 114.914710694508 91.1549334966497 70.4421248690864 103.502686169935"/>
+<g id='u1' onmouseout="relout(this)" class="unit" onmouseover="relover(this)">
+  <circle class='unit' cx="159.990567494769" cy="81.2329871249643" r="5"/>
+  <text x='159.990567494769' y='81.2329871249643' class='number'><tspan class='numberglow' x='159.990567494769' y='83.6129871249643'>0</tspan><tspan class='numbernormal' x='159.990567494769' y='83.6129871249643'>0</tspan></text>
+</g>
+  <text x='167.873670273319' y='83.1581349239092' class='right btext'>WebBank</text>
+  <text x='167.873670273319' y='83.1581349239092' class='right labeltext'>WebBank</text>
+<g id='u2' onmouseout="relout(this)" class="unit" onmouseover="relover(this)">
+  <circle class='unit' cx="142.846486350664" cy="54.4113109918617" r="17.5"/>
+  <text x='142.846486350664' y='54.4113109918617' class='number'><tspan class='numberglow' x='142.846486350664' y='56.7913109918617'>3</tspan><tspan class='numbernormal' x='142.846486350664' y='56.7913109918617'>3</tspan></text>
+</g>
+  <text x='156.437035116555' y='37.479682342013' class='right btext'>Marketing</text>
+  <text x='156.437035116555' y='37.479682342013' class='right labeltext'>Marketing</text>
+<g id='u3' onmouseout="relout(this)" class="unit" onmouseover="relover(this)">
+  <circle class='unit' cx="89.0131590135277" cy="52.9530028308098" r="30.0"/>
+  <text x='89.0131590135277' y='52.9530028308098' class='number'><tspan class='numberglow' x='89.0131590135277' y='55.3330028308098'>6</tspan><tspan class='numbernormal' x='89.0131590135277' y='55.3330028308098'>6</tspan></text>
+</g>
+  <text x='69.1775470526563' y='25.1223328861031' class='left btext'>Accounting</text>
+  <text x='69.1775470526563' y='25.1223328861031' class='left labeltext'>Accounting</text>
+<g id='r1' onmouseout="relout(this)" class="role" onmouseover="relover(this)">
+  <circle class='role' cx="70.4421248690864" cy="103.502686169935" r="17.5"/>
+  <text x='70.4421248690864' y='103.502686169935' class='number'><tspan class='numberglow' x='70.4421248690864' y='105.882686169935'>3</tspan><tspan class='numbernormal' x='70.4421248690864' y='105.882686169935'>3</tspan></text>
+</g>
+  <text x='50.58' y='114.134432094196' class='left btext'>Secretary</text>
+  <text x='50.58' y='114.134432094196' class='left labeltext'>Secretary</text>
+<g id='r2' onmouseout="relout(this)" class="role" onmouseover="relover(this)">
+  <circle class='role' cx="96.2941876226587" cy="133.387077730762" r="13.3333333333333"/>
+  <text x='96.2941876226587' y='133.387077730762' class='number'><tspan class='numberglow' x='96.2941876226587' y='135.767077730762'>2</tspan><tspan class='numbernormal' x='96.2941876226587' y='135.767077730762'>2</tspan></text>
+</g>
+  <text x='87.9150521294612' y='157.487187530415' class='left btext'>JA</text>
+  <text x='87.9150521294612' y='157.487187530415' class='left labeltext'>JA</text>
+<g id='r3' onmouseout="relout(this)" class="role" onmouseover="relover(this)">
+  <circle class='role' cx="131.998412638795" cy="134.031792219729" r="13.3333333333333"/>
+  <text x='131.998412638795' y='134.031792219729' class='number'><tspan class='numberglow' x='131.998412638795' y='136.411792219729'>2</tspan><tspan class='numbernormal' x='131.998412638795' y='136.411792219729'>2</tspan></text>
+</g>
+  <text x='139.933588043327' y='158.318148483953' class='right btext'>Analyst</text>
+  <text x='139.933588043327' y='158.318148483953' class='right labeltext'>Analyst</text>
+<g id='r4' onmouseout="relout(this)" class="role" onmouseover="relover(this)">
+  <circle class='role' cx="157.476149237941" cy="109.009956184784" r="13.3333333333333"/>
+  <text x='157.476149237941' y='109.009956184784' class='number'><tspan class='numberglow' x='157.476149237941' y='111.389956184784'>2</tspan><tspan class='numbernormal' x='157.476149237941' y='111.389956184784'>2</tspan></text>
+</g>
+  <text x='172.77138626362' y='120.117952332528' class='right btext'>SA</text>
+  <text x='172.77138626362' y='120.117952332528' class='right labeltext'>SA</text>
 </svg>

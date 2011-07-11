@@ -1,5 +1,5 @@
 class Node
-  attr_reader :rank, :id, :type, :twidth
+  attr_reader :rank, :id, :type, :twidth, :theight
   attr_accessor :parents, :rank, :order, :group, :users
 
   def initialize(id,type,opts)
@@ -10,6 +10,7 @@ class Node
     @group = 0
     @users = 0
     @twidth = SVG::width_of(id)
+    @theight = SVG::height_of(id)
     opts.each do |k,v|
       instance_variable_set(:"@#{k}",v)
       (class << self; self; end).class_eval do

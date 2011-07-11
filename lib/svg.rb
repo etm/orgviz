@@ -1,5 +1,7 @@
 require "prawn"
 $pdoc = Prawn::Document.new
+$pdoc.font('Helvetica',:style => :bold)
+$pdoc.font_size = 10
 
 class SVG
   def initialize

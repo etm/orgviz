@@ -27,20 +27,29 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :radius => 5, :angle => 0)
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :radius => 5, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :desc => '')
 gw.rank_long!
 puts gw.debug if debug
 
 ### Umfang des Kreises, Position der Knoten
 textgap = 3
-textheight = SVG::height_of('Text')
-
-nodegap = 10
 circumference = 0
 maxnoderadius = 0
 maxtextwidth = 0
-maxradius = 25
+maxradius = 25.0
+orbitgap = 5
+nodegap = 10
+
+### calculate maximum unit and role size and thus the necessary circumference of the circle
+unodes = rnodes = 0
 gw.nodes.each do |n|
+  if n.type == :unit
+    unodes += 1
+    n.desc = "u#{unodes}"
+  elsif n.type == :role
+    rnodes += 1
+    n.desc = "r#{rnodes}"
+  end
   if n.users > 0 && gw.maxusers > 0
     n.radius = n.radius + n.users * (maxradius / gw.maxusers)
   end
@@ -50,6 +59,7 @@ gw.nodes.each do |n|
 end
 radius = circumference / 2 / Math::PI
 
+### calculate angles for the units and roles
 asum = 0
 gw.nodes.each do |n|
   nodediameter = n.radius * 2 + nodegap
@@ -57,11 +67,87 @@ gw.nodes.each do |n|
   n.angle = asum + half_share_of_circle
   asum = n.angle + half_share_of_circle
 end
-center_y = radius + maxnoderadius + maxtextwidth + nodegap + 100
-center_x = radius + maxnoderadius + maxtextwidth + nodegap + 100
 
-### Zeichnen
+### calculate orbits and their maximum extent
+orbits = []; ucount = rcount = 2
+gw.nodes.each do |n|
+  n.parents.each do |p|
+    a1, a2 = [n.angle, p.angle].sort{|a,b|b<=>a}
+    orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
+    orbits << [orb,a1,a2,n.type]
+  end
+end
+orbits = orbits.sort{|a,b|a[0]<=>b[0]}
+orbits.each do |o|
+  if o[0] == 1
+    o[4] = maxnoderadius+orbitgap
+  elsif o[0] > 1 && o[3] == :unit
+    o[4] = maxnoderadius+ucount*orbitgap
+    ucount += 1
+  elsif o[0] > 1 && o[3] == :role
+    o[4] = maxnoderadius+rcount*orbitgap
+    rcount += 1
+  end
+end
+
+### set default center according to maximum orbit
+center_x = radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max
+center_y = radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max
+
+### calculate all text positions 
+shiftx = shifty = 0
+gw.nodes.each do |n|
+  n.text_x,n.text_y = SVG::circle_point(center_x,center_y,radius + n.radius,n.angle)
+  if n.angle >= 0 && n.angle < 45
+    n.text_cls = 'right'; n.text_x += textgap; n.text_y += textgap
+  elsif n.angle >= 45 && n.angle < 90
+    n.text_cls = 'right'; n.text_x += textgap; n.text_y -= textgap
+  elsif n.angle >= 90 && n.angle < 135
+    n.text_cls = 'left'; n.text_x -= textgap; n.text_y -= textgap
+  elsif n.angle >= 135 && n.angle < 180
+    n.text_cls = 'left'; n.text_x -= textgap; n.text_y += textgap
+  elsif n.angle >= 180 && n.angle < 225
+    n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight / 2
+  elsif n.angle >= 225 && n.angle < 270
+    n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight
+  elsif n.angle >= 270 && n.angle < 315
+    n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight
+  elsif n.angle >= 315 && n.angle < 360
+    n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight / 2
+  end
+
+  ### shift center if text is not visible
+  if (n.text_x - n.twidth) < orbitgap && (orbitgap - (n.text_x - n.twidth)) > shiftx
+    shiftx = orbitgap - (n.text_x - n.twidth)
+  end
+  if (n.text_y - n.theight) < orbitgap && (orbitgap - (n.text_y - n.theight)) > shifty
+    shiftx = orbitgap - (n.text_y - n.theight)
+  end
+end
+
+### adjust text positions and center with necessary shift
+gw.nodes.each do |n|
+  n.text_x += shiftx
+  n.text_y += shifty
+end
+center_x += shiftx
+center_y += shifty
+
+### Draw
 s = SVG.new
+
+s.add_js <<-end
+  function relover(nid){
+    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).addClass('relation'+$(nid).attr('class'))
+    });  
+  }
+  function relout(nid){
+    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).removeClass('relation'+$(nid).attr('class'))
+    });  
+  }
+end
 
 s.add_css '.unit', <<-end
   fill: #729fcf;
@@ -132,6 +218,12 @@ s.add_css '.relation', <<-end
   stroke: #777676;
   stroke-width:1;
 end
+s.add_css '.relationrole', <<-end
+  stroke: #5c3566;
+end
+s.add_css '.relationunit', <<-end
+  stroke: #204a87;
+end
 s.add_css '.number', <<-end
   font-size:8px;
   font-style:normal;
@@ -160,26 +252,8 @@ s.add_css '.numberglow', <<-end
   text-align:center;
 end
 
-### Peter meint dieser weg, weil sonst sieht man nicht welche innerhalb verbunden sind
-# s.add_circle center_x,center_y,radius,'planet'
-
-orbits = []
-gw.nodes.each do |n|
-  n.parents.each do |p|
-    a1, a2 = [n.angle, p.angle].sort{|a,b|b<=>a}
-    orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-    orbits << [orb,a1,a2,"#{n.type}connect"]
-  end
-end
-
-ocount = 2
-orbits.sort{|a,b|a[0]<=>b[0]}.each do |o|
-  if o[0] == 1
-    s.add_orbit(center_x,center_y,o[1],o[2],radius,maxnoderadius+o[0]*5+5,o[3])
-  else
-    s.add_orbit(center_x,center_y,o[1],o[2],radius,maxnoderadius+ocount*5+5,o[3])
-    ocount += 1
-  end
+orbits.each do |o|
+  s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4],"#{o[3]}connect")
 end
 
 userintensity = {}
@@ -188,65 +262,33 @@ gw.users.each do |u|
   u.relations.each do |r|
     x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
     x2,y2 = SVG::circle_point(center_x,center_y,radius,r.role.angle)
-    userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,x1,y1,x2,y2]
+    userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,r.unit.desc,r.role.desc,x1,y1,x2,y2]
     userintensity["#{r.unit.id}--#{r.role.id}"][0] += 1
     maxuserintensity = userintensity["#{r.unit.id}--#{r.role.id}"][0] if userintensity["#{r.unit.id}--#{r.role.id}"][0] > maxuserintensity
   end
 end  
-
 userintensity.each do |key,ui|
   opacity = 2.9 / maxuserintensity * ui[0]
-  #s.add_path("M #{ui[1]} #{ui[2]} C #{center_x-10}, #{center_y-10} #{center_x+10}, #{center_y+10} #{ui[3]}, #{ui[4]}", "relation", "stroke-width: #{opacity}")
-  s.add_path("M #{ui[1]} #{ui[2]} Q #{center_x} #{center_y} #{ui[3]} #{ui[4]}", "relation", "stroke-width: #{opacity}")
+  s.add_path("M #{ui[3]} #{ui[4]} Q #{center_x} #{center_y} #{ui[5]} #{ui[6]}", "relation #{ui[1]} #{ui[2]}", "stroke-width: #{opacity}")
 end  
 
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
-  s.add_circle x, y, n.radius, n.type
 
-  s.add_text(x, y, :cls => 'number') do
-    s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numberglow') { n.users }
-    s.add_tspan(:x => x, :y => y + textheight * 0.2, :cls => 'numbernormal') { n.users }
-  end  
-
-  cls = ''
-  textrot = 0
-  x,y = SVG::circle_point(center_x,center_y,radius + n.radius,n.angle)
-  if n.angle >= 0 && n.angle < 45
-    cls = 'right'; x += textgap; y += textgap
-    textrot = -n.angle
-  elsif n.angle >= 45 && n.angle < 90
-    cls = 'right'; x += textgap; y -= textgap
-    textrot = -n.angle
-  elsif n.angle >= 90 && n.angle < 135
-    cls = 'left'; x -= textgap; y -= textgap
-    textrot = 180-n.angle
-  elsif n.angle >= 135 && n.angle < 180
-    cls = 'left'; x -= textgap; y += textgap
-    textrot = 180-n.angle
-  elsif n.angle >= 180 && n.angle < 225
-    cls = 'left'; x -= textgap; y += textheight / 2
-    textrot = 180-n.angle
-  elsif n.angle >= 225 && n.angle < 270
-    cls = 'left'; x -= textgap; y += textheight
-    textrot = 180-n.angle
-  elsif n.angle >= 270 && n.angle < 315
-    cls = 'right'; x += textgap; y += textheight
-    textrot = -n.angle
-  elsif n.angle >= 315 && n.angle < 360
-    cls = 'right'; x += textgap; y += textheight / 2
-    textrot = -n.angle
+  s.add_group(n.desc,:class=>n.type,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+    s.add_circle x, y, n.radius, n.type
+    s.add_text(x, y, :cls => 'number') do
+      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numberglow') { n.users }
+      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numbernormal') { n.users }
+    end  
   end
-  s.add_text x, y, :cls => cls + ' btext' do
+
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext' do
     n.id
   end
-  s.add_text x, y, :cls => cls + ' labeltext' do
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext' do
     n.id
   end
-
-  #s.add_text x, y, :cls => cls, :transform => "rotate(#{textrot} #{x} #{y})" do
-  #  n.id
-  #end
 end
 
 File.open('orbitflower.svg','w'){|f|f.write s.dump}
