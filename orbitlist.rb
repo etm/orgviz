@@ -72,11 +72,10 @@ s = SVG.new
 
 s.add_js <<-end
   function relover(nid){
-    
+    $(nid).css('cursor','pointer');
     $.each($('.relation.' ),function(a,b){
       $(b).addClass('relationdeactivate')
     });
-    
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).addClass('relation'+$(nid).attr('class'))
     });  

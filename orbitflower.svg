@@ -74,6 +74,10 @@
         stroke: #777676;
         stroke-width:1;
       }
+      .relationdeactivate {
+        stroke: #dedcdc;
+        stroke-width:1;
+      }
       .relationrole {
         stroke: #5c3566;
       }
@@ -112,6 +116,10 @@
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
     <script type="text/ecmascript"><![CDATA[
       function relover(nid){
+      $(nid).css('cursor','pointer');
+      $.each($('.relation.' ),function(a,b){
+      $(b).addClass('relationdeactivate')
+      });
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).addClass('relation'+$(nid).attr('class'))
       });  
@@ -119,7 +127,10 @@
       function relout(nid){
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).removeClass('relation'+$(nid).attr('class'))
-      });  
+      });
+      $.each($('.relation.' ),function(a,b){
+      $(b).removeClass('relationdeactivate')
+      });
       }
     ]]></script>
   </defs>

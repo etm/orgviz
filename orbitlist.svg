@@ -107,6 +107,7 @@
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
     <script type="text/ecmascript"><![CDATA[
       function relover(nid){
+      $(nid).css('cursor','pointer');
       $.each($('.relation.' ),function(a,b){
       $(b).addClass('relationdeactivate')
       });
