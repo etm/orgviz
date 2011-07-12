@@ -72,6 +72,11 @@ s = SVG.new
 
 s.add_js <<-end
   function relover(nid){
+    
+    $.each($('.relation.' ),function(a,b){
+      $(b).addClass('relationdeactivate')
+    });
+    
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).addClass('relation'+$(nid).attr('class'))
     });  
@@ -80,6 +85,9 @@ s.add_js <<-end
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).removeClass('relation'+$(nid).attr('class'))
     });  
+    $.each($('.relation.' ),function(a,b){
+      $(b).removeClass('relationdeactivate')
+    });
   }
 end
 
@@ -131,6 +139,10 @@ s.add_css '.roleconnect', <<-end
 end
 s.add_css '.relation', <<-end
   stroke: #777676;
+  stroke-width:1;
+end
+s.add_css '.relationdeactivate', <<-end
+  stroke: #dedcdc;
   stroke-width:1;
 end
 s.add_css '.relationrole', <<-end
