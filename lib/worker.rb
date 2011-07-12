@@ -112,7 +112,7 @@ class GraphWorker
         end
       end
     end
-    @nodes = gw.nodes.sort_by{|a| [a.group,a.rank] }
+    @nodes = @nodes.sort_by{|a| [a.group,a.rank] }
   end  # }}}
 
   def rank_long!# {{{
