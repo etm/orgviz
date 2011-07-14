@@ -148,6 +148,7 @@ s.add_js <<-end
     });  
   }
   function relout(nid){
+    $(nid).css('cursor','default');
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).removeClass('relation'+$(nid).attr('class'))
     });
