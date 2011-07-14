@@ -105,15 +105,18 @@ class SVG
   end
   
   def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
-     head = 3
-	 bogerl = 11+head
-     add_path("M #{x} #{y} L #{5+x} #{y+11} A #{bogerl} #{bogerl} 0 0 1 #{x-5} #{y+11} z",clsbody)
-     add_circle(x,y,head,clsbody)
-     
+     add_user_icon(x,y,clsbody,1)
      add_text(x, y+10,:cls => clsnumber) do
        #add_tspan(:x => x,:y => y+10,:cls => clsnumberglow) { number }
        add_tspan(:x => x,:y => y+10,:cls => clsnumbernormal) { number }
      end
+  end
+  
+  def add_user_icon (x,y,clsbody,scale)
+     head = 3 * scale
+     bogerl = (11+head) *scale
+     add_path("M #{x} #{y} L #{x+5*scale} #{y+11*scale} A #{bogerl} #{bogerl} 0 0 1 #{x-5*scale} #{y+11*scale} z",clsbody)
+     add_circle(x,y,head,clsbody)
   end
   
   def self.width_of(str)

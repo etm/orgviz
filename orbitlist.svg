@@ -75,6 +75,11 @@
         stroke: #5c3566;
         stroke-width:1;
       }
+      .userdefault {
+        fill:#ffffff;
+        stroke: #000000;
+        stroke-width:1;
+      }
       .number {
         font-size:5px;
         font-style:normal;
@@ -116,6 +121,7 @@
       });  
       }
       function relout(nid){
+      $(nid).css('cursor','default');
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).removeClass('relation'+$(nid).attr('class'))
       });  
@@ -128,6 +134,41 @@
   <path class='unitconnect' style='' d="M 25 32.35 h -5 a 10 10 0 0 1 -10 -10 V 22.45 a 10 10 0 0 1 10  -10 h 5 "/>
   <path class='unitconnect' style='' d="M 25 52.25 h -10 a 10 10 0 0 1 -10 -10 V 22.45 a 10 10 0 0 1 10  -10 h 10 "/>
   <path class='roleconnect' style='' d="M 181.0 72.15 h 10  a 10 10 0 0 0 10  -10 V 42.35 a 10 10 0 0 0 -10 -10 h -10"/>
+<g id='Black' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 6.5 L 233.5 12.0 A 6.25 6.25 0 0 1 228.5 12.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="6.5" r="1.5"/>
+  <text x='234.5' y='12.45' class='.labeltext'>Black</text>
+</g>
+<g id='Jones' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 18.5 L 233.5 24.0 A 6.25 6.25 0 0 1 228.5 24.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="18.5" r="1.5"/>
+  <text x='234.5' y='24.45' class='.labeltext'>Jones</text>
+</g>
+<g id='Red' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 30.5 L 233.5 36.0 A 6.25 6.25 0 0 1 228.5 36.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="30.5" r="1.5"/>
+  <text x='234.5' y='36.45' class='.labeltext'>Red</text>
+</g>
+<g id='Green' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 42.5 L 233.5 48.0 A 6.25 6.25 0 0 1 228.5 48.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="42.5" r="1.5"/>
+  <text x='234.5' y='48.45' class='.labeltext'>Green</text>
+</g>
+<g id='Smith' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 54.5 L 233.5 60.0 A 6.25 6.25 0 0 1 228.5 60.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="54.5" r="1.5"/>
+  <text x='234.5' y='60.45' class='.labeltext'>Smith</text>
+</g>
+<g id='Sharp' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 66.5 L 233.5 72.0 A 6.25 6.25 0 0 1 228.5 72.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="66.5" r="1.5"/>
+  <text x='234.5' y='72.45' class='.labeltext'>Sharp</text>
+</g>
+<g id='Moss' onmouseover="relover(this)" onmouseout="relout(this)">
+  <path class='userdefault' style='' d="M 231.0 78.5 L 233.5 84.0 A 6.25 6.25 0 0 1 228.5 84.0 z"/>
+  <circle class='userdefault' cx="231.0" cy="78.5" r="1.5"/>
+  <text x='234.5' y='84.45' class='.labeltext'>Moss</text>
+</g>
   <path class='relation u3 r1' style='stroke-width: 2.9' d="M 88.0 52.25 L 118.0 12.45"/>
   <path class='relation u3 r2' style='stroke-width: 2.9' d="M 88.0 52.25 L 118.0 32.35"/>
   <path class='relation u3 r4' style='stroke-width: 2.9' d="M 88.0 52.25 L 118.0 72.15"/>

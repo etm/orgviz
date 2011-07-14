@@ -79,8 +79,10 @@ s.add_js <<-end
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).addClass('relation'+$(nid).attr('class'))
     });  
+
   }
   function relout(nid){
+    $(nid).css('cursor','default');
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).removeClass('relation'+$(nid).attr('class'))
     });  
@@ -158,6 +160,11 @@ end
 s.add_css '.userrole', <<-end
   fill:#ffffff;
   stroke: #5c3566;
+  stroke-width:1;
+end
+s.add_css '.userdefault', <<-end
+  fill:#ffffff;
+  stroke: #000000;
   stroke-width:1;
 end
 s.add_css '.number', <<-end
@@ -243,7 +250,17 @@ posx[:role] = posx[:role] - maxtextwidth
 
 userintensity = {}
 maxuserintensity = 0
+userlabely = ygap + 0.5*lineheight
 gw.users.each do |u|
+ s.add_group(u.id,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+    scale=0.5
+    userhead=3*scale
+    s.add_user_icon(posx[:role]+maxtextwidth+rocount*xgap+ bogerl+connectgap,userlabely-0.5*lineheight+userhead,'userdefault',scale)
+    s.add_text(posx[:role] + maxtextwidth+rocount*xgap+ bogerl+connectgap+scale*7, userlabely, :cls => '.labeltext') do
+        u.id
+    end
+ end
+ userlabely = userlabely +12
   u.relations.each do |r|
     x1 = posx[:unit] + maxtextwidth
     y1 = r.unit.y + 0.5*lineheight
