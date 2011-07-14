@@ -79,7 +79,6 @@ s.add_js <<-end
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).addClass('relation'+$(nid).attr('class'))
     });  
-
   }
   function relout(nid){
     $(nid).css('cursor','default');

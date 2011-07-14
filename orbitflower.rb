@@ -39,6 +39,7 @@ maxtextwidth = 0
 maxradius = 25.0
 orbitgap = 5
 nodegap = 10
+lineheight   = SVG::height_of('Text') + textgap
 
 ### calculate maximum unit and role size and thus the necessary circumference of the circle
 unodes = rnodes = 0
@@ -262,6 +263,11 @@ s.add_css '.numberglow', <<-end
   text-anchor:middle;
   text-align:center;
 end
+s.add_css '.userdefault', <<-end
+  fill:#ffffff;
+  stroke: #000000;
+  stroke-width:1;
+end
 
 orbits.each do |o|
   s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4],"#{o[3]}connect")
@@ -269,7 +275,17 @@ end
 
 userintensity = {}
 maxuserintensity = 0
+userlabely=[ rcount * orbitgap, ucount * orbitgap ].max
 gw.users.each do |u|
+  s.add_group(u.id,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+      scale=0.5
+      userhead=3*scale
+      s.add_user_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,userlabely-0.5*lineheight+userhead,'userdefault',scale)
+      s.add_text(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30+scale*7, userlabely, :cls => '.labeltext') do
+          u.id
+      end
+  end
+  userlabely = userlabely +12
   u.relations.each do |r|
     x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
     x2,y2 = SVG::circle_point(center_x,center_y,radius,r.role.angle)
