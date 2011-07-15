@@ -27,7 +27,7 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:users/o:user", :radius => 5, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :desc => '')
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 5, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
 gw.rank_long!
 puts gw.debug if debug
 
@@ -46,13 +46,13 @@ unodes = rnodes = 0
 gw.nodes.each do |n|
   if n.type == :unit
     unodes += 1
-    n.desc = "u#{unodes}"
+    n.shortid = "u#{unodes}"
   elsif n.type == :role
     rnodes += 1
-    n.desc = "r#{rnodes}"
+    n.shortid = "r#{rnodes}"
   end
-  if n.users > 0 && gw.maxusers > 0
-    n.radius = n.radius + n.users * (maxradius / gw.maxusers)
+  if n.numsubjects > 0 && gw.maxsubjects > 0
+    n.radius = n.radius + n.numsubjects * (maxradius / gw.maxsubjects)
   end
   circumference += (n.radius * 2) + nodegap
   maxnoderadius = n.radius if maxnoderadius < n.radius
@@ -140,7 +140,7 @@ s = SVG.new
 s.add_js <<-end
   function relover(nid){
     $(nid).css('cursor','pointer');
-    $.each($('.relation.' ),function(a,b){
+    $.each($('.relation' ),function(a,b){
       $(b).addClass('relationdeactivate')
     });
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
@@ -149,7 +149,7 @@ s.add_js <<-end
   }
   function relout(nid){
     $(nid).css('cursor','default');
-    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+    $.each($('.relation' + $(nid).attr('id')),function(a,b){
       $(b).removeClass('relation'+$(nid).attr('class'))
     });
     $.each($('.relation.' ),function(a,b){
@@ -264,7 +264,7 @@ s.add_css '.numberglow', <<-end
   text-anchor:middle;
   text-align:center;
 end
-s.add_css '.userdefault', <<-end
+s.add_css '.subjectdefault', <<-end
   fill:#ffffff;
   stroke: #000000;
   stroke-width:1;
@@ -274,40 +274,40 @@ orbits.each do |o|
   s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4],"#{o[3]}connect")
 end
 
-userintensity = {}
-maxuserintensity = 0
-userlabely=[ rcount * orbitgap, ucount * orbitgap ].max
-gw.users.each do |u|
-  s.add_group(u.id,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+subjectintensity = {}
+maxsubjectintensity = 0
+subjectlabely=[ rcount * orbitgap, ucount * orbitgap ].max
+gw.subjects.each do |u|
+  s.add_group(u.shortid,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
       scale=0.5
-      userhead=3*scale
-      s.add_user_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,userlabely-0.5*lineheight+userhead,'userdefault',scale)
-      s.add_text(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30+scale*7, userlabely, :cls => '.labeltext') do
+      subjecthead=3*scale
+      s.add_subject_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,subjectlabely-0.5*lineheight+subjecthead,'subjectdefault',scale)
+      s.add_text(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30+scale*7, subjectlabely, :cls => '.labeltext') do
           u.id
       end
   end
-  userlabely = userlabely +12
+  subjectlabely = subjectlabely +12
   u.relations.each do |r|
     x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
     x2,y2 = SVG::circle_point(center_x,center_y,radius,r.role.angle)
-    userintensity["#{r.unit.id}--#{r.role.id}"] ||= [0,r.unit.desc,r.role.desc,x1,y1,x2,y2]
-    userintensity["#{r.unit.id}--#{r.role.id}"][0] += 1
-    maxuserintensity = userintensity["#{r.unit.id}--#{r.role.id}"][0] if userintensity["#{r.unit.id}--#{r.role.id}"][0] > maxuserintensity
+    subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"] ||= [0,r.unit.shortid,r.role.shortid,x1,y1,x2,y2]
+    subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] += 1
+    maxsubjectintensity = subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] if subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] > maxsubjectintensity
   end
 end  
-userintensity.each do |key,ui|
-  opacity = 2.9 / maxuserintensity * ui[0]
+subjectintensity.each do |key,ui|
+  opacity = 2.9 / maxsubjectintensity * ui[0]
   s.add_path("M #{ui[3]} #{ui[4]} Q #{center_x} #{center_y} #{ui[5]} #{ui[6]}", "relation #{ui[1]} #{ui[2]}", "stroke-width: #{opacity}")
 end  
 
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
 
-  s.add_group(n.desc,:class=>n.type,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
     s.add_circle x, y, n.radius, n.type
     s.add_text(x, y, :cls => 'number') do
-      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numberglow') { n.users }
-      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numbernormal') { n.users }
+      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numberglow') { n.numsubjects }
+      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numbernormal') { n.numsubjects }
     end  
   end
 

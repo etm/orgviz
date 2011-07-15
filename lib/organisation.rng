@@ -3,7 +3,7 @@
     <element name="organisation">
       <ref name="units"/>
       <ref name="roles"/>
-      <ref name="users"/>
+      <ref name="subjects"/>
    	</element>
   </start>
 
@@ -39,16 +39,16 @@
     <ref name="permissions"/>
   </define>
 
-  <define name="users">
-    <element name='users'>
+  <define name="subjects">
+    <element name='subjects'>
       <zeroOrMore>
-        <ref name="user"/>
+        <ref name="subject"/>
       </zeroOrMore>
     </element>
   </define>
 
-  <define name="user">
-    <element name='user'>
+  <define name="subject">
+    <element name='subject'>
       <attribute name="id">
         <data type="string"/>
       </attribute>

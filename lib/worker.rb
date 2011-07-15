@@ -1,13 +1,13 @@
 require File.expand_path(File.dirname(__FILE__) + '/utils')
 require File.expand_path(File.dirname(__FILE__) + '/node')
-require File.expand_path(File.dirname(__FILE__) + '/user')
+require File.expand_path(File.dirname(__FILE__) + '/subject')
 
 RNG = File.expand_path(File.dirname(__FILE__) + '/organisation.rng')
 
 class GraphWorker
-  attr_reader :nodes, :paths, :roots, :users, :maxusers
+  attr_reader :nodes, :paths, :roots, :subjects, :maxsubjects
 
-  def initialize(file,xpath,users,nopts)
+  def initialize(file,xpath,subjects,nopts)
     ### build node list with string ids referencing parents # {{{
     @nodes = []
     schema = XML::Smart.open(RNG)
@@ -21,7 +21,7 @@ class GraphWorker
         id = ru.attributes['id'].to_s
 
         node = Node.new(id,type,nopts)
-        node.users = doc.find("count(#{users.sub(/\/*$/,'')}/o:relation[@#{type}=\"#{id}\"])").to_i
+        node.numsubjects = doc.find("count(#{subjects.sub(/\/*$/,'')}/o:relation[@#{type}=\"#{id}\"])").to_i
         @nodes << node
         ru.find('o:parent').each do |pa|
           ru.find("../*[@id=\"#{pa.to_s}\"]").each do |pid|
@@ -30,23 +30,25 @@ class GraphWorker
         end
       end  
 
-      ### users
-      @users = []
-      doc.find("#{users.sub(/\/*$/,'')}").each do |u|
-        user = User.new(u.attributes['id'].to_s)
+      ### subjects
+      @subjects = []
+      doc.find("#{subjects.sub(/\/*$/,'')}").each do |u|
+        subject = Subject.new(u.attributes['id'].to_s)
         u.find("o:relation").each do |r|
           unit = nodes.find{|n| n.id == r.attributes['unit'].to_s}
           role = nodes.find{|n| n.id == r.attributes['role'].to_s}
-          user.relations << Relation.new(unit,role) if !unit.nil? && !role.nil? && unit.type == :unit && role.type == :role
+          unit.subjects.push(subject).uniq!
+          role.subjects.push(subject).uniq!
+          subject.relations << Relation.new(unit,role) if !unit.nil? && !role.nil? && unit.type == :unit && role.type == :role
         end
-        @users << user
+        @subjects << subject
       end
     end # }}}
 
     ### replace string ids with references to actual parent nodes # {{{
-    @maxusers = 0
+    @maxsubjects = 0
     @nodes.each do |n|
-      @maxusers = n.users if @maxusers < n.users
+      @maxsubjects = n.numsubjects if @maxsubjects < n.numsubjects
       unless n.parents.empty?
         tparents = []
         n.parents.each do |p|

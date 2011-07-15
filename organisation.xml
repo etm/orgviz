@@ -52,29 +52,28 @@
       <permissions/>
     </role>
   </roles>
-  <users>
-    <user id="Black">
+  <subjects>
+    <subject id="Black">
       <relation unit="Accounting" role="Secretary"/>
-    </user>
-    <user id="Jones">
-      <relation unit="Accounting" role="SA"/>
+    </subject>
+    <subject id="Jones">
+      <relation unit="Accounting" role="JA"/>
       <relation unit="Accounting" role="Secretary"/>
-    </user>
-    <user id="Red">
+    </subject>
+    <subject id="Red">
       <relation unit="Accounting" role="JA"/>
-    </user>
-    <user id="Green">
-      <relation unit="Accounting" role="JA"/>
+    </subject>
+    <subject id="Green">
       <relation unit="Accounting" role="SA"/>
-    </user>
-    <user id="Smith">
+    </subject>
+    <subject id="Smith">
       <relation unit="Marketing" role="Analyst"/>
-    </user>
-    <user id="Sharp">
+    </subject>
+    <subject id="Sharp">
       <relation unit="Marketing" role="Analyst"/>
-    </user>
-    <user id="Moss">
+    </subject>
+    <subject id="Moss">
       <relation unit="Marketing" role="Secretary"/>
-    </user>
-  </users>
+    </subject>
+  </subjects>
 </organisation>

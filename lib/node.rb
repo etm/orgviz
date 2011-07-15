@@ -1,6 +1,6 @@
 class Node
-  attr_reader :rank, :id, :type, :twidth, :theight
-  attr_accessor :parents, :rank, :order, :group, :users
+  attr_reader :rank, :id, :type, :twidth, :theight, :subjects
+  attr_accessor :parents, :rank, :order, :group, :numsubjects
 
   def initialize(id,type,opts)
     @type = type
@@ -8,7 +8,8 @@ class Node
     @rank = 0
     @parents = []
     @group = 0
-    @users = 0
+    @numsubjects = 0
+    @subjects = []
     @twidth = SVG::width_of(id)
     @theight = SVG::height_of(id)
     opts.each do |k,v|

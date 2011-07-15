@@ -29,8 +29,8 @@ class SVG
     @res << "</g>\n"
   end
 
-  def add_path(d,cls=nil,stl=nil)
-    @res << "  <path class='#{cls}' style='#{stl}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
+  def add_path(d,cls=nil)
+    @res << "  <path class='#{cls}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
   end
   def add_circle(cx,cy,radius,cls=nil)
     @res << "  <circle class='#{cls}' cx=\"#{cx}\" cy=\"#{cy}\" r=\"#{radius}\"/>\n"
@@ -104,19 +104,21 @@ class SVG
     end			
   end
   
-  def add_user (x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberglow)
-     add_user_icon(x,y,clsbody,1)
-     add_text(x, y+10,:cls => clsnumber) do
-       #add_tspan(:x => x,:y => y+10,:cls => clsnumberglow) { number }
-       add_tspan(:x => x,:y => y+10,:cls => clsnumbernormal) { number }
+  def add_subject(x,y,number,clsbody,clsnumber,clsnumbertspanl)
+     subjectheadradius = 3
+     add_subject_icon(x,y-subjectheadradius,clsbody,subjectheadradius)
+     add_text(x, y+10,:cls => clsbody + ' ' + clsnumber) do
+       add_tspan(:x => x,:y => y+10,:cls => clsnumbertspanl) { number }
      end
   end
   
-  def add_user_icon (x,y,clsbody,scale)
-     head = 3 * scale
-     bogerl = (11+head) *scale
-     add_path("M #{x} #{y} L #{x+5*scale} #{y+11*scale} A #{bogerl} #{bogerl} 0 0 1 #{x-5*scale} #{y+11*scale} z",clsbody)
-     add_circle(x,y,head,clsbody)
+  def add_subject_icon(x,y,cls,headradius)
+     scale = headradius / 3
+     bogerl = (11 + headradius) * scale
+     y += headradius
+     add_path("M #{x} #{y} L #{x+5*scale} #{y+11*scale} A #{bogerl} #{bogerl} 0 0 1 #{x-5*scale} #{y+11*scale} z",cls)
+     add_circle(x,y,headradius,cls)
+     [x+5*scale,y+bogerl]
   end
   
   def self.width_of(str)
