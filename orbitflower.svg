@@ -9,11 +9,16 @@
         fill: #729fcf;
         stroke: #204a87;
         stroke-width:1.5;
+        cursor: pointer;
       }
       .role {
         fill: #ad7fa8;
         stroke: #5c3566;
         stroke-width:1.5;
+        cursor: pointer;
+      }
+      .subject {
+        cursor: pointer;
       }
       text {
         font-size:10px;
@@ -69,23 +74,37 @@
         stroke: #5c3566;
         stroke-width:1;
       }
+      .subjectdefault {
+        fill:#ffffff;
+        stroke: #000000;
+        stroke-width:1;
+      }
       .relation {
         fill:none;
         stroke: #777676;
         stroke-width:1;
       }
-      .relationdeactivate {
-        stroke: #dedcdc;
-        stroke-width:1;
+      .relation.inactive {
+        stroke-opacity: 0.2;
       }
-      .relationrole {
+      .relation.relationrole {
+        stroke-opacity: 1;
         stroke: #5c3566;
       }
-      .relationunit {
+      .relation.relationunit {
+        stroke-opacity: 1;
         stroke: #204a87;
       }
-      .number {
-        font-size:8px;
+      .subject .subjecticon {
+        fill:#ffffff;
+        stroke: #a40000;
+        stroke-width:1;
+      }
+      .subjecticon.subjecthighlight {
+        stroke: #a40000;
+      }
+      .subjecticon.number {
+        font-size:7px;
         font-style:normal;
         font-variant:normal;
         font-weight:bold;
@@ -100,129 +119,174 @@
         stroke:none;
         font-family:Arial;
       }
-      .numbernormal {
+      .subjecticon.number .normal {
         text-anchor:middle;
         text-align:center;
       }
-      .numberglow {
-        stroke: #ffffff;
-        stroke-opacity: 1;
-        stroke-width: 1;
-        text-anchor:middle;
-        text-align:center;
+      .subjecticon.number .inactive {
+        fill-opacity:0;
       }
-      .subjectdefault {
-        fill:#ffffff;
-        stroke: #000000;
+      .relation.u3.r1.s1.s2 {
+        stroke-width: 2.9;
+      }
+      .relation.subjecthighlight.u3.r1.s1.s2 {
+        stroke-opacity:1;
         stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u3.r2.s2.s3 {
+        stroke-width: 2.9;
+      }
+      .relation.subjecthighlight.u3.r2.s2.s3 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u3.r4.s4 {
+        stroke-width: 1.45;
+      }
+      .relation.subjecthighlight.u3.r4.s4 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u2.r1.s7 {
+        stroke-width: 1.45;
+      }
+      .relation.subjecthighlight.u2.r1.s7 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u2.r3.s5.s6 {
+        stroke-width: 2.9;
+      }
+      .relation.subjecthighlight.u2.r3.s5.s6 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
       }
     ]]></style>
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-1.6.2.min.js"/>
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
     <script type="text/ecmascript"><![CDATA[
-      function relover(nid){
-      $(nid).css('cursor','pointer');
+      function relationstoggle() {
       $.each($('.relation' ),function(a,b){
-      $(b).addClass('relationdeactivate')
+      $(b).toggleClass('inactive')
       });
+      }  
+      function subjectnumberstoggle() {
+      $.each($('.subjecticon.number tspan.normal' ),function(a,b){
+      $(b).toggleClass('inactive')
+      });
+      }  
+      function s_relationstoggle(nid) {
+      relationstoggle();
+      subjectnumberstoggle();
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).addClass('relation'+$(nid).attr('class'))
+      $(b).attr('class').match(/(u\d+) (r\d+)/);
+      u = RegExp.$1;
+      r = RegExp.$2;
+      $(b).toggleClass('subjecthighlight');
+      $.each($('#' + u + ' .subjecticon'),function(c,d){
+      $(d).toggleClass('subjecthighlight');
+      });
+      $.each($('#' + r + ' .subjecticon'),function(c,d){
+      $(d).toggleClass('subjecthighlight');
+      });  
       });  
       }
-      function relout(nid){
-      $(nid).css('cursor','default');
-      $.each($('.relation' + $(nid).attr('id')),function(a,b){
-      $(b).removeClass('relation'+$(nid).attr('class'))
-      });
-      $.each($('.relation.' ),function(a,b){
-      $(b).removeClass('relationdeactivate')
-      });
+      function ur_relationstoggle(nid){
+      relationstoggle();
+      $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).toggleClass('relation'+$(nid).attr('class'))
+      });  
       }
     ]]></script>
   </defs>
-  <path class='unitconnect' style='' d="M 142.846486350664 54.4113109918617 L 157.975841730508 34.5089843492206 A 10 10 0 0 1 171.596004479581 33.0743501172109 A 81.1549334966497 81.1549334966497 0 0 1 191.427078052524 64.0997884754583 A 10 10 0 0 1 184.406081387521 75.8587261196887 L 159.990567494769 81.2329871249643"/>
-  <path class='unitconnect' style='' d="M 89.0131590135277 52.9530028308098 L 72.1775470526563 28.1223328861031 A 10 10 0 0 1 75.149313525967 14.7259746273815 A 86.1549334966497 86.1549334966497 0 0 1 196.344363428529 63.01449601908 A 10 10 0 0 1 189.289184166071 74.7838739186336 L 159.990567494769 81.2329871249643"/>
-  <path class='roleconnect' style='' d="M 157.476149237941 109.009956184784 L 185.140432545719 120.615447517209 A 10 10 0 0 1 189.967478732993 133.460424577283 A 86.1549334966497 86.1549334966497 0 0 1 89.5202027648963 173.482277270301 A 10 10 0 0 1 84.1911327629644 160.837324779982 L 96.2941876226587 133.387077730762"/>
-<g id='s1' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 9.05 L 238.569644191158 14.55 A 6.25 6.25 0 0 1 233.569644191158 14.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="9.05" r="1.5"/>
-  <text x='239.569644191158' y='15' class='.labeltext'>s1</text>
+  <path class='unitconnect' d="M 146.075412558002 54.1187668175323 L 160.770043865313 33.8933419581586 A 10 10 0 0 1 174.363647630518 32.1549854445766 A 82.7464829275686 82.7464829275686 0 0 1 196.284616241275 65.9103169811598 A 10 10 0 0 1 189.167531781766 77.6216386610525 L 164.713841763421 82.8194309314965"/>
+  <path class='unitconnect' d="M 89.9460555306833 54.1187668175323 L 72.3124979619091 29.8482569862839 A 10 10 0 0 1 74.8418857440976 16.353447887792 A 87.7464829275686 87.7464829275686 0 0 1 201.208358138247 64.8609918742018 A 10 10 0 0 1 194.058269785435 76.5820802069638 L 164.713841763421 82.8194309314965"/>
+  <path class='roleconnect' d="M 163.420337762782 107.500957573821 L 191.952033251636 116.771467405069 A 10 10 0 0 1 197.837765321077 129.175734137294 A 87.7464829275686 87.7464829275686 0 0 1 100.561465646609 178.740484454082 A 10 10 0 0 1 93.9857495668421 166.687782134863 L 103.25625939809 138.156086646008"/>
+<g id='s1' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 10.55 L 243.257216971911 16.05 A 6.25 6.25 0 0 1 238.257216971911 16.05 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="10.55" r="1.5"/>
+  <text x='246.257216971911' y='16.8' class='labeltext'>Black</text>
 </g>
-<g id='s2' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 21.05 L 238.569644191158 26.55 A 6.25 6.25 0 0 1 233.569644191158 26.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="21.05" r="1.5"/>
-  <text x='239.569644191158' y='27' class='.labeltext'>s2</text>
+<g id='s2' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 22.45 L 243.257216971911 27.95 A 6.25 6.25 0 0 1 238.257216971911 27.95 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="22.45" r="1.5"/>
+  <text x='246.257216971911' y='28.7' class='labeltext'>Jones</text>
 </g>
-<g id='s3' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 33.05 L 238.569644191158 38.55 A 6.25 6.25 0 0 1 233.569644191158 38.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="33.05" r="1.5"/>
-  <text x='239.569644191158' y='39' class='.labeltext'>s3</text>
+<g id='s3' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 34.35 L 243.257216971911 39.85 A 6.25 6.25 0 0 1 238.257216971911 39.85 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="34.35" r="1.5"/>
+  <text x='246.257216971911' y='40.6' class='labeltext'>Red</text>
 </g>
-<g id='s4' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 45.05 L 238.569644191158 50.55 A 6.25 6.25 0 0 1 233.569644191158 50.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="45.05" r="1.5"/>
-  <text x='239.569644191158' y='51' class='.labeltext'>s4</text>
+<g id='s4' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 46.25 L 243.257216971911 51.75 A 6.25 6.25 0 0 1 238.257216971911 51.75 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="46.25" r="1.5"/>
+  <text x='246.257216971911' y='52.5' class='labeltext'>Green</text>
 </g>
-<g id='s5' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 57.05 L 238.569644191158 62.55 A 6.25 6.25 0 0 1 233.569644191158 62.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="57.05" r="1.5"/>
-  <text x='239.569644191158' y='63' class='.labeltext'>s5</text>
+<g id='s5' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 58.15 L 243.257216971911 63.65 A 6.25 6.25 0 0 1 238.257216971911 63.65 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="58.15" r="1.5"/>
+  <text x='246.257216971911' y='64.4' class='labeltext'>Smith</text>
 </g>
-<g id='s6' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 69.05 L 238.569644191158 74.55 A 6.25 6.25 0 0 1 233.569644191158 74.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="69.05" r="1.5"/>
-  <text x='239.569644191158' y='75' class='.labeltext'>s6</text>
+<g id='s6' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 70.05 L 243.257216971911 75.55 A 6.25 6.25 0 0 1 238.257216971911 75.55 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="70.05" r="1.5"/>
+  <text x='246.257216971911' y='76.3' class='labeltext'>Sharp</text>
 </g>
-<g id='s7' onmouseover="relover(this)" onmouseout="relout(this)">
-  <path class='subjectdefault' style='' d="M 236.069644191158 81.05 L 238.569644191158 86.55 A 6.25 6.25 0 0 1 233.569644191158 86.55 z"/>
-  <circle class='subjectdefault' cx="236.069644191158" cy="81.05" r="1.5"/>
-  <text x='239.569644191158' y='87' class='.labeltext'>s7</text>
+<g id='s7' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
+  <path class='subjecticon' d="M 240.757216971911 81.95 L 243.257216971911 87.45 A 6.25 6.25 0 0 1 238.257216971911 87.45 z"/>
+  <circle class='subjecticon' cx="240.757216971911" cy="81.95" r="1.5"/>
+  <text x='246.257216971911' y='88.2' class='labeltext'>Moss</text>
 </g>
-  <path class='relation u3 r1' style='stroke-width: 2.9' d="M 89.0131590135277 52.9530028308098 Q 114.914710694508 91.1549334966497 70.4421248690864 103.502686169935"/>
-  <path class='relation u3 r2' style='stroke-width: 2.9' d="M 89.0131590135277 52.9530028308098 Q 114.914710694508 91.1549334966497 96.2941876226587 133.387077730762"/>
-  <path class='relation u3 r4' style='stroke-width: 2.9' d="M 89.0131590135277 52.9530028308098 Q 114.914710694508 91.1549334966497 157.476149237941 109.009956184784"/>
-  <path class='relation u2 r1' style='stroke-width: 1.45' d="M 142.846486350664 54.4113109918617 Q 114.914710694508 91.1549334966497 70.4421248690864 103.502686169935"/>
-  <path class='relation u2 r3' style='stroke-width: 2.9' d="M 142.846486350664 54.4113109918617 Q 114.914710694508 91.1549334966497 131.998412638795 134.031792219729"/>
-<g id='u1' class="unit" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='unit' cx="159.990567494769" cy="81.2329871249643" r="5"/>
-  <text x='159.990567494769' y='81.2329871249643' class='number'><tspan class='numberglow' x='159.990567494769' y='83.6129871249643'>0</tspan><tspan class='numbernormal' x='159.990567494769' y='83.6129871249643'>0</tspan></text>
+  <path class='relation u3 r1 s1 s2' d="M 89.9460555306833 54.1187668175323 Q 118.010734044342 92.7464829275686 72.6011303259031 107.500957573821"/>
+  <path class='relation u3 r2 s2 s3' d="M 89.9460555306833 54.1187668175323 Q 118.010734044342 92.7464829275686 103.25625939809 138.156086646008"/>
+  <path class='relation u3 r4 s4' d="M 89.9460555306833 54.1187668175323 Q 118.010734044342 92.7464829275686 163.420337762782 107.500957573821"/>
+  <path class='relation u2 r1 s7' d="M 146.075412558002 54.1187668175323 Q 118.010734044342 92.7464829275686 72.6011303259031 107.500957573821"/>
+  <path class='relation u2 r3 s5 s6' d="M 146.075412558002 54.1187668175323 Q 118.010734044342 92.7464829275686 141.883975508127 134.096150084203"/>
+<g id='u1' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='unit' cx="164.713841763421" cy="82.8194309314965" r="5"/>
+  <text x='164.713841763421' y='82.8194309314965' class='subjecticon number'><tspan class='normal' x='164.713841763421' y='85.1994309314965'>0</tspan></text>
 </g>
-  <text x='167.873670273319' y='83.1581349239092' class='right btext'>WebBank</text>
-  <text x='167.873670273319' y='83.1581349239092' class='right labeltext'>WebBank</text>
-<g id='u2' class="unit" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='unit' cx="142.846486350664" cy="54.4113109918617" r="17.5"/>
-  <text x='142.846486350664' y='54.4113109918617' class='number'><tspan class='numberglow' x='142.846486350664' y='56.7913109918617'>3</tspan><tspan class='numbernormal' x='142.846486350664' y='56.7913109918617'>3</tspan></text>
+  <text x='172.60457976709' y='84.7798724774077' class='right btext'>WebBank</text>
+  <text x='172.60457976709' y='84.7798724774077' class='right labeltext'>WebBank</text>
+<g id='u2' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='unit' cx="146.075412558002" cy="54.1187668175323" r="20.0"/>
+  <text x='146.075412558002' y='54.1187668175323' class='subjecticon number'><tspan class='normal' x='146.075412558002' y='56.4987668175323'>3</tspan></text>
 </g>
-  <text x='156.437035116555' y='37.479682342013' class='right btext'>Marketing</text>
-  <text x='156.437035116555' y='37.479682342013' class='right labeltext'>Marketing</text>
-<g id='u3' class="unit" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='unit' cx="89.0131590135277" cy="52.9530028308098" r="30.0"/>
-  <text x='89.0131590135277' y='52.9530028308098' class='number'><tspan class='numberglow' x='89.0131590135277' y='55.3330028308098'>6</tspan><tspan class='numbernormal' x='89.0131590135277' y='55.3330028308098'>6</tspan></text>
+  <text x='160.831117603851' y='34.9384269300334' class='right btext'>Marketing</text>
+  <text x='160.831117603851' y='34.9384269300334' class='right labeltext'>Marketing</text>
+<g id='u3' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='unit' cx="89.9460555306833" cy="54.1187668175323" r="30.0"/>
+  <text x='89.9460555306833' y='54.1187668175323' class='subjecticon number'><tspan class='normal' x='89.9460555306833' y='56.4987668175323'>5</tspan></text>
 </g>
-  <text x='69.1775470526563' y='25.1223328861031' class='left btext'>Accounting</text>
-  <text x='69.1775470526563' y='25.1223328861031' class='left labeltext'>Accounting</text>
-<g id='r1' class="role" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='role' cx="70.4421248690864" cy="103.502686169935" r="17.5"/>
-  <text x='70.4421248690864' y='103.502686169935' class='number'><tspan class='numberglow' x='70.4421248690864' y='105.882686169935'>3</tspan><tspan class='numbernormal' x='70.4421248690864' y='105.882686169935'>3</tspan></text>
+  <text x='69.3124979619091' y='26.8482569862839' class='left btext'>Accounting</text>
+  <text x='69.3124979619091' y='26.8482569862839' class='left labeltext'>Accounting</text>
+<g id='r1' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='role' cx="72.6011303259031" cy="107.500957573821" r="20.0"/>
+  <text x='72.6011303259031' y='107.500957573821' class='subjecticon number'><tspan class='normal' x='72.6011303259031' y='109.880957573821'>3</tspan></text>
 </g>
-  <text x='50.58' y='114.134432094196' class='left btext'>Secretary</text>
-  <text x='50.58' y='114.134432094196' class='left labeltext'>Secretary</text>
-<g id='r2' class="role" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='role' cx="96.2941876226587" cy="133.387077730762" r="13.3333333333333"/>
-  <text x='96.2941876226587' y='133.387077730762' class='number'><tspan class='numberglow' x='96.2941876226587' y='135.767077730762'>2</tspan><tspan class='numbernormal' x='96.2941876226587' y='135.767077730762'>2</tspan></text>
+  <text x='50.58' y='119.63129746132' class='left btext'>Secretary</text>
+  <text x='50.58' y='119.63129746132' class='left labeltext'>Secretary</text>
+<g id='r2' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='role' cx="103.25625939809" cy="138.156086646008" r="15.0"/>
+  <text x='103.25625939809' y='138.156086646008' class='subjecticon number'><tspan class='normal' x='103.25625939809' y='140.536086646008'>2</tspan></text>
 </g>
-  <text x='87.9150521294612' y='157.487187530415' class='left btext'>JA</text>
-  <text x='87.9150521294612' y='157.487187530415' class='left labeltext'>JA</text>
-<g id='r3' class="role" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='role' cx="131.998412638795" cy="134.031792219729" r="13.3333333333333"/>
-  <text x='131.998412638795' y='134.031792219729' class='number'><tspan class='numberglow' x='131.998412638795' y='136.411792219729'>2</tspan><tspan class='numbernormal' x='131.998412638795' y='136.411792219729'>2</tspan></text>
+  <text x='95.6210044824663' y='164.321934390435' class='left btext'>JA</text>
+  <text x='95.6210044824663' y='164.321934390435' class='left labeltext'>JA</text>
+<g id='r3' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='role' cx="141.883975508127" cy="134.096150084203" r="15.0"/>
+  <text x='141.883975508127' y='134.096150084203' class='subjecticon number'><tspan class='normal' x='141.883975508127' y='136.476150084203'>2</tspan></text>
 </g>
-  <text x='139.933588043327' y='158.318148483953' class='right btext'>Analyst</text>
-  <text x='139.933588043327' y='158.318148483953' class='right labeltext'>Analyst</text>
-<g id='r4' class="role" onmouseover="relover(this)" onmouseout="relout(this)">
-  <circle class='role' cx="157.476149237941" cy="109.009956184784" r="13.3333333333333"/>
-  <text x='157.476149237941' y='109.009956184784' class='number'><tspan class='numberglow' x='157.476149237941' y='111.389956184784'>2</tspan><tspan class='numbernormal' x='157.476149237941' y='111.389956184784'>2</tspan></text>
+  <text x='152.383975508127' y='158.98653114097' class='right btext'>Analyst</text>
+  <text x='152.383975508127' y='158.98653114097' class='right labeltext'>Analyst</text>
+<g id='r4' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
+  <circle class='role' cx="163.420337762782" cy="107.500957573821" r="10.0"/>
+  <text x='163.420337762782' y='107.500957573821' class='subjecticon number'><tspan class='normal' x='163.420337762782' y='109.880957573821'>1</tspan></text>
 </g>
-  <text x='172.77138626362' y='120.117952332528' class='right btext'>SA</text>
-  <text x='172.77138626362' y='120.117952332528' class='right labeltext'>SA</text>
+  <text x='175.930902925733' y='116.54112751757' class='right btext'>SA</text>
+  <text x='175.930902925733' y='116.54112751757' class='right labeltext'>SA</text>
 </svg>

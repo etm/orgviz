@@ -138,23 +138,39 @@ center_y += shifty
 s = SVG.new
 
 s.add_js <<-end
-  function relover(nid){
-    $(nid).css('cursor','pointer');
+  function relationstoggle() {
     $.each($('.relation' ),function(a,b){
-      $(b).addClass('relationdeactivate')
+      $(b).toggleClass('inactive')
     });
+  }  
+  function subjectnumberstoggle() {
+    $.each($('.subjecticon.number tspan.normal' ),function(a,b){
+      $(b).toggleClass('inactive')
+    });
+  }  
+
+  function s_relationstoggle(nid) {
+    relationstoggle();
+    subjectnumberstoggle();
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).addClass('relation'+$(nid).attr('class'))
+      $(b).attr('class').match(/(u\\d+) (r\\d+)/);
+      u = RegExp.$1;
+      r = RegExp.$2;
+      $(b).toggleClass('subjecthighlight');
+      $.each($('#' + u + ' .subjecticon'),function(c,d){
+        $(d).toggleClass('subjecthighlight');
+      });
+      $.each($('#' + r + ' .subjecticon'),function(c,d){
+        $(d).toggleClass('subjecthighlight');
+      });  
     });  
   }
-  function relout(nid){
-    $(nid).css('cursor','default');
-    $.each($('.relation' + $(nid).attr('id')),function(a,b){
-      $(b).removeClass('relation'+$(nid).attr('class'))
-    });
-    $.each($('.relation.' ),function(a,b){
-      $(b).removeClass('relationdeactivate')
-    });
+
+  function ur_relationstoggle(nid){
+    relationstoggle();
+    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+      $(b).toggleClass('relation'+$(nid).attr('class'))
+    });  
   }
 end
 
@@ -162,11 +178,16 @@ s.add_css '.unit', <<-end
   fill: #729fcf;
   stroke: #204a87;
   stroke-width:1.5;
+  cursor: pointer;
 end
 s.add_css '.role', <<-end
   fill: #ad7fa8;
   stroke: #5c3566;
   stroke-width:1.5;
+  cursor: pointer;
+end
+s.add_css '.subject', <<-end
+  cursor: pointer;
 end
 s.add_css 'text', <<-end
   font-size:10px;
@@ -222,23 +243,37 @@ s.add_css '.roleconnect', <<-end
   stroke: #5c3566;
   stroke-width:1;
 end
+s.add_css '.subjectdefault', <<-end
+  fill:#ffffff;
+  stroke: #000000;
+  stroke-width:1;
+end
 s.add_css '.relation', <<-end
   fill:none;
   stroke: #777676;
   stroke-width:1;
 end
-s.add_css '.relationdeactivate', <<-end
-  stroke: #dedcdc;
-  stroke-width:1;
+s.add_css '.relation.inactive', <<-end
+  stroke-opacity: 0.2;
 end
-s.add_css '.relationrole', <<-end
+s.add_css '.relation.relationrole', <<-end
+  stroke-opacity: 1;
   stroke: #5c3566;
 end
-s.add_css '.relationunit', <<-end
+s.add_css '.relation.relationunit', <<-end
+  stroke-opacity: 1;
   stroke: #204a87;
 end
-s.add_css '.number', <<-end
-  font-size:8px;
+s.add_css '.subject .subjecticon', <<-end
+  fill:#ffffff;
+  stroke: #a40000;
+  stroke-width:1;
+end
+s.add_css '.subjecticon.subjecthighlight', <<-end
+  stroke: #a40000;
+end
+s.add_css '.subjecticon.number', <<-end
+  font-size:7px;
   font-style:normal;
   font-variant:normal;
   font-weight:bold;
@@ -253,21 +288,12 @@ s.add_css '.number', <<-end
   stroke:none;
   font-family:Arial;
 end
-s.add_css '.numbernormal', <<-end
+s.add_css '.subjecticon.number .normal', <<-end
   text-anchor:middle;
   text-align:center;
 end
-s.add_css '.numberglow', <<-end
-  stroke: #ffffff;
-  stroke-opacity: 1;
-  stroke-width: 1;
-  text-anchor:middle;
-  text-align:center;
-end
-s.add_css '.subjectdefault', <<-end
-  fill:#ffffff;
-  stroke: #000000;
-  stroke-width:1;
+s.add_css '.subjecticon.number .inactive', <<-end
+  fill-opacity:0;
 end
 
 orbits.each do |o|
@@ -278,36 +304,44 @@ subjectintensity = {}
 maxsubjectintensity = 0
 subjectlabely=[ rcount * orbitgap, ucount * orbitgap ].max
 gw.subjects.each do |u|
-  s.add_group(u.shortid,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
-      scale=0.5
-      subjecthead=3*scale
-      s.add_subject_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,subjectlabely-0.5*lineheight+subjecthead,'subjectdefault',scale)
-      s.add_text(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30+scale*7, subjectlabely, :cls => '.labeltext') do
-          u.id
-      end
+  s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
+    subjectheadradius = 1.5
+    x,y = s.add_subject_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,subjectlabely-0.5*lineheight+subjectheadradius,'subjecticon',subjectheadradius)
+    s.add_text(x+textgap,y, :cls => 'labeltext') do
+      u.shortid
+    end
   end
-  subjectlabely = subjectlabely +12
+  subjectlabely = subjectlabely + lineheight - textgap
   u.relations.each do |r|
     x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
     x2,y2 = SVG::circle_point(center_x,center_y,radius,r.role.angle)
-    subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"] ||= [0,r.unit.shortid,r.role.shortid,x1,y1,x2,y2]
+    subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"] ||= [0,[r.unit.shortid,r.role.shortid],x1,y1,x2,y2]
     subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] += 1
+    subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][1] << u.id
     maxsubjectintensity = subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] if subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] > maxsubjectintensity
   end
 end  
 subjectintensity.each do |key,ui|
   opacity = 2.9 / maxsubjectintensity * ui[0]
-  s.add_path("M #{ui[3]} #{ui[4]} Q #{center_x} #{center_y} #{ui[5]} #{ui[6]}", "relation #{ui[1]} #{ui[2]}", "stroke-width: #{opacity}")
+  s.add_path("M #{ui[2]} #{ui[3]} Q #{center_x} #{center_y} #{ui[4]} #{ui[5]}", "relation #{ui[1].join(' ')}")
+  s.add_css ".relation.#{ui[1].join('.')}", <<-end
+    stroke-width: #{opacity};
+  end
+  ### insert this late to overide the dynamically created classes for the relations
+  s.add_css ".relation.subjecthighlight.#{ui[1].join('.')}", <<-end
+    stroke-opacity:1;
+    stroke-width:1;
+    stroke: #a40000;
+  end
 end  
 
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
 
-  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'relover(this)',:onmouseout=>'relout(this)') do
+  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
     s.add_circle x, y, n.radius, n.type
-    s.add_text(x, y, :cls => 'number') do
-      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numberglow') { n.numsubjects }
-      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'numbernormal') { n.numsubjects }
+    s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'number') do
+      s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'normal') { n.numsubjects }
     end  
   end
 
