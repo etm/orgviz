@@ -144,11 +144,10 @@ s.add_js <<-end
     });
   }  
   function subjectnumberstoggle() {
-    $.each($('.subjecticon.number tspan.normal' ),function(a,b){
+    $.each($('.subjecticon.number tspan.normal'),function(a,b){
       $(b).toggleClass('inactive')
     });
   }  
-
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
@@ -213,6 +212,28 @@ s.add_css '.btext', <<-end
   stroke: #ffffff;
   stroke-opacity: 1;
   stroke-width: 2.5;
+end
+s.add_css '.subjecticon.labeltext', <<-end
+  font-size:10px;
+  font-style:normal;
+  font-variant:normal;
+  font-weight:bold;
+  font-stretch:normal;
+  line-height:100%;
+  letter-spacing:0px;
+  word-spacing:0px;
+  writing-mode:lr-tb;
+  text-anchor:start;
+  fill-opacity:1;
+  font-family:Arial;
+end
+s.add_css '.subjecticon.labeltext .normal', <<-end
+  fill:#000000;
+  stroke:none;
+end
+s.add_css '.subjecticon.labeltext .highlight', <<-end
+  fill: #a40000;
+  stroke:none;
 end
 s.add_css '.left', <<-end
   text-align: end;
@@ -307,8 +328,9 @@ gw.subjects.each do |u|
   s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
     x,y = s.add_subject_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,subjectlabely-0.5*lineheight+subjectheadradius,'subjecticon',subjectheadradius)
-    s.add_text(x+textgap,y, :cls => 'labeltext') do
-      u.shortid
+    s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'labeltext') do
+        s.add_tspan(:x => x+textgap, :y => y , :cls => 'normal') {u.shortid}
+        
     end
   end
   subjectlabely = subjectlabely + lineheight - textgap
@@ -344,7 +366,6 @@ gw.nodes.each do |n|
       s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'normal') { n.numsubjects }
     end  
   end
-
   s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext' do
     n.id
   end

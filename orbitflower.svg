@@ -45,6 +45,28 @@
         stroke-opacity: 1;
         stroke-width: 2.5;
       }
+      .subjecticon.labeltext {
+        font-size:10px;
+        font-style:normal;
+        font-variant:normal;
+        font-weight:bold;
+        font-stretch:normal;
+        line-height:100%;
+        letter-spacing:0px;
+        word-spacing:0px;
+        writing-mode:lr-tb;
+        text-anchor:start;
+        fill-opacity:1;
+        font-family:Arial;
+      }
+      .subjecticon.labeltext .normal {
+        fill:#000000;
+        stroke:none;
+      }
+      .subjecticon.labeltext .highlight {
+        fill: #a40000;
+        stroke:none;
+      }
       .left {
         text-align: end;
         text-anchor: end
@@ -176,7 +198,7 @@
       });
       }  
       function subjectnumberstoggle() {
-      $.each($('.subjecticon.number tspan.normal' ),function(a,b){
+      $.each($('.subjecticon.number tspan.normal'),function(a,b){
       $(b).toggleClass('inactive')
       });
       }  
@@ -210,37 +232,37 @@
 <g id='s1' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 10.55 L 243.257216971911 16.05 A 6.25 6.25 0 0 1 238.257216971911 16.05 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="10.55" r="1.5"/>
-  <text x='246.257216971911' y='16.8' class='labeltext'>Black</text>
+  <text x='243.257216971911' y='16.8' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='16.8'>Black</tspan></text>
 </g>
 <g id='s2' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 22.45 L 243.257216971911 27.95 A 6.25 6.25 0 0 1 238.257216971911 27.95 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="22.45" r="1.5"/>
-  <text x='246.257216971911' y='28.7' class='labeltext'>Jones</text>
+  <text x='243.257216971911' y='28.7' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='28.7'>Jones</tspan></text>
 </g>
 <g id='s3' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 34.35 L 243.257216971911 39.85 A 6.25 6.25 0 0 1 238.257216971911 39.85 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="34.35" r="1.5"/>
-  <text x='246.257216971911' y='40.6' class='labeltext'>Red</text>
+  <text x='243.257216971911' y='40.6' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='40.6'>Red</tspan></text>
 </g>
 <g id='s4' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 46.25 L 243.257216971911 51.75 A 6.25 6.25 0 0 1 238.257216971911 51.75 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="46.25" r="1.5"/>
-  <text x='246.257216971911' y='52.5' class='labeltext'>Green</text>
+  <text x='243.257216971911' y='52.5' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='52.5'>Green</tspan></text>
 </g>
 <g id='s5' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 58.15 L 243.257216971911 63.65 A 6.25 6.25 0 0 1 238.257216971911 63.65 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="58.15" r="1.5"/>
-  <text x='246.257216971911' y='64.4' class='labeltext'>Smith</text>
+  <text x='243.257216971911' y='64.4' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='64.4'>Smith</tspan></text>
 </g>
 <g id='s6' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 70.05 L 243.257216971911 75.55 A 6.25 6.25 0 0 1 238.257216971911 75.55 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="70.05" r="1.5"/>
-  <text x='246.257216971911' y='76.3' class='labeltext'>Sharp</text>
+  <text x='243.257216971911' y='76.3' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='76.3'>Sharp</tspan></text>
 </g>
 <g id='s7' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path class='subjecticon' d="M 240.757216971911 81.95 L 243.257216971911 87.45 A 6.25 6.25 0 0 1 238.257216971911 87.45 z"/>
   <circle class='subjecticon' cx="240.757216971911" cy="81.95" r="1.5"/>
-  <text x='246.257216971911' y='88.2' class='labeltext'>Moss</text>
+  <text x='243.257216971911' y='88.2' class='subjecticon labeltext'><tspan class='normal' x='246.257216971911' y='88.2'>Moss</tspan></text>
 </g>
   <path class='relation u3 r1 s1 s2' d="M 89.9460555306833 54.1187668175323 Q 118.010734044342 92.7464829275686 72.6011303259031 107.500957573821"/>
   <path class='relation u3 r2 s2 s3' d="M 89.9460555306833 54.1187668175323 Q 118.010734044342 92.7464829275686 103.25625939809 138.156086646008"/>
