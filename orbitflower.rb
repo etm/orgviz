@@ -151,6 +151,9 @@ s.add_js <<-end
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
+    
+    $($(nid) + '.subjecticon.labeltext tspan.normal').toggleClass('highlight');
+      
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
@@ -168,7 +171,7 @@ s.add_js <<-end
   function ur_relationstoggle(nid){
     relationstoggle();
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).toggleClass('relation'+$(nid).attr('class'))
+      $(b).toggleClass('relation'+$(nid).attr('class'));
     });  
   }
 end
@@ -234,6 +237,9 @@ end
 s.add_css '.subjecticon.labeltext .highlight', <<-end
   fill: #a40000;
   stroke:none;
+end
+s.add_css '.highlight', <<-end
+  stroke:#a40000;
 end
 s.add_css '.left', <<-end
   text-align: end;

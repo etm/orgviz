@@ -67,6 +67,9 @@
         fill: #a40000;
         stroke:none;
       }
+      .highlight {
+        stroke:#a40000;
+      }
       .left {
         text-align: end;
         text-anchor: end
@@ -205,6 +208,7 @@
       function s_relationstoggle(nid) {
       relationstoggle();
       subjectnumberstoggle();
+      $($(nid) + '.subjecticon.labeltext tspan.normal').toggleClass('highlight');
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\d+) (r\d+)/);
       u = RegExp.$1;
@@ -221,7 +225,7 @@
       function ur_relationstoggle(nid){
       relationstoggle();
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).toggleClass('relation'+$(nid).attr('class'))
+      $(b).toggleClass('relation'+$(nid).attr('class'));
       });  
       }
     ]]></script>
