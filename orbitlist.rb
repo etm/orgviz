@@ -96,7 +96,7 @@ s.add_js <<-end
       $.each($('#' + r + ' .subjecticon'),function(c,d){
         $(d).toggleClass('subjecthighlight');
       });  
-    });  
+    }); 
   }
 
   function ur_relationstoggle(nid){
@@ -153,6 +153,9 @@ s.add_css '.btext', <<-end
   font-weight:bold;
   stroke-opacity: 1;
   stroke-width: 1.5;
+end
+s.add_css '.subject:hover text.labeltext', <<-end
+  fill:#a40000;
 end
 s.add_css '.unitconnect', <<-end
   fill:none;

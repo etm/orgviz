@@ -50,6 +50,9 @@
         stroke-opacity: 1;
         stroke-width: 1.5;
       }
+      .subject:hover text.labeltext {
+        fill:#a40000;
+      }
       .unitconnect {
         fill:none;
         stroke: #204a87;
@@ -184,7 +187,7 @@
       $.each($('#' + r + ' .subjecticon'),function(c,d){
       $(d).toggleClass('subjecthighlight');
       });  
-      });  
+      }); 
       }
       function ur_relationstoggle(nid){
       relationstoggle();

@@ -152,8 +152,7 @@ s.add_js <<-end
     relationstoggle();
     subjectnumberstoggle();
     
-    $($(nid) + '.subjecticon.labeltext tspan.normal').toggleClass('highlight');
-      
+    var togglers = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
@@ -164,8 +163,14 @@ s.add_js <<-end
       });
       $.each($('#' + r + ' .subjecticon'),function(c,d){
         $(d).toggleClass('subjecthighlight');
-      });  
-    });  
+      });
+      togglers.push('#' +r);
+      togglers.push('#' +u);
+    });
+    togglers = $.unique(togglers);
+    $.each(togglers,function(a,d){
+      $(d).toggleClass('highlight');
+    });
   }
 
   function ur_relationstoggle(nid){
@@ -216,30 +221,11 @@ s.add_css '.btext', <<-end
   stroke-opacity: 1;
   stroke-width: 2.5;
 end
-s.add_css '.subjecticon.labeltext', <<-end
-  font-size:10px;
-  font-style:normal;
-  font-variant:normal;
-  font-weight:bold;
-  font-stretch:normal;
-  line-height:100%;
-  letter-spacing:0px;
-  word-spacing:0px;
-  writing-mode:lr-tb;
-  text-anchor:start;
-  fill-opacity:1;
-  font-family:Arial;
+s.add_css '.role.highlight circle, .unit.highlight circle', <<-end
+  stroke: #a40000;
 end
-s.add_css '.subjecticon.labeltext .normal', <<-end
-  fill:#000000;
-  stroke:none;
-end
-s.add_css '.subjecticon.labeltext .highlight', <<-end
-  fill: #a40000;
-  stroke:none;
-end
-s.add_css '.highlight', <<-end
-  stroke:#a40000;
+s.add_css '.subject:hover text.labeltext', <<-end
+  fill:#a40000;
 end
 s.add_css '.left', <<-end
   text-align: end;
@@ -334,9 +320,8 @@ gw.subjects.each do |u|
   s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
     x,y = s.add_subject_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,subjectlabely-0.5*lineheight+subjectheadradius,'subjecticon',subjectheadradius)
-    s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'labeltext') do
-        s.add_tspan(:x => x+textgap, :y => y , :cls => 'normal') {u.shortid}
-        
+    s.add_text(x+textgap, y, :cls => 'labeltext') do
+      u.shortid
     end
   end
   subjectlabely = subjectlabely + lineheight - textgap
