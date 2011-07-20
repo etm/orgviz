@@ -123,22 +123,25 @@ s.add_js <<-end
   function ur_relationstoggle(nid){
     relationstoggle();
     subjectnumberstoggle();
+
+    var subjects = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).toggleClass($(nid).attr('class'));
       var res = $(b).attr('class').match(/(s\\d+ )*(s\\d+)/);
           res = res[0].split(' ');
       var len = res.length;
+      subjects = _.union(subjects,res);
       if ($(nid).hasClass('role')) {
         $(b).attr('class').match(/(u\\d+)/);
         var target = RegExp.$1;
-        subjectstoggle(res,'highlightrole');    
       } else {  
         $(b).attr('class').match(/(r\\d+)/);
         var target = RegExp.$1;
-        subjectstoggle(res,'highlightunit');    
       }
       changetspanners($('#' + target + ' .subjecticon.number tspan.special'),len,'');
-    });  
+    });
+    subjects = _.uniq(subjects);
+    subjectstoggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
     changetspanners($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
   }
 end
