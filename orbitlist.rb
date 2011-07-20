@@ -75,14 +75,10 @@ s = SVG.new
 
 s.add_js <<-end
   function relationstoggle() {
-    $.each($('.relation' ),function(a,b){
-      $(b).toggleClass('inactive')
-    });
+    toggle($('.relation' ),'inactive');
   }  
   function subjectnumberstoggle() {
-    $.each($('.subjecticon.number tspan' ),function(a,b){
-      $(b).toggleClass('inactive')
-    });
+    toggle($('.subjecticon.number tspan'),'inactive');
   }
 
   function changetspanners(tspanners,t1,t2) {
@@ -91,9 +87,9 @@ s.add_js <<-end
     });
   }
 
-  function subjectstoggle(subjects,cls) {
-    $.each(subjects,function(a,d){
-      $('#' + d).toggleClass(cls)
+  function toggle(things,cls) {
+    $.each(things,function(a,d){
+      $(d).toggleClass(cls)
     });
   }
 
@@ -118,6 +114,7 @@ s.add_js <<-end
     togglers = _.uniq(togglers);
     tspanners = _.uniq(tspanners);
     changetspanners(tspanners,'1','');
+    toggle(togglers,'highlight');
   }
 
   function ur_relationstoggle(nid){
@@ -141,7 +138,9 @@ s.add_js <<-end
       changetspanners($('#' + target + ' .subjecticon.number tspan.special'),len,'');
     });
     subjects = _.uniq(subjects);
-    subjectstoggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
+    subjects = _.map(subjects, function(d){ return '#' + d; });
+    console.log(subjects);
+    toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
     changetspanners($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
   }
 end
