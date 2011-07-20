@@ -288,8 +288,8 @@
   <circle class='role' cx="103.25625939809" cy="138.156086646008" r="15.0"/>
   <text x='103.25625939809' y='138.156086646008' class='subjecticon number'><tspan class='normal' x='103.25625939809' y='140.536086646008'>2</tspan></text>
 </g>
-  <text x='95.6210044824663' y='164.321934390435' class='left btext'>JA</text>
-  <text x='95.6210044824663' y='164.321934390435' class='left labeltext'>JA</text>
+  <text x='95.6210044824663' y='164.321934390435' class='left btext'>Junior Accountant</text>
+  <text x='95.6210044824663' y='164.321934390435' class='left labeltext'>Junior Accountant</text>
 <g id='r3' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="141.883975508127" cy="134.096150084203" r="15.0"/>
   <text x='141.883975508127' y='134.096150084203' class='subjecticon number'><tspan class='normal' x='141.883975508127' y='136.476150084203'>2</tspan></text>
@@ -300,6 +300,6 @@
   <circle class='role' cx="163.420337762782" cy="107.500957573821" r="10.0"/>
   <text x='163.420337762782' y='107.500957573821' class='subjecticon number'><tspan class='normal' x='163.420337762782' y='109.880957573821'>1</tspan></text>
 </g>
-  <text x='175.930902925733' y='116.54112751757' class='right btext'>SA</text>
-  <text x='175.930902925733' y='116.54112751757' class='right labeltext'>SA</text>
+  <text x='175.930902925733' y='116.54112751757' class='right btext'>Senior Accountant</text>
+  <text x='175.930902925733' y='116.54112751757' class='right labeltext'>Senior Accountant</text>
 </svg>

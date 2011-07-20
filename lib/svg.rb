@@ -104,11 +104,12 @@ class SVG
     end			
   end
   
-  def add_subject(x,y,number,clsbody,clsnumber,clsnumbertspanl)
+  def add_subject(x,y,number,clsbody,clsnumber,clsnumbernormal,clsnumberspecial)
      subjectheadradius = 3
      add_subject_icon(x,y-subjectheadradius,clsbody,subjectheadradius)
      add_text(x, y+10,:cls => clsbody + ' ' + clsnumber) do
-       add_tspan(:x => x,:y => y+10,:cls => clsnumbertspanl) { number }
+       add_tspan(:x => x,:y => y+10,:cls => clsnumbernormal) { number }
+       add_tspan(:x => x,:y => y+10,:cls => clsnumberspecial) { '' }
      end
   end
   

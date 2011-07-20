@@ -167,7 +167,7 @@ s.add_js <<-end
       togglers.push('#' +r);
       togglers.push('#' +u);
     });
-    togglers = $.unique(togglers);
+    togglers = _.uniq(togglers);
     $.each(togglers,function(a,d){
       $(d).toggleClass('highlight');
     });

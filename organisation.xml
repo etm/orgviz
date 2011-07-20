@@ -41,14 +41,14 @@
     <role id="Secretary">
       <permissions/>
     </role>
-    <role id="JA">
-      <parent>SA</parent>
+    <role id="Junior Accountant">
+      <parent>Senior Accountant</parent>
       <permissions/>
     </role>
     <role id="Analyst">
       <permissions/>
     </role>
-    <role id="SA">
+    <role id="Senior Accountant">
       <permissions/>
     </role>
   </roles>
@@ -57,14 +57,14 @@
       <relation unit="Accounting" role="Secretary"/>
     </subject>
     <subject id="Jones">
-      <relation unit="Accounting" role="JA"/>
+      <relation unit="Accounting" role="Junior Accountant"/>
       <relation unit="Accounting" role="Secretary"/>
     </subject>
     <subject id="Red">
-      <relation unit="Accounting" role="JA"/>
+      <relation unit="Accounting" role="Junior Accountant"/>
     </subject>
     <subject id="Green">
-      <relation unit="Accounting" role="SA"/>
+      <relation unit="Accounting" role="Senior Accountant"/>
     </subject>
     <subject id="Smith">
       <relation unit="Marketing" role="Analyst"/>

@@ -41,7 +41,8 @@ unity   = ygap
 roley   = ygap
 connectgap   = 30
 lineheight   = SVG::height_of('Text') + textgap
-maxtextwidth = 0
+maxtextunitwidth = 0
+maxtextrolewidth = 0
 subjectsymbolwidth = 5
 
 unodes = rnodes = 0
@@ -58,14 +59,16 @@ gw.nodes.each do |n|
     n.shortid = "r#{rnodes}"
   end
 
-  maxtextwidth = (n.twidth + textgap) if maxtextwidth < n.twidth 
+  maxtextunitwidth = n.twidth if n.type == :unit && maxtextunitwidth < n.twidth
+  maxtextrolewidth = n.twidth if n.type == :role && maxtextrolewidth < n.twidth
   if n.numsubjects > 0 && gw.maxsubjects > 0
     n.opacity = n.numsubjects * (n.opacity / gw.maxsubjects)
   else  
     n.opacity = 0
   end
 end
-maxtextwidth += 5
+maxtextunitwidth += 2 * textgap + subjectsymbolwidth
+maxtextrolewidth += 2 * textgap + subjectsymbolwidth
 
 ### Zeichnen
 s = SVG.new
@@ -77,42 +80,65 @@ s.add_js <<-end
     });
   }  
   function subjectnumberstoggle() {
-    $.each($('.subjecticon.number tspan.normal' ),function(a,b){
+    $.each($('.subjecticon.number tspan' ),function(a,b){
       $(b).toggleClass('inactive')
     });
-  }  
+  }
+
+  function changetspanners(tspanners,t1,t2) {
+    $.each(tspanners,function(a,d){
+      d.textContent = (d.textContent == t1 ? t2 : t1);
+    });
+  }
+
+  function subjectstoggle(subjects) {
+    $.each(subjects,function(a,d){
+      $('#' + d).toggleClass('highlight')
+    });
+  }
 
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
     
-    var nodetogglers = [];
-    var subjecticontogglers = [];
+    var togglers = [];
+    var tspanners = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
       r = RegExp.$2;
-      $(b).toggleClass('subjecthighlight');
-      subjecticontogglers.push('#' + u + ' .subjecticon');
-      subjecticontogglers.push('#' + r + ' .subjecticon');
-      nodetogglers.push('#' + r + ' .role');
-      nodetogglers.push('#' + u + ' .unit');
+      togglers.push(b);
+      togglers.push('#' + r + ' .subjecticon');
+      togglers.push('#' + u + ' .subjecticon');
+      togglers.push('#' + r + ' .role');
+      togglers.push('#' + u + ' .unit');
+      tspanners.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
+      tspanners.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
     });
-    nodetogglers = $.unique(nodetogglers);
-    $.each(nodetogglers,function(a,d){
-      $(d).toggleClass('highlight');
-    });
-    subjecticontogglers = $.unique(subjecticontogglers);
-    $.each(subjecticontogglers,function(a,d){
-      $(d).toggleClass('subjecthighlight');
-    });
+    togglers = _.uniq(togglers);
+    tspanners = _.uniq(tspanners);
+    changetspanners(tspanners,'1','');
   }
 
   function ur_relationstoggle(nid){
     relationstoggle();
+    subjectnumberstoggle();
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).toggleClass('relation'+$(nid).attr('class'))
+      $(b).toggleClass($(nid).attr('class'));
+      var res = $(b).attr('class').match(/(s\\d+ )*(s\\d+)/);
+          res = res[0].split(' ');
+      subjectstoggle(res);    
+      var len = res.length;
+      if ($(nid).hasClass('role')) {
+        $(b).attr('class').match(/(u\\d+)/);
+        var target = RegExp.$1;
+      } else {  
+        $(b).attr('class').match(/(r\\d+)/);
+        var target = RegExp.$1;
+      }
+      changetspanners($('#' + target + ' .subjecticon.number tspan.special'),len,'');
     });  
+    changetspanners($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
   }
 end
 
@@ -166,7 +192,7 @@ end
 s.add_css '.role rect.highlight, .unit rect.highlight', <<-end
   stroke: #a40000;
 end
-s.add_css '.subject:hover text.labeltext', <<-end
+s.add_css '.subject:hover text.labeltext, .subject.highlight text.labeltext', <<-end
   fill:#a40000;
 end
 s.add_css '.unitconnect', <<-end
@@ -187,11 +213,11 @@ end
 s.add_css '.relation.inactive', <<-end
   stroke-opacity: 0.2;
 end
-s.add_css '.relation.relationrole', <<-end
+s.add_css '.relation.role', <<-end
   stroke-opacity: 1;
   stroke: #5c3566;
 end
-s.add_css '.relation.relationunit', <<-end
+s.add_css '.relation.unit', <<-end
   stroke-opacity: 1;
   stroke: #204a87;
 end
@@ -212,7 +238,7 @@ s.add_css '.subject .subjecticon', <<-end
   stroke-width:1;
 end
 
-s.add_css '.subjecticon.subjecthighlight', <<-end
+s.add_css '.subjecticon.highlight', <<-end
   stroke: #a40000;
 end
 
@@ -232,33 +258,12 @@ s.add_css '.subjecticon.number', <<-end
   stroke:none;
   font-family:Arial;
 end
-s.add_css '.subjecticon.number .normal', <<-end
+s.add_css '.subjecticon.number tspan', <<-end
   text-anchor:middle;
   text-align:center;
 end
 s.add_css '.subjecticon.number .inactive', <<-end
   fill-opacity:0;
-end
-
-def draw_node(s,lineheight,maxtextwidth,textgap,ygap,subjectsymbolwidth,n)
-  textposy = n.y + lineheight - textgap / 2 - lineheight * 0.2
-  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
-    ### weisses 4eck damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
-    s.add_rectangle(n.x,n.y-ygap/2,1,maxtextwidth,lineheight+ygap,'plainwhite')
-    s.add_rectangle(n.x,n.y,n.opacity,maxtextwidth,lineheight,n.type)
-    if n.type == :unit
-      s.add_subject(n.x+maxtextwidth,n.y,n.numsubjects,'subjecticon','number','normal')
-    elsif n.type == :role
-      s.add_subject(n.x,n.y,n.numsubjects,'subjecticon','number','normal')
-      textgap += subjectsymbolwidth
-    end
-    s.add_text(n.x + textgap, textposy, :cls => 'btext') do
-      n.id
-    end
-    s.add_text(n.x + textgap, textposy,:cls => 'labeltext') do
-      n.id
-    end
-  end  
 end
 
 orbits = []
@@ -288,12 +293,12 @@ orbits.each do |o|
   end
 end
 posx[:unit] = xgap + locount * xgap + bogerl
-posx[:role] = xgap + locount * xgap + bogerl + maxtextwidth + connectgap + maxtextwidth
+posx[:role] = xgap + locount * xgap + bogerl + maxtextunitwidth + connectgap + maxtextrolewidth
 
 orbits.each do |o|
   s.add_rectorbit(posx[o[4]],o[1],posx[o[4]],o[2],o[5],lineheight,o[3],o[4] == :unit ? :left : :right,bogerl)
 end
-posx[:role] = posx[:role] - maxtextwidth
+posx[:role] = posx[:role] - maxtextrolewidth
 
 subjectintensity = {}
 maxsubjectintensity = 0
@@ -301,14 +306,14 @@ subjectlabely = ygap
 gw.subjects.each do |u|
   s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
-    x,y = s.add_subject_icon(posx[:role]+maxtextwidth+rocount*xgap+bogerl+connectgap,subjectlabely,'subjecticon',subjectheadradius)
+    x,y = s.add_subject_icon(posx[:role]+maxtextrolewidth+rocount*xgap+bogerl+connectgap,subjectlabely,'subjecticon',subjectheadradius)
     s.add_text(x+textgap,y, :cls => 'labeltext') do
       u.shortid
     end
   end
   subjectlabely = subjectlabely + lineheight - textgap
   u.relations.each do |r|
-    x1 = posx[:unit] + maxtextwidth
+    x1 = posx[:unit] + maxtextunitwidth
     y1 = r.unit.y + 0.5*lineheight
     x2 = posx[:role]
     y2 = r.role.y + 0.5*lineheight
@@ -325,7 +330,7 @@ subjectintensity.each do |key,ui|
     stroke-width: #{opacity};
   end
   ### insert this late to overide the dynamically created classes for the relations
-  s.add_css ".relation.subjecthighlight.#{ui[1].join('.')}", <<-end
+  s.add_css ".relation.highlight.#{ui[1].join('.')}", <<-end
     stroke-opacity:1;
     stroke-width:1;
     stroke: #a40000;
@@ -334,7 +339,26 @@ end
 
 gw.nodes.each do |n|
   n.x = posx[n.type]
-  draw_node(s,lineheight,maxtextwidth,textgap,ygap,subjectsymbolwidth,n)
+  textposy = n.y + lineheight - textgap / 2 - lineheight * 0.2
+  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
+    twidth = n.type == :unit ? maxtextunitwidth : maxtextrolewidth
+    ### weisses 4eck damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
+    s.add_rectangle(n.x,n.y-ygap/2,1,twidth,lineheight+ygap,'plainwhite')
+    s.add_rectangle(n.x,n.y,n.opacity,twidth,lineheight,n.type)
+    tgap = textgap
+    if n.type == :unit
+      s.add_subject(n.x+twidth,n.y,n.numsubjects,'subjecticon','number','normal','special inactive')
+    elsif n.type == :role
+      s.add_subject(n.x,n.y,n.numsubjects,'subjecticon','number','normal','special inactive')
+      tgap = textgap + subjectsymbolwidth
+    end
+    s.add_text(n.x + tgap, textposy, :cls => 'btext') do
+      n.id
+    end
+    s.add_text(n.x + tgap, textposy,:cls => 'labeltext') do
+      n.id
+    end
+  end  
 end
 
 File.open('orbitlist.svg','w'){|f|f.write s.dump}

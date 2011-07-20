@@ -7,8 +7,9 @@
     <style type="text/css"><![CDATA[
 %s
     ]]></style>
-    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-1.6.2.min.js"/>
+    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-min.js"/>
     <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
+    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/underscore-min.js"/>
     <script type="text/ecmascript"><![CDATA[
 
 %s
