@@ -53,8 +53,20 @@
       .role rect.highlight, .unit rect.highlight {
         stroke: #a40000;
       }
-      .subject:hover text.labeltext, .subject.highlight text.labeltext {
+      .subject:hover text.labeltext {
         fill:#a40000;
+      }
+      .subject.highlightrole text.labeltext {
+        fill:#5c3566;
+      }
+      .subject.highlightunit text.labeltext {
+        fill:#204a87;
+      }
+      .subject.highlightrole .subjecticon {
+        stroke:#5c3566;
+      }
+      .subject.highlightunit .subjecticon {
+        stroke:#204a87;
       }
       .unitconnect {
         fill:none;
@@ -182,9 +194,9 @@
       d.textContent = (d.textContent == t1 ? t2 : t1);
       });
       }
-      function subjectstoggle(subjects) {
+      function subjectstoggle(subjects,cls) {
       $.each(subjects,function(a,d){
-      $('#' + d).toggleClass('highlight')
+      $('#' + d).toggleClass(cls)
       });
       }
       function s_relationstoggle(nid) {
@@ -215,14 +227,15 @@
       $(b).toggleClass($(nid).attr('class'));
       var res = $(b).attr('class').match(/(s\d+ )*(s\d+)/);
       res = res[0].split(' ');
-      subjectstoggle(res);    
       var len = res.length;
       if ($(nid).hasClass('role')) {
       $(b).attr('class').match(/(u\d+)/);
       var target = RegExp.$1;
+      subjectstoggle(res,'highlightrole');    
       } else {  
       $(b).attr('class').match(/(r\d+)/);
       var target = RegExp.$1;
+      subjectstoggle(res,'highlightunit');    
       }
       changetspanners($('#' + target + ' .subjecticon.number tspan.special'),len,'');
       });  

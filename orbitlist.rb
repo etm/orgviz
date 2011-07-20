@@ -91,9 +91,9 @@ s.add_js <<-end
     });
   }
 
-  function subjectstoggle(subjects) {
+  function subjectstoggle(subjects,cls) {
     $.each(subjects,function(a,d){
-      $('#' + d).toggleClass('highlight')
+      $('#' + d).toggleClass(cls)
     });
   }
 
@@ -127,14 +127,15 @@ s.add_js <<-end
       $(b).toggleClass($(nid).attr('class'));
       var res = $(b).attr('class').match(/(s\\d+ )*(s\\d+)/);
           res = res[0].split(' ');
-      subjectstoggle(res);    
       var len = res.length;
       if ($(nid).hasClass('role')) {
         $(b).attr('class').match(/(u\\d+)/);
         var target = RegExp.$1;
+        subjectstoggle(res,'highlightrole');    
       } else {  
         $(b).attr('class').match(/(r\\d+)/);
         var target = RegExp.$1;
+        subjectstoggle(res,'highlightunit');    
       }
       changetspanners($('#' + target + ' .subjecticon.number tspan.special'),len,'');
     });  
@@ -192,8 +193,20 @@ end
 s.add_css '.role rect.highlight, .unit rect.highlight', <<-end
   stroke: #a40000;
 end
-s.add_css '.subject:hover text.labeltext, .subject.highlight text.labeltext', <<-end
+s.add_css '.subject:hover text.labeltext', <<-end
   fill:#a40000;
+end
+s.add_css '.subject.highlightrole text.labeltext', <<-end
+  fill:#5c3566;
+end
+s.add_css '.subject.highlightunit text.labeltext', <<-end
+  fill:#204a87;
+end
+s.add_css '.subject.highlightrole .subjecticon', <<-end
+  stroke:#5c3566;
+end
+s.add_css '.subject.highlightunit .subjecticon', <<-end
+  stroke:#204a87;
 end
 s.add_css '.unitconnect', <<-end
   fill:none;
