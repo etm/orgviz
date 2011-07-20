@@ -85,18 +85,27 @@ s.add_js <<-end
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
+    
+    var nodetogglers = [];
+    var subjecticontogglers = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
       r = RegExp.$2;
       $(b).toggleClass('subjecthighlight');
-      $.each($('#' + u + ' .subjecticon'),function(c,d){
-        $(d).toggleClass('subjecthighlight');
-      });
-      $.each($('#' + r + ' .subjecticon'),function(c,d){
-        $(d).toggleClass('subjecthighlight');
-      });  
-    }); 
+      subjecticontogglers.push('#' + u + ' .subjecticon');
+      subjecticontogglers.push('#' + r + ' .subjecticon');
+      nodetogglers.push('#' + r + ' .role');
+      nodetogglers.push('#' + u + ' .unit');
+    });
+    nodetogglers = $.unique(nodetogglers);
+    $.each(nodetogglers,function(a,d){
+      $(d).toggleClass('highlight');
+    });
+    subjecticontogglers = $.unique(subjecticontogglers);
+    $.each(subjecticontogglers,function(a,d){
+      $(d).toggleClass('subjecthighlight');
+    });
   }
 
   function ur_relationstoggle(nid){
@@ -153,6 +162,9 @@ s.add_css '.btext', <<-end
   font-weight:bold;
   stroke-opacity: 1;
   stroke-width: 1.5;
+end
+s.add_css '.role rect.highlight, .unit rect.highlight', <<-end
+  stroke: #a40000;
 end
 s.add_css '.subject:hover text.labeltext', <<-end
   fill:#a40000;

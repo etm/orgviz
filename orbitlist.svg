@@ -50,6 +50,9 @@
         stroke-opacity: 1;
         stroke-width: 1.5;
       }
+      .role rect.highlight, .unit rect.highlight {
+        stroke: #a40000;
+      }
       .subject:hover text.labeltext {
         fill:#a40000;
       }
@@ -176,18 +179,27 @@
       function s_relationstoggle(nid) {
       relationstoggle();
       subjectnumberstoggle();
+      var nodetogglers = [];
+      var subjecticontogglers = [];
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\d+) (r\d+)/);
       u = RegExp.$1;
       r = RegExp.$2;
       $(b).toggleClass('subjecthighlight');
-      $.each($('#' + u + ' .subjecticon'),function(c,d){
+      subjecticontogglers.push('#' + u + ' .subjecticon');
+      subjecticontogglers.push('#' + r + ' .subjecticon');
+      nodetogglers.push('#' + r + ' .role');
+      nodetogglers.push('#' + u + ' .unit');
+      });
+      nodetogglers = $.unique(nodetogglers);
+      $.each(nodetogglers,function(a,d){
+      $(d).toggleClass('highlight');
+      });
+      subjecticontogglers = $.unique(subjecticontogglers);
+      console.log(subjecticontogglers);
+      $.each(subjecticontogglers,function(a,d){
       $(d).toggleClass('subjecthighlight');
       });
-      $.each($('#' + r + ' .subjecticon'),function(c,d){
-      $(d).toggleClass('subjecthighlight');
-      });  
-      }); 
       }
       function ur_relationstoggle(nid){
       relationstoggle();
