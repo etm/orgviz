@@ -81,8 +81,8 @@ s.add_js <<-end
     toggle($('.subjecticon.number tspan'),'inactive');
   }
 
-  function changetspanners(tspanners,t1,t2) {
-    $.each(tspanners,function(a,d){
+  function changetspans(tspans,t1,t2) {
+    $.each(tspans,function(a,d){
       d.textContent = (d.textContent == t1 ? t2 : t1);
     });
   }
@@ -98,7 +98,7 @@ s.add_js <<-end
     subjectnumberstoggle();
     
     var togglers = [];
-    var tspanners = [];
+    var tspans = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
@@ -108,12 +108,13 @@ s.add_js <<-end
       togglers.push('#' + u + ' .subjecticon');
       togglers.push('#' + r + ' .role');
       togglers.push('#' + u + ' .unit');
-      tspanners.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
-      tspanners.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
+      tspans.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
+      tspans.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
     });
     togglers = _.uniq(togglers);
-    tspanners = _.uniq(tspanners);
-    changetspanners(tspanners,'1','');
+    tspans = _.uniq(tspans);
+
+    changetspans(tspans,'1','');
     toggle(togglers,'highlight');
   }
 
@@ -129,19 +130,16 @@ s.add_js <<-end
       var len = res.length;
       subjects = _.union(subjects,res);
       if ($(nid).hasClass('role')) {
-        $(b).attr('class').match(/(u\\d+)/);
-        var target = RegExp.$1;
+        var target = $(b).attr('class').match(/(u\\d+)/)[1];
       } else {  
-        $(b).attr('class').match(/(r\\d+)/);
-        var target = RegExp.$1;
+        var target = $(b).attr('class').match(/(r\\d+)/)[1];
       }
-      changetspanners($('#' + target + ' .subjecticon.number tspan.special'),len,'');
+      changetspans($('#' + target + ' .subjecticon.number tspan.special'),len,'');
     });
     subjects = _.uniq(subjects);
     subjects = _.map(subjects, function(d){ return '#' + d; });
-    console.log(subjects);
     toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
-    changetspanners($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
+    changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
   }
 end
 
