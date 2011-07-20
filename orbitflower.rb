@@ -139,45 +139,66 @@ s = SVG.new
 
 s.add_js <<-end
   function relationstoggle() {
-    $.each($('.relation' ),function(a,b){
-      $(b).toggleClass('inactive')
-    });
+    toggle($('.relation' ),'inactive');
   }  
   function subjectnumberstoggle() {
-    $.each($('.subjecticon.number tspan.normal'),function(a,b){
-      $(b).toggleClass('inactive')
-    });
+    toggle($('.subjecticon.number tspan'),'inactive');
   }  
+  function changetspans(tspans,t1,t2) {
+    $.each(tspans,function(a,d){
+      d.textContent = (d.textContent == t1 ? t2 : t1);
+    });
+  }
+  function toggle(things,cls) {
+    $.each(things,function(a,d){
+      $(d).toggleClass(cls)
+    });
+  }
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
     
     var togglers = [];
+    var tspans = [];;
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
       r = RegExp.$2;
-      $(b).toggleClass('subjecthighlight');
-      $.each($('#' + u + ' .subjecticon'),function(c,d){
-        $(d).toggleClass('subjecthighlight');
-      });
-      $.each($('#' + r + ' .subjecticon'),function(c,d){
-        $(d).toggleClass('subjecthighlight');
-      });
-      togglers.push('#' +r);
-      togglers.push('#' +u);
+      togglers.push(b);
+      togglers.push('#' + r + ' .role');
+      togglers.push('#' + u + ' .unit');
+      tspans.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
+      tspans.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
     });
     togglers = _.uniq(togglers);
-    $.each(togglers,function(a,d){
-      $(d).toggleClass('highlight');
-    });
+    tspans = _.uniq(tspans);
+
+    changetspans(tspans,'1','');
+    toggle(togglers,'highlight');
   }
 
   function ur_relationstoggle(nid){
     relationstoggle();
+    subjectnumberstoggle();
+
+    var subjects = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).toggleClass('relation'+$(nid).attr('class'));
-    });  
+      $(b).toggleClass($(nid).attr('class'));
+      var res = $(b).attr('class').match(/(s\\d+ )*(s\\d+)/);
+          res = res[0].split(' ');
+      var len = res.length;
+      subjects = _.union(subjects,res);
+      if ($(nid).hasClass('role')) {
+        var target = $(b).attr('class').match(/(u\\d+)/)[1];
+      } else {  
+        var target = $(b).attr('class').match(/(r\\d+)/)[1];
+      }
+      changetspans($('#' + target + ' .subjecticon.number tspan.special'),len,'');
+    });
+    subjects = _.uniq(subjects);
+    subjects = _.map(subjects, function(d){ return '#' + d; });
+    toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
+    changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
   }
 end
 
@@ -221,11 +242,26 @@ s.add_css '.btext', <<-end
   stroke-opacity: 1;
   stroke-width: 2.5;
 end
-s.add_css '.role.highlight circle, .unit.highlight circle', <<-end
+s.add_css '.role circle.highlight, .unit circle.highlight', <<-end
   stroke: #a40000;
 end
 s.add_css '.subject:hover text.labeltext', <<-end
   fill:#a40000;
+end
+s.add_css '.unit:hover, .role:hover', <<-end
+  stroke-width: 0;
+end
+s.add_css '.subject.highlightrole text.labeltext', <<-end
+  fill:#ad7fa8;
+end
+s.add_css '.subject.highlightunit text.labeltext', <<-end
+  fill:#729fcf;
+end
+s.add_css '.subject.highlightrole .subjecticon', <<-end
+  stroke:#ad7fa8;
+end
+s.add_css '.subject.highlightunit .subjecticon', <<-end
+  stroke:#729fcf;
 end
 s.add_css '.left', <<-end
   text-align: end;
@@ -234,17 +270,6 @@ end
 s.add_css '.right', <<-end
   text-align: start;
   text-anchor: start
-end
-s.add_css '.planet', <<-end
-  fill: #ffffff;
-  stroke: black;
-  stroke-opacity:0.5;
-end
-s.add_css '.orbit', <<-end
-  fill: none;
-  stroke: black;
-  stroke-width:1;
-  stroke-opacity:0.1;
 end
 s.add_css '.unitconnect', <<-end
   fill:none;
@@ -256,11 +281,6 @@ s.add_css '.roleconnect', <<-end
   stroke: #5c3566;
   stroke-width:1;
 end
-s.add_css '.subjectdefault', <<-end
-  fill:#ffffff;
-  stroke: #000000;
-  stroke-width:1;
-end
 s.add_css '.relation', <<-end
   fill:none;
   stroke: #777676;
@@ -269,13 +289,17 @@ end
 s.add_css '.relation.inactive', <<-end
   stroke-opacity: 0.2;
 end
-s.add_css '.relation.relationrole', <<-end
+s.add_css '.relation.role', <<-end
   stroke-opacity: 1;
   stroke: #5c3566;
 end
-s.add_css '.relation.relationunit', <<-end
+s.add_css '.relation.unit', <<-end
   stroke-opacity: 1;
   stroke: #204a87;
+end
+s.add_css '.relation.highlight', <<-end
+  stroke-opacity: 1;
+  stroke: #a40000;
 end
 s.add_css '.subject .subjecticon', <<-end
   fill:#ffffff;
@@ -301,13 +325,19 @@ s.add_css '.subjecticon.number', <<-end
   stroke:none;
   font-family:Arial;
 end
-s.add_css '.subjecticon.number .normal', <<-end
+s.add_css '.subjecticon.number tspan', <<-end
   text-anchor:middle;
   text-align:center;
 end
 s.add_css '.subjecticon.number .inactive', <<-end
   fill-opacity:0;
 end
+s.add_css '.plainwhite', <<-end
+  fill: none;
+  stroke: #ffffff;
+    stroke-width:2.9;
+end
+
 
 orbits.each do |o|
   s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4],"#{o[3]}connect")
@@ -319,7 +349,7 @@ subjectlabely=[ rcount * orbitgap, ucount * orbitgap ].max
 gw.subjects.each do |u|
   s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
-    x,y = s.add_subject_icon(center_x+radius + maxnoderadius + [ rcount * orbitgap, ucount * orbitgap ].max+30,subjectlabely-0.5*lineheight+subjectheadradius,'subjecticon',subjectheadradius)
+    x,y = s.add_subject_icon(center_x+radius+maxtextwidth+maxnoderadius+[ rcount * orbitgap, ucount * orbitgap ].max,subjectlabely-0.5*lineheight+subjectheadradius,'subjecticon',subjectheadradius)
     s.add_text(x+textgap, y, :cls => 'labeltext') do
       u.shortid
     end
@@ -341,20 +371,27 @@ subjectintensity.each do |key,ui|
     stroke-width: #{opacity};
   end
   ### insert this late to overide the dynamically created classes for the relations
-  s.add_css ".relation.subjecthighlight.#{ui[1].join('.')}", <<-end
+  s.add_css ".relation.highlight.#{ui[1].join('.')}", <<-end
     stroke-opacity:1;
     stroke-width:1;
     stroke: #a40000;
   end
 end  
 
+defaultcircle = false
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
 
   s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
+   # if (defaultcircle == false) 
+      ### weisser kreis damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
+    #  s.add_circle center_x,center_y,radius,'plainwhite'
+     # defaultcircle = true
+    #end
     s.add_circle x, y, n.radius, n.type
     s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'number') do
       s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'normal') { n.numsubjects }
+      s.add_tspan(:x => x,:y => y + n.theight * 0.2,:cls => 'special inactive') { '' }
     end  
   end
   s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext' do
