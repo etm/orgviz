@@ -51,9 +51,6 @@
       .subject:hover text.labeltext {
         fill:#a40000;
       }
-      .unit:hover, .role:hover {
-        stroke-width: 0;
-      }
       .subject.highlightrole text.labeltext {
         fill:#ad7fa8;
       }
@@ -106,10 +103,13 @@
       }
       .subject .subjecticon {
         fill:#ffffff;
-        stroke: #a40000;
+        stroke: #000000;
         stroke-width:1;
       }
       .subjecticon.subjecthighlight {
+        stroke: #a40000;
+      }
+      .subjecticon.highlight {
         stroke: #a40000;
       }
       .subjecticon.number {
@@ -220,6 +220,7 @@
       tspans = _.uniq(tspans);
       changetspans(tspans,'1','');
       toggle(togglers,'highlight');
+      toggle($(nid).find('.subjecticon'),'highlight');
       }
       function ur_relationstoggle(nid){
       relationstoggle();

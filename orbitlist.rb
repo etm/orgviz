@@ -116,6 +116,7 @@ s.add_js <<-end
 
     changetspans(tspans,'1','');
     toggle(togglers,'highlight');
+    toggle($(nid).find('.subjecticon'),'highlight');
   }
 
   function ur_relationstoggle(nid){
@@ -197,16 +198,16 @@ s.add_css '.subject:hover text.labeltext', <<-end
   fill:#a40000;
 end
 s.add_css '.subject.highlightrole text.labeltext', <<-end
-  fill:#5c3566;
+  fill:#ad7fa8;
 end
 s.add_css '.subject.highlightunit text.labeltext', <<-end
-  fill:#204a87;
+  fill:#729fcf;
 end
 s.add_css '.subject.highlightrole .subjecticon', <<-end
-  stroke:#5c3566;
+  stroke:#ad7fa8;
 end
 s.add_css '.subject.highlightunit .subjecticon', <<-end
-  stroke:#204a87;
+  stroke:#729fcf;
 end
 s.add_css '.unitconnect', <<-end
   fill:none;
@@ -218,7 +219,6 @@ s.add_css '.roleconnect', <<-end
   stroke: #5c3566;
   stroke-width:1;
 end
-
 s.add_css '.relation', <<-end
   stroke: #777676;
   stroke-width:1;
@@ -234,7 +234,6 @@ s.add_css '.relation.unit', <<-end
   stroke-opacity: 1;
   stroke: #204a87;
 end
-
 s.add_css '.unit .subjecticon', <<-end
   fill:#ffffff;
   stroke: #204a87;
@@ -247,14 +246,12 @@ s.add_css '.role .subjecticon', <<-end
 end
 s.add_css '.subject .subjecticon', <<-end
   fill:#ffffff;
-  stroke: #a40000;
+  stroke: #000000;
   stroke-width:1;
 end
-
 s.add_css '.subjecticon.highlight', <<-end
   stroke: #a40000;
 end
-
 s.add_css '.subjecticon.number', <<-end
   font-size:5px;
   font-style:normal;

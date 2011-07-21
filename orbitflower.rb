@@ -175,6 +175,7 @@ s.add_js <<-end
 
     changetspans(tspans,'1','');
     toggle(togglers,'highlight');
+    toggle($(nid).find('.subjecticon'),'highlight');
   }
 
   function ur_relationstoggle(nid){
@@ -248,9 +249,6 @@ end
 s.add_css '.subject:hover text.labeltext', <<-end
   fill:#a40000;
 end
-s.add_css '.unit:hover, .role:hover', <<-end
-  stroke-width: 0;
-end
 s.add_css '.subject.highlightrole text.labeltext', <<-end
   fill:#ad7fa8;
 end
@@ -303,10 +301,13 @@ s.add_css '.relation.highlight', <<-end
 end
 s.add_css '.subject .subjecticon', <<-end
   fill:#ffffff;
-  stroke: #a40000;
+  stroke: #000000;
   stroke-width:1;
 end
 s.add_css '.subjecticon.subjecthighlight', <<-end
+  stroke: #a40000;
+end
+s.add_css '.subjecticon.highlight', <<-end
   stroke: #a40000;
 end
 s.add_css '.subjecticon.number', <<-end

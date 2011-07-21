@@ -57,16 +57,16 @@
         fill:#a40000;
       }
       .subject.highlightrole text.labeltext {
-        fill:#5c3566;
+        fill:#ad7fa8;
       }
       .subject.highlightunit text.labeltext {
-        fill:#204a87;
+        fill:#729fcf;
       }
       .subject.highlightrole .subjecticon {
-        stroke:#5c3566;
+        stroke:#ad7fa8;
       }
       .subject.highlightunit .subjecticon {
-        stroke:#204a87;
+        stroke:#729fcf;
       }
       .unitconnect {
         fill:none;
@@ -105,7 +105,7 @@
       }
       .subject .subjecticon {
         fill:#ffffff;
-        stroke: #a40000;
+        stroke: #000000;
         stroke-width:1;
       }
       .subjecticon.highlight {
@@ -216,6 +216,7 @@
       tspans = _.uniq(tspans);
       changetspans(tspans,'1','');
       toggle(togglers,'highlight');
+      toggle($(nid).find('.subjecticon'),'highlight');
       }
       function ur_relationstoggle(nid){
       relationstoggle();
