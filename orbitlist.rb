@@ -39,7 +39,8 @@ xgap    = 5
 ygap    = 5
 unity   = ygap
 roley   = ygap
-connectgap   = 30
+connectgap   = 100
+usergap = 20
 lineheight   = SVG::height_of('Text') + textgap
 maxtextunitwidth = 0
 maxtextrolewidth = 0
@@ -80,6 +81,10 @@ s.add_js <<-end
   function subjectnumberstoggle() {
     toggle($('.subjecticon.number tspan'),'inactive');
   }
+  
+  function orbittoggle() {
+    toggle($('.connect' ),'inactive');
+  }  
 
   function changetspans(tspans,t1,t2) {
     $.each(tspans,function(a,d){
@@ -122,6 +127,7 @@ s.add_js <<-end
   function ur_relationstoggle(nid){
     relationstoggle();
     subjectnumberstoggle();
+    orbittoggle();
 
     var subjects = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
@@ -141,7 +147,12 @@ s.add_js <<-end
     subjects = _.map(subjects, function(d){ return '#' + d; });
     toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
     changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
+  
+    $.each($('.connect.f' + $(nid).attr('id')),function(a,b){
+      toggle($(b),'highlight');
+    });
   }
+
 end
 
 s.add_css '.unit', <<-end
@@ -182,12 +193,12 @@ s.add_css 'text', <<-end
   font-family:Arial;
 end
 s.add_css '.labeltext', <<-end
-  font-weight:bold;
+  font-weight:normal;
 end
 s.add_css '.btext', <<-end
   fill: #ffffff;
   stroke: #ffffff;
-  font-weight:bold;
+  font-weight:normal;
   stroke-opacity: 1;
   stroke-width: 1.5;
 end
@@ -209,15 +220,24 @@ end
 s.add_css '.subject.highlightunit .subjecticon', <<-end
   stroke:#729fcf;
 end
-s.add_css '.unitconnect', <<-end
+s.add_css '.unit.connect', <<-end
   fill:none;
   stroke: #204a87;
   stroke-width:1;
 end
-s.add_css '.roleconnect', <<-end
+s.add_css '.role.connect', <<-end
   fill:none;
   stroke: #5c3566;
   stroke-width:1;
+end
+s.add_css '.unit.connect.highlight', <<-end
+  stroke-opacity: 1;
+end
+s.add_css '.role.connect.highlight', <<-end
+  stroke-opacity: 1;
+end
+s.add_css '.connect.inactive', <<-end
+  stroke-opacity: 0.2;
 end
 s.add_css '.relation', <<-end
   stroke: #777676;
@@ -256,7 +276,7 @@ s.add_css '.subjecticon.number', <<-end
   font-size:5px;
   font-style:normal;
   font-variant:normal;
-  font-weight:bold;
+  font-weight:normal;
   font-stretch:normal;
   line-height:100%;
   letter-spacing:0px;
@@ -277,6 +297,7 @@ s.add_css '.subjecticon.number .inactive', <<-end
 end
 
 orbits = []
+oid = 0
 gw.nodes.each do |n|
   n.parents.each do |p|
     if n.type == :unit
@@ -285,7 +306,8 @@ gw.nodes.each do |n|
       i1, i2 = [n.y, p.y].sort{|a,b|b<=>a}
     end
     orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-    orbits << [orb,i1,i2,"#{n.type}connect",n.type]
+    oid = oid+1
+    orbits << [orb,i1,i2,"#{n.type} connect",n.type,nil,oid,p.shortid,n.shortid]
   end
 end
 orbits = orbits.sort{|a,b|a[0]<=>b[0]}
@@ -306,7 +328,9 @@ posx[:unit] = xgap + locount * xgap + bogerl
 posx[:role] = xgap + locount * xgap + bogerl + maxtextunitwidth + connectgap + maxtextrolewidth
 
 orbits.each do |o|
-  s.add_rectorbit(posx[o[4]],o[1],posx[o[4]],o[2],o[5],lineheight,o[3],o[4] == :unit ? :left : :right,bogerl)
+  orbitid = 'o' + o[6].to_s
+  orbitrelation = 'f'+ o[7].to_s + ' t'+ o[8].to_s
+  s.add_rectorbit(posx[o[4]],o[1],posx[o[4]],o[2],o[5],lineheight,o[4] == :unit ? :left : :right,bogerl, :class=> o[3] + ' ' + orbitrelation, :id => orbitid)
 end
 posx[:role] = posx[:role] - maxtextrolewidth
 
@@ -316,7 +340,7 @@ subjectlabely = ygap
 gw.subjects.each do |u|
   s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
-    x,y = s.add_subject_icon(posx[:role]+maxtextrolewidth+rocount*xgap+bogerl+connectgap,subjectlabely,'subjecticon',subjectheadradius)
+    x,y = s.add_subject_icon(posx[:role]+maxtextrolewidth+rocount*xgap+bogerl+usergap,subjectlabely,'subjecticon',subjectheadradius)
     s.add_text(x+textgap,y, :cls => 'labeltext') do
       u.shortid
     end
@@ -335,7 +359,7 @@ gw.subjects.each do |u|
 end 
 subjectintensity.each do |key,ui|
   opacity = 2.9 / maxsubjectintensity * ui[0]
-  s.add_path("M #{ui[2]} #{ui[3]} L #{ui[4]} #{ui[5]}", "relation #{ui[1].join(' ')}")
+  s.add_path("M #{ui[2]} #{ui[3]} L #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
   s.add_css ".relation.#{ui[1].join('.')}", <<-end
     stroke-width: #{opacity};
   end

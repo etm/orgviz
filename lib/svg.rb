@@ -29,8 +29,9 @@ class SVG
     @res << "</g>\n"
   end
 
-  def add_path(d,cls=nil)
-    @res << "  <path class='#{cls}' d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"/>\n"
+  def add_path(d,options={})
+    opts = options.map{ |name,value| "#{name}=\"#{value}\"" }.join(' ')
+    @res << "  <path d=\"#{d.is_a?(Array) ? d.join(' ') : d}\"#{opts == '' ? '' : " #{opts}"}/>\n"
   end
   def add_circle(cx,cy,radius,cls=nil)
     @res << "  <circle class='#{cls}' cx=\"#{cx}\" cy=\"#{cy}\" r=\"#{radius}\"/>\n"
@@ -89,18 +90,18 @@ class SVG
     obx2 = center_x + Math.cos(SVG::degrees_to_rad(angle2 + sect)) * (radius+oradius)
     oby2 = center_y - Math.sin(SVG::degrees_to_rad(angle2 + sect)) * (radius+oradius)
 
-    if angle1 - angle2 >= 180
-      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 1 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",cls)
+    if angle1 - angle2 > 180
+      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 1 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",:class => cls)
     else  
-      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 0 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",cls)
+      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 0 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",:class => cls)
     end  
   end
   
-  def add_rectorbit(x1,y1,x2,y2,b,height,cls,position,bogerl=10)
+  def add_rectorbit(x1,y1,x2,y2,b,height,position,bogerl,options)
     if position == :left
-      add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl}  #{-bogerl} h #{b} ",cls)
+      add_path("M #{x1} #{y1+(height/2)} h #{-b} a #{bogerl} #{bogerl} 0 0 1 #{-bogerl} #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 1 #{bogerl}  #{-bogerl} h #{b} ",options)
     elsif position == :right
-      add_path("M #{x1} #{y1+(height/2)} h #{b}  a #{bogerl} #{bogerl} 0 0 0 #{bogerl}  #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b}",cls)
+      add_path("M #{x1} #{y1+(height/2)} h #{b}  a #{bogerl} #{bogerl} 0 0 0 #{bogerl}  #{-bogerl} V #{(y2+(height/2))+bogerl} a #{bogerl} #{bogerl} 0 0 0 #{-bogerl} #{-bogerl} h #{-b}",options)
     end			
   end
   
@@ -117,7 +118,7 @@ class SVG
      scale = headradius / 3
      bogerl = (11 + headradius) * scale
      y += headradius
-     add_path("M #{x} #{y} L #{x+5*scale} #{y+11*scale} A #{bogerl} #{bogerl} 0 0 1 #{x-5*scale} #{y+11*scale} z",cls)
+     add_path("M #{x} #{y} L #{x+5*scale} #{y+11*scale} A #{bogerl} #{bogerl} 0 0 1 #{x-5*scale} #{y+11*scale} z",:class => cls)
      add_circle(x,y,headradius,cls)
      [x+5*scale,y+bogerl]
   end

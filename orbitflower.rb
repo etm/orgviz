@@ -27,7 +27,7 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 5, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
 gw.rank_long!
 puts gw.debug if debug
 
@@ -235,7 +235,7 @@ s.add_css 'text', <<-end
   font-family:Arial;
 end
 s.add_css '.labeltext', <<-end
-  font-weight:bold;
+  font-weight:normal;
 end
 s.add_css '.btext', <<-end
   fill: #ffffff;
@@ -314,7 +314,7 @@ s.add_css '.subjecticon.number', <<-end
   font-size:7px;
   font-style:normal;
   font-variant:normal;
-  font-weight:bold;
+  font-weight:normal;
   font-stretch:normal;
   line-height:100%;
   letter-spacing:0px;
@@ -367,7 +367,7 @@ gw.subjects.each do |u|
 end  
 subjectintensity.each do |key,ui|
   opacity = 2.9 / maxsubjectintensity * ui[0]
-  s.add_path("M #{ui[2]} #{ui[3]} Q #{center_x} #{center_y} #{ui[4]} #{ui[5]}", "relation #{ui[1].join(' ')}")
+  s.add_path("M #{ui[2]} #{ui[3]} Q #{center_x} #{center_y} #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
   s.add_css ".relation.#{ui[1].join('.')}", <<-end
     stroke-width: #{opacity};
   end
