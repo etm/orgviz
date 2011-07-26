@@ -74,7 +74,7 @@ class SVG
     ''
   end  
 
-  def add_orbit(center_x,center_y,angle1,angle2,radius,oradius,cls=nil)
+  def add_orbit(center_x,center_y,angle1,angle2,radius,oradius,options)
     x1,y1 = SVG::circle_point(center_x,center_y,radius,angle1)
     x2,y2 = SVG::circle_point(center_x,center_y,radius,angle2)
 
@@ -91,9 +91,9 @@ class SVG
     oby2 = center_y - Math.sin(SVG::degrees_to_rad(angle2 + sect)) * (radius+oradius)
 
     if angle1 - angle2 > 180
-      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 1 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",:class => cls)
+      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 1 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",options)
     else  
-      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 0 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",:class => cls)
+      add_path("M #{x1} #{y1} L #{ovx1} #{ovy1} A #{bogerl} #{bogerl} 0 0 1 #{obx1} #{oby1} A #{radius+oradius} #{radius+oradius} 0 0 1 #{obx2} #{oby2} A #{bogerl} #{bogerl} 0 0 1 #{ovx2} #{ovy2} L #{x2} #{y2}",options)
     end  
   end
   

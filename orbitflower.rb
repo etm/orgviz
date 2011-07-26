@@ -71,11 +71,13 @@ end
 
 ### calculate orbits and their maximum extent
 orbits = []; ucount = rcount = 2
+oid = 0
 gw.nodes.each do |n|
   n.parents.each do |p|
     a1, a2 = [n.angle, p.angle].sort{|a,b|b<=>a}
     orb = (gw.nodes.index(p) > gw.nodes.index(n) ? gw.nodes.index(p) - gw.nodes.index(n) : gw.nodes.index(n) - gw.nodes.index(p))
-    orbits << [orb,a1,a2,n.type]
+    oid = oid+1
+    orbits << [orb,a1,a2,n.type,nil,oid,p.shortid,n.shortid]
   end
 end
 orbits = orbits.sort{|a,b|a[0]<=>b[0]}
@@ -144,6 +146,9 @@ s.add_js <<-end
   function subjectnumberstoggle() {
     toggle($('.subjecticon.number tspan'),'inactive');
   }  
+  function orbittoggle() {
+    toggle($('.connect' ),'inactive');
+  }  
   function changetspans(tspans,t1,t2) {
     $.each(tspans,function(a,d){
       d.textContent = (d.textContent == t1 ? t2 : t1);
@@ -181,6 +186,7 @@ s.add_js <<-end
   function ur_relationstoggle(nid){
     relationstoggle();
     subjectnumberstoggle();
+    orbittoggle();
 
     var subjects = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
@@ -200,6 +206,10 @@ s.add_js <<-end
     subjects = _.map(subjects, function(d){ return '#' + d; });
     toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
     changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
+    
+    $.each($('.connect.f' + $(nid).attr('id')),function(a,b){
+      toggle($(b),'highlight');
+    });
   }
 end
 
@@ -269,15 +279,24 @@ s.add_css '.right', <<-end
   text-align: start;
   text-anchor: start
 end
-s.add_css '.unitconnect', <<-end
+s.add_css '.unit.connect', <<-end
   fill:none;
   stroke: #204a87;
   stroke-width:1;
 end
-s.add_css '.roleconnect', <<-end
+s.add_css '.role.connect', <<-end
   fill:none;
   stroke: #5c3566;
   stroke-width:1;
+end
+s.add_css '.unit.connect.highlight', <<-end
+  stroke-opacity: 1;
+end
+s.add_css '.role.connect.highlight', <<-end
+  stroke-opacity: 1;
+end
+s.add_css '.connect.inactive', <<-end
+  stroke-opacity: 0.2;
 end
 s.add_css '.relation', <<-end
   fill:none;
@@ -341,7 +360,9 @@ end
 
 
 orbits.each do |o|
-  s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4],"#{o[3]}connect")
+  orbitid = 'o' + o[5].to_s
+  orbitrelation = 'f'+ o[6].to_s + ' t'+ o[7].to_s
+  s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4], :class=> o[3].to_s + ' connect'+ ' ' + orbitrelation, :id => orbitid)
 end
 
 subjectintensity = {}

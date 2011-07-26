@@ -81,23 +81,19 @@ s.add_js <<-end
   function subjectnumberstoggle() {
     toggle($('.subjecticon.number tspan'),'inactive');
   }
-  
   function orbittoggle() {
     toggle($('.connect' ),'inactive');
   }  
-
   function changetspans(tspans,t1,t2) {
     $.each(tspans,function(a,d){
       d.textContent = (d.textContent == t1 ? t2 : t1);
     });
   }
-
   function toggle(things,cls) {
     $.each(things,function(a,d){
       $(d).toggleClass(cls)
     });
   }
-
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
