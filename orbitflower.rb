@@ -162,9 +162,12 @@ s.add_js <<-end
   function s_relationstoggle(nid) {
     relationstoggle();
     subjectnumberstoggle();
+    orbittoggle();
     
     var togglers = [];
-    var tspans = [];;
+    var tspans = [];
+    var units = [];
+    var roles = [];
     $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\\d+) (r\\d+)/);
       u = RegExp.$1;
@@ -174,9 +177,23 @@ s.add_js <<-end
       togglers.push('#' + u + ' .unit');
       tspans.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
       tspans.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
+      units.push(u);
+      roles.push(r);
     });
     togglers = _.uniq(togglers);
     tspans = _.uniq(tspans);
+    units = _.uniq(units);
+    roles = _.uniq(roles);
+    $.each(units,function(a,b){
+      $.each(units,function(c,d){
+        $('.connect.f'+b+'.t'+d).toggleClass('highlight');
+      });
+    });
+    $.each(roles,function(a,b){
+      $.each(roles,function(c,d){
+        $('.connect.f'+b+'.t'+d).toggleClass('highlight');
+      });
+    });
 
     changetspans(tspans,'1','');
     toggle(togglers,'highlight');
@@ -250,7 +267,6 @@ end
 s.add_css '.btext', <<-end
   fill: #ffffff;
   stroke: #ffffff;
-  stroke-opacity: 1;
   stroke-width: 2.5;
 end
 s.add_css '.role circle.highlight, .unit circle.highlight', <<-end
@@ -296,7 +312,7 @@ s.add_css '.role.connect.highlight', <<-end
   stroke-opacity: 1;
 end
 s.add_css '.connect.inactive', <<-end
-  stroke-opacity: 0.2;
+  stroke-opacity: 0.1;
 end
 s.add_css '.relation', <<-end
   fill:none;
@@ -350,12 +366,12 @@ s.add_css '.subjecticon.number tspan', <<-end
   text-align:center;
 end
 s.add_css '.subjecticon.number .inactive', <<-end
-  fill-opacity:0;
+  visibility:hidden; 
 end
 s.add_css '.plainwhite', <<-end
   fill: none;
   stroke: #ffffff;
-    stroke-width:2.9;
+  stroke-width:2.9;
 end
 
 
@@ -387,7 +403,7 @@ gw.subjects.each do |u|
   end
 end  
 subjectintensity.each do |key,ui|
-  opacity = 2.9 / maxsubjectintensity * ui[0]
+  opacity = 2.9 / maxsubjectintensity * ui[0] + 0.5
   s.add_path("M #{ui[2]} #{ui[3]} Q #{center_x} #{center_y} #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
   s.add_css ".relation.#{ui[1].join('.')}", <<-end
     stroke-width: #{opacity};

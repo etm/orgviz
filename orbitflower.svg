@@ -42,7 +42,6 @@
       .btext {
         fill: #ffffff;
         stroke: #ffffff;
-        stroke-opacity: 1;
         stroke-width: 2.5;
       }
       .role circle.highlight, .unit circle.highlight {
@@ -88,7 +87,7 @@
         stroke-opacity: 1;
       }
       .connect.inactive {
-        stroke-opacity: 0.2;
+        stroke-opacity: 0.1;
       }
       .relation {
         fill:none;
@@ -142,49 +141,481 @@
         text-align:center;
       }
       .subjecticon.number .inactive {
-        fill-opacity:0;
+        visibility:hidden; 
       }
       .plainwhite {
         fill: none;
         stroke: #ffffff;
         stroke-width:2.9;
       }
-      .relation.u3.r1.s1.s2 {
-        stroke-width: 2.9;
+      .relation.u10.r4.s30.s38.s49.s63.s68.s78.s85.s91.s97 {
+        stroke-width: 3.4;
       }
-      .relation.highlight.u3.r1.s1.s2 {
+      .relation.highlight.u10.r4.s30.s38.s49.s63.s68.s78.s85.s91.s97 {
         stroke-opacity:1;
         stroke-width:1;
         stroke: #a40000;
       }
-      .relation.u3.r2.s2.s3 {
-        stroke-width: 2.9;
+      .relation.u4.r3.s27 {
+        stroke-width: 0.822222222222222;
       }
-      .relation.highlight.u3.r2.s2.s3 {
+      .relation.highlight.u4.r3.s27 {
         stroke-opacity:1;
         stroke-width:1;
         stroke: #a40000;
       }
-      .relation.u3.r4.s4 {
-        stroke-width: 1.45;
+      .relation.u8.r8.s21.s42 {
+        stroke-width: 1.14444444444444;
       }
-      .relation.highlight.u3.r4.s4 {
+      .relation.highlight.u8.r8.s21.s42 {
         stroke-opacity:1;
         stroke-width:1;
         stroke: #a40000;
       }
-      .relation.u2.r1.s7 {
-        stroke-width: 1.45;
+      .relation.u13.r8.s11.s44.s45.s59 {
+        stroke-width: 1.78888888888889;
       }
-      .relation.highlight.u2.r1.s7 {
+      .relation.highlight.u13.r8.s11.s44.s45.s59 {
         stroke-opacity:1;
         stroke-width:1;
         stroke: #a40000;
       }
-      .relation.u2.r3.s5.s6 {
-        stroke-width: 2.9;
+      .relation.u2.r4.s8.s22.s71.s94 {
+        stroke-width: 1.78888888888889;
       }
-      .relation.highlight.u2.r3.s5.s6 {
+      .relation.highlight.u2.r4.s8.s22.s71.s94 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u7.r8.s63 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u7.r8.s63 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u10.r5.s39.s90 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u10.r5.s39.s90 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u4.r4.s21.s23.s42.s83 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u4.r4.s21.s23.s42.s83 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u9.r8.s20.s45.s50.s79.s101 {
+        stroke-width: 2.11111111111111;
+      }
+      .relation.highlight.u9.r8.s20.s45.s50.s79.s101 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u3.r3.s99.s99 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u3.r3.s99.s99 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u10.r6.s30.s39.s91.s97 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u10.r6.s30.s39.s91.s97 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u11.r3.s15.s95 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u11.r3.s15.s95 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u4.r5.s12.s18.s58.s64.s65.s67.s81 {
+        stroke-width: 2.75555555555556;
+      }
+      .relation.highlight.u4.r5.s12.s18.s58.s64.s65.s67.s81 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u12.r2.s2 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u12.r2.s2 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u5.r3.s51.s73.s74.s88.s88 {
+        stroke-width: 2.11111111111111;
+      }
+      .relation.highlight.u5.r3.s51.s73.s74.s88.s88 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u10.r7.s38 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u10.r7.s38 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u11.r4.s35 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u11.r4.s35 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u4.r6.s12.s18.s58.s64.s65.s67.s81 {
+        stroke-width: 2.75555555555556;
+      }
+      .relation.highlight.u4.r6.s12.s18.s58.s64.s65.s67.s81 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u12.r3.s5.s32.s66.s96 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u12.r3.s5.s32.s66.s96 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u10.r8.s49.s63.s68.s78.s85.s90 {
+        stroke-width: 2.43333333333333;
+      }
+      .relation.highlight.u10.r8.s49.s63.s68.s78.s85.s90 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u3.r4.s48.s55.s69.s84 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u3.r4.s48.s55.s69.s84 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u5.r4.s34.s53.s72.s86 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u5.r4.s34.s53.s72.s86 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u13.r1.s25 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u13.r1.s25 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u4.r7.s23 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u4.r7.s23 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u6.r3.s17 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u6.r3.s17 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u12.r4.s4.s36 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u12.r4.s4.s36 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u1.r8.s3.s46.s47.s57.s89 {
+        stroke-width: 2.11111111111111;
+      }
+      .relation.highlight.u1.r8.s3.s46.s47.s57.s89 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u13.r2.s77 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u13.r2.s77 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u6.r4.s55.s61 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u6.r4.s55.s61 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u4.r8.s21.s42.s83 {
+        stroke-width: 1.46666666666667;
+      }
+      .relation.highlight.u4.r8.s21.s42.s83 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u5.r5.s13.s24.s33.s40.s41.s54.s76.s82 {
+        stroke-width: 3.07777777777778;
+      }
+      .relation.highlight.u5.r5.s13.s24.s33.s40.s41.s54.s76.s82 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u2.r8.s8.s22.s71.s94 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u2.r8.s8.s22.s71.s94 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u6.r5.s93 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u6.r5.s93 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u3.r6.s69 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u3.r6.s69 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u8.r3.s62 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u8.r3.s62 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u11.r7.s35 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u11.r7.s35 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u5.r6.s13.s24.s33.s40.s41.s54.s76.s82.s86 {
+        stroke-width: 3.4;
+      }
+      .relation.highlight.u5.r6.s13.s24.s33.s40.s41.s54.s76.s82.s86 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u13.r3.s10.s28 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u13.r3.s10.s28 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u7.r2.s2 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u7.r2.s2 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u6.r6.s93 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u6.r6.s93 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u7.r3.s32.s66.s75.s87 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u7.r3.s32.s66.s75.s87 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u8.r4.s21.s42.s60.s102 {
+        stroke-width: 1.78888888888889;
+      }
+      .relation.highlight.u8.r4.s21.s42.s60.s102 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u13.r4.s11.s37.s44.s45.s59 {
+        stroke-width: 2.11111111111111;
+      }
+      .relation.highlight.u13.r4.s11.s37.s44.s45.s59 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u9.r3.s7.s26 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u9.r3.s7.s26 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u7.r4.s63 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u7.r4.s63 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u3.r8.s48.s55.s84 {
+        stroke-width: 1.46666666666667;
+      }
+      .relation.highlight.u3.r8.s48.s55.s84 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u9.r4.s45.s50.s79.s80.s92.s101 {
+        stroke-width: 2.43333333333333;
+      }
+      .relation.highlight.u9.r4.s45.s50.s79.s80.s92.s101 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u5.r8.s34.s53.s72 {
+        stroke-width: 1.46666666666667;
+      }
+      .relation.highlight.u5.r8.s34.s53.s72 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u13.r5.s19 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u13.r5.s19 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u8.r5.s9.s29.s31.s43.s56.s70.s98 {
+        stroke-width: 2.75555555555556;
+      }
+      .relation.highlight.u8.r5.s9.s29.s31.s43.s56.s70.s98 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u12.r8.s4.s36 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u12.r8.s4.s36 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u6.r8.s55.s61 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u6.r8.s55.s61 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u4.r2.s52 {
+        stroke-width: 0.822222222222222;
+      }
+      .relation.highlight.u4.r2.s52 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u13.r6.s19.s37 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u13.r6.s19.s37 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u8.r6.s9.s29.s31.s43.s56.s60.s70.s98.s102 {
+        stroke-width: 3.4;
+      }
+      .relation.highlight.u8.r6.s9.s29.s31.s43.s56.s60.s70.s98.s102 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u9.r5.s1.s6.s14.s20.s100.s100 {
+        stroke-width: 2.43333333333333;
+      }
+      .relation.highlight.u9.r5.s1.s6.s14.s20.s100.s100 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u10.r3.s16.s87 {
+        stroke-width: 1.14444444444444;
+      }
+      .relation.highlight.u10.r3.s16.s87 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u1.r4.s3.s46.s47.s57.s89 {
+        stroke-width: 2.11111111111111;
+      }
+      .relation.highlight.u1.r4.s3.s46.s47.s57.s89 {
+        stroke-opacity:1;
+        stroke-width:1;
+        stroke: #a40000;
+      }
+      .relation.u9.r6.s1.s6.s14.s80.s92.s100.s100 {
+        stroke-width: 2.75555555555556;
+      }
+      .relation.highlight.u9.r6.s1.s6.s14.s80.s92.s100.s100 {
         stroke-opacity:1;
         stroke-width:1;
         stroke: #a40000;
@@ -216,8 +647,11 @@
       function s_relationstoggle(nid) {
       relationstoggle();
       subjectnumberstoggle();
+      orbittoggle();
       var togglers = [];
-      var tspans = [];;
+      var tspans = [];
+      var units = [];
+      var roles = [];
       $.each($('.relation.' + $(nid).attr('id')),function(a,b){
       $(b).attr('class').match(/(u\d+) (r\d+)/);
       u = RegExp.$1;
@@ -227,9 +661,23 @@
       togglers.push('#' + u + ' .unit');
       tspans.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
       tspans.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
+      units.push(u);
+      roles.push(r);
       });
       togglers = _.uniq(togglers);
       tspans = _.uniq(tspans);
+      units = _.uniq(units);
+      roles = _.uniq(roles);
+      $.each(units,function(a,b){
+      $.each(units,function(c,d){
+      $('.connect.f'+b+'.t'+d).toggleClass('highlight');
+      });
+      });
+      $.each(roles,function(a,b){
+      $.each(roles,function(c,d){
+      $('.connect.f'+b+'.t'+d).toggleClass('highlight');
+      });
+      });
       changetspans(tspans,'1','');
       toggle(togglers,'highlight');
       toggle($(nid).find('.subjecticon'),'highlight');
@@ -262,89 +710,716 @@
       }
     ]]></script>
   </defs>
-  <path d="M 157.860294445641 56.8631898808684 L 173.174842873069 33.4225284895176 A 10 10 0 0 1 186.704087411647 30.9621003746814 A 92.4309905374282 92.4309905374282 0 0 1 215.010472999912 70.9952004871593 A 10 10 0 0 1 208.180497763441 82.9302581980419 L 180.975295947766 89.5542293761499" class="unit connect fu1 tu2" id="o1"/>
-  <path d="M 95.8534129926766 58.5723976958057 L 76.3096496547323 31.9821492089934 A 10 10 0 0 1 78.7344674706123 18.4256808029449 A 97.4309905374282 97.4309905374282 0 0 1 219.894981225324 69.8039060633849 A 10 10 0 0 1 213.03856951624 81.7474062019512 L 180.975295947766 89.5542293761499" class="unit connect fu1 tu3" id="o2"/>
-  <path d="M 179.571133759559 120.104704273216 L 210.78310273568 130.819786756971 A 10 10 0 0 1 216.515026177777 143.341872475346 A 97.4309905374282 97.4309905374282 0 0 1 103.454862271444 196.696250419747 A 10 10 0 0 1 97.4327756562909 184.311096004723 L 109.003814977652 153.40622504522" class="role connect fr4 tr2" id="o3"/>
+  <path d="M 489.911613455468 158.819501302268 L 513.177204632472 143.240275802118 A 10 10 0 0 1 526.824824406912 146.130652681804 A 186.376096553868 186.376096553868 0 0 1 537.627057759066 167.254915094333 A 10 10 0 0 1 531.980783804546 180.011536686464 L 505.730093018779 189.753263087369" class="unit connect fu2 tu3" id="o1"/>
+  <path d="M 464.064047363052 353.272800672854 L 482.451953606991 374.388787601342 A 10 10 0 0 1 481.305120300553 388.291901546842 A 186.376096553868 186.376096553868 0 0 1 431.756521644709 416.000789536119 A 10 10 0 0 1 419.310622553528 409.699091366067 L 410.946508104737 382.977534721898" class="role connect fr5 tr6" id="o12"/>
+  <path d="M 494.111339885958 317.286595775897 L 522.465552797837 334.16968228719 A 10 10 0 0 1 525.719546315965 347.740410007386 A 191.376096553868 191.376096553868 0 0 1 433.252441865153 420.779106568105 A 10 10 0 0 1 420.804214419383 414.470797909669 L 410.946508104737 382.977534721898" class="role connect fr5 tr7" id="o14"/>
+  <path d="M 464.064047363052 353.272800672854 L 489.019062979827 381.930211504374 A 10 10 0 0 1 487.880836007634 395.843933606447 A 196.376096553868 196.376096553868 0 0 1 347.96318279721 436.863566992927 A 10 10 0 0 1 339.49264806045 425.766843843849 L 345.024394812872 388.171634336958" class="role connect fr4 tr6" id="o13"/>
+  <path d="M 461.435397444671 127.243564081992 L 482.522226151096 101.859599555034 A 10 10 0 0 1 496.433875363989 100.755452441125 A 191.376096553868 191.376096553868 0 0 1 542.321161644479 165.512652290662 A 10 10 0 0 1 536.668407159147 178.271942686303 L 505.730093018779 189.753263087369" class="unit connect fu2 tu4" id="o2"/>
+  <path d="M 511.431307888275 273.722098312462 L 553.397104138843 283.096101995829 A 10 10 0 0 1 560.735216515974 294.977463304668 A 201.376096553868 201.376096553868 0 0 1 436.243919158597 430.33476163493 A 10 10 0 0 1 423.791398151094 424.014210996872 L 410.946508104737 382.977534721898" class="role connect fr5 tr8" id="o16"/>
+  <path d="M 416.505517146485 101.636036064294 L 429.280510575027 65.8477762169545 A 10 10 0 0 1 441.970665786894 60.0299429370583 A 196.376096553868 196.376096553868 0 0 1 547.014937852561 163.770530982355 A 10 10 0 0 1 541.356030513748 176.532348686141 L 505.730093018779 189.753263087369" class="unit connect fu2 tu5" id="o3"/>
+  <path d="M 494.111339885958 317.286595775897 L 535.353831394146 341.843812519596 A 10 10 0 0 1 538.623804670294 355.424796872289 A 206.376096553868 206.376096553868 0 0 1 346.506069333085 446.769301053832 A 10 10 0 0 1 338.036925230865 435.660320029874 L 345.024394812872 388.171634336958" class="role connect fr4 tr7" id="o15"/>
+  <path d="M 373.846476692067 93.1758955567715 L 375.939625805776 50.226870808964 A 10 10 0 0 1 386.398361593775 40.9732506780432 A 201.376096553868 201.376096553868 0 0 1 551.70841061698 162.028540225645 A 10 10 0 0 1 546.043653868349 174.79275468598 L 505.730093018779 189.753263087369" class="unit connect fu2 tu6" id="o4"/>
+  <path d="M 511.431307888275 273.722098312462 L 563.156591638975 285.276102852426 A 10 10 0 0 1 570.506078451316 297.160393835894 A 211.376096553868 211.376096553868 0 0 1 345.777555081606 451.721732399269 A 10 10 0 0 1 337.309063816073 440.607058122886 L 345.024394812872 388.171634336958" class="role connect fr4 tr8" id="o17"/>
+  <path d="M 341.113962879297 95.2093694931161 L 332.861459796806 47.9241054791183 A 10 10 0 0 1 341.031076223707 36.5930318913179 A 206.376096553868 206.376096553868 0 0 1 556.401601839841 160.286670175348 A 10 10 0 0 1 550.73127722295 173.053160685818 L 505.730093018779 189.753263087369" class="unit connect fu2 tu7" id="o5"/>
+  <path d="M 302.469305529904 107.586480034 L 279.553279917322 59.7967764345482 A 10 10 0 0 1 284.345321378888 46.6709367579736 A 211.376096553868 211.376096553868 0 0 1 561.094531365443 158.544911950562 A 10 10 0 0 1 555.418900577552 171.313566685657 L 505.730093018779 189.753263087369" class="unit connect fu2 tu8" id="o6"/>
+  <path d="M 261.827485338495 136.337105341926 L 220.86274220824 95.2775166899166 A 10 10 0 0 1 221.039754583521 81.3014618582715 A 216.376096553868 216.376096553868 0 0 1 565.787217216352 156.803257519577 A 10 10 0 0 1 560.106523932153 169.573972685495 L 505.730093018779 189.753263087369" class="unit connect fu2 tu9" id="o7"/>
+  <path d="M 232.770706150802 177.354193488896 L 175.937107278673 150.170705132138 A 10 10 0 0 1 171.432991565558 136.935165585652 A 221.376096553868 221.376096553868 0 0 1 570.479675797713 155.061699600866 A 10 10 0 0 1 564.794147286754 167.834378685334 L 505.730093018779 189.753263087369" class="unit connect fu2 tu10" id="o8"/>
+  <path d="M 220.602692031339 215.04569943595 L 153.681951943378 202.978614200503 A 10 10 0 0 1 145.831991389509 191.405146710807 A 226.376096553868 226.376096553868 0 0 1 575.171922074677 153.320231577598 A 10 10 0 0 1 569.481770641355 166.094784685172 L 505.730093018779 189.753263087369" class="unit connect fu2 tu11" id="o9"/>
+  <path d="M 218.365111137156 247.276501102145 L 145.422854271944 250.179458802396 A 10 10 0 0 1 135.249116480827 240.579552592017 A 231.376096553868 231.376096553868 0 0 1 579.863969726973 151.578847423568 A 10 10 0 0 1 574.169393995956 164.355190685011 L 505.730093018779 189.753263087369" class="unit connect fu2 tu12" id="o10"/>
+  <path d="M 224.769955586956 284.88403789157 L 150.198623739538 307.755777364166 A 10 10 0 0 1 137.908995868695 301.068459680382 A 236.376096553868 236.376096553868 0 0 1 584.555831283995 149.837541638805 A 10 10 0 0 1 578.857017350557 162.615596684849 L 505.730093018779 189.753263087369" class="unit connect fu2 tu13" id="o11"/>
 <g id='s1' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 10.55 L 321.920354963844 16.05 A 6.25 6.25 0 0 1 316.920354963844 16.05 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="10.55" r="1.5"/>
-  <text x='324.920354963844' y='16.8' class='labeltext'>Black</text>
+  <path d="M 810.799938478554 55.55 L 813.299938478554 61.05 A 6.25 6.25 0 0 1 808.299938478554 61.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="55.55" r="1.5"/>
+  <text x='816.299938478554' y='61.8' class='labeltext'>Elaheh Momeni Roochi</text>
 </g>
 <g id='s2' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 22.45 L 321.920354963844 27.95 A 6.25 6.25 0 0 1 316.920354963844 27.95 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="22.45" r="1.5"/>
-  <text x='324.920354963844' y='28.7' class='labeltext'>Jones</text>
+  <path d="M 810.799938478554 67.45 L 813.299938478554 72.95 A 6.25 6.25 0 0 1 808.299938478554 72.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="67.45" r="1.5"/>
+  <text x='816.299938478554' y='73.7' class='labeltext'>Christian Cenker</text>
 </g>
 <g id='s3' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 34.35 L 321.920354963844 39.85 A 6.25 6.25 0 0 1 316.920354963844 39.85 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="34.35" r="1.5"/>
-  <text x='324.920354963844' y='40.6' class='labeltext'>Red</text>
+  <path d="M 810.799938478554 79.35 L 813.299938478554 84.85 A 6.25 6.25 0 0 1 808.299938478554 84.85 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="79.35" r="1.5"/>
+  <text x='816.299938478554' y='85.6' class='labeltext'>Doris Aberham</text>
 </g>
 <g id='s4' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 46.25 L 321.920354963844 51.75 A 6.25 6.25 0 0 1 316.920354963844 51.75 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="46.25" r="1.5"/>
-  <text x='324.920354963844' y='52.5' class='labeltext'>Green</text>
+  <path d="M 810.799938478554 91.25 L 813.299938478554 96.75 A 6.25 6.25 0 0 1 808.299938478554 96.75 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="91.25" r="1.5"/>
+  <text x='816.299938478554' y='97.5' class='labeltext'>Ewald Hellerschmid</text>
 </g>
 <g id='s5' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 58.15 L 321.920354963844 63.65 A 6.25 6.25 0 0 1 316.920354963844 63.65 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="58.15" r="1.5"/>
-  <text x='324.920354963844' y='64.4' class='labeltext'>Smith</text>
+  <path d="M 810.799938478554 103.15 L 813.299938478554 108.65 A 6.25 6.25 0 0 1 808.299938478554 108.65 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="103.15" r="1.5"/>
+  <text x='816.299938478554' y='109.4' class='labeltext'>Karl Anton Fröschl</text>
 </g>
 <g id='s6' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 70.05 L 321.920354963844 75.55 A 6.25 6.25 0 0 1 316.920354963844 75.55 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="70.05" r="1.5"/>
-  <text x='324.920354963844' y='76.3' class='labeltext'>Sharp</text>
+  <path d="M 810.799938478554 115.05 L 813.299938478554 120.55 A 6.25 6.25 0 0 1 808.299938478554 120.55 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="115.05" r="1.5"/>
+  <text x='816.299938478554' y='121.3' class='labeltext'>Stefan Schiebeck</text>
 </g>
 <g id='s7' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 319.420354963844 81.95 L 321.920354963844 87.45 A 6.25 6.25 0 0 1 316.920354963844 87.45 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="319.420354963844" cy="81.95" r="1.5"/>
-  <text x='324.920354963844' y='88.2' class='labeltext'>Moss</text>
+  <path d="M 810.799938478554 126.95 L 813.299938478554 132.45 A 6.25 6.25 0 0 1 808.299938478554 132.45 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="126.95" r="1.5"/>
+  <text x='816.299938478554' y='133.2' class='labeltext'>Gerald Quirchmayr</text>
 </g>
-  <path d="M 95.8534129926766 58.5723976958057 Q 128.089364426416 102.430990537428 75.7121640071128 117.241851657626" class="relation u3 r1 s1 s2"/>
-  <path d="M 95.8534129926766 58.5723976958057 Q 128.089364426416 102.430990537428 109.003814977652 153.40622504522" class="relation u3 r2 s2 s3"/>
-  <path d="M 95.8534129926766 58.5723976958057 Q 128.089364426416 102.430990537428 179.571133759559 120.104704273216" class="relation u3 r4 s4"/>
-  <path d="M 157.860294445641 56.8631898808684 Q 128.089364426416 102.430990537428 75.7121640071128 117.241851657626" class="relation u2 r1 s7"/>
-  <path d="M 157.860294445641 56.8631898808684 Q 128.089364426416 102.430990537428 153.55482878301 150.537568632203" class="relation u2 r3 s5 s6"/>
+<g id='s8' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 138.85 L 813.299938478554 144.35 A 6.25 6.25 0 0 1 808.299938478554 144.35 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="138.85" r="1.5"/>
+  <text x='816.299938478554' y='145.1' class='labeltext'>Werner Schröttner</text>
+</g>
+<g id='s9' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 150.75 L 813.299938478554 156.25 A 6.25 6.25 0 0 1 808.299938478554 156.25 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="150.75" r="1.5"/>
+  <text x='816.299938478554' y='157.0' class='labeltext'>Benjamin Kitzinger</text>
+</g>
+<g id='s10' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 162.65 L 813.299938478554 168.15 A 6.25 6.25 0 0 1 808.299938478554 168.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="162.65" r="1.5"/>
+  <text x='816.299938478554' y='168.9' class='labeltext'>Stefanie Rinderle-Ma</text>
+</g>
+<g id='s11' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 174.55 L 813.299938478554 180.05 A 6.25 6.25 0 0 1 808.299938478554 180.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="174.55" r="1.5"/>
+  <text x='816.299938478554' y='180.8' class='labeltext'>Monika Hofer-Mozelt</text>
+</g>
+<g id='s12' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 186.45 L 813.299938478554 191.95 A 6.25 6.25 0 0 1 808.299938478554 191.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="186.45" r="1.5"/>
+  <text x='816.299938478554' y='192.7' class='labeltext'>Angelina Vidali</text>
+</g>
+<g id='s13' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 198.35 L 813.299938478554 203.85 A 6.25 6.25 0 0 1 808.299938478554 203.85 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="198.35" r="1.5"/>
+  <text x='816.299938478554' y='204.6' class='labeltext'>Martin Wimmer</text>
+</g>
+<g id='s14' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 210.25 L 813.299938478554 215.75 A 6.25 6.25 0 0 1 808.299938478554 215.75 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="210.25" r="1.5"/>
+  <text x='816.299938478554' y='216.5' class='labeltext'>Bernhard Haslhofer</text>
+</g>
+<g id='s15' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 222.15 L 813.299938478554 227.65 A 6.25 6.25 0 0 1 808.299938478554 227.65 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="222.15" r="1.5"/>
+  <text x='816.299938478554' y='228.4' class='labeltext'>Arndt von Haeseler</text>
+</g>
+<g id='s16' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 234.05 L 813.299938478554 239.55 A 6.25 6.25 0 0 1 808.299938478554 239.55 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="234.05" r="1.5"/>
+  <text x='816.299938478554' y='240.3' class='labeltext'>Dimitris Karagiannis</text>
+</g>
+<g id='s17' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 245.95 L 813.299938478554 251.45 A 6.25 6.25 0 0 1 808.299938478554 251.45 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="245.95" r="1.5"/>
+  <text x='816.299938478554' y='252.2' class='labeltext'>Uwe Zdun</text>
+</g>
+<g id='s18' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 257.85 L 813.299938478554 263.35 A 6.25 6.25 0 0 1 808.299938478554 263.35 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="257.85" r="1.5"/>
+  <text x='816.299938478554' y='264.1' class='labeltext'>Manfred Mücke</text>
+</g>
+<g id='s19' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 269.75 L 813.299938478554 275.25 A 6.25 6.25 0 0 1 808.299938478554 275.25 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="269.75" r="1.5"/>
+  <text x='816.299938478554' y='276.0' class='labeltext'>Simone Kriglstein</text>
+</g>
+<g id='s20' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 281.65 L 813.299938478554 287.15 A 6.25 6.25 0 0 1 808.299938478554 287.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="281.65" r="1.5"/>
+  <text x='816.299938478554' y='287.9' class='labeltext'>Manuela Schena</text>
+</g>
+<g id='s21' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 293.55 L 813.299938478554 299.05 A 6.25 6.25 0 0 1 808.299938478554 299.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="293.55" r="1.5"/>
+  <text x='816.299938478554' y='299.8' class='labeltext'>Ewald Hotop</text>
+</g>
+<g id='s22' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 305.45 L 813.299938478554 310.95 A 6.25 6.25 0 0 1 808.299938478554 310.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="305.45" r="1.5"/>
+  <text x='816.299938478554' y='311.7' class='labeltext'>Heinz Achtsnit</text>
+</g>
+<g id='s23' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 317.35 L 813.299938478554 322.85 A 6.25 6.25 0 0 1 808.299938478554 322.85 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="317.35" r="1.5"/>
+  <text x='816.299938478554' y='323.6' class='labeltext'>Danupon Nanongkai</text>
+</g>
+<g id='s24' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 329.25 L 813.299938478554 334.75 A 6.25 6.25 0 0 1 808.299938478554 334.75 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="329.25" r="1.5"/>
+  <text x='816.299938478554' y='335.5' class='labeltext'>Sabri Pllana</text>
+</g>
+<g id='s25' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 341.15 L 813.299938478554 346.65 A 6.25 6.25 0 0 1 808.299938478554 346.65 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="341.15" r="1.5"/>
+  <text x='816.299938478554' y='347.4' class='labeltext'>Helmut Wanek</text>
+</g>
+<g id='s26' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 353.05 L 813.299938478554 358.55 A 6.25 6.25 0 0 1 808.299938478554 358.55 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="353.05" r="1.5"/>
+  <text x='816.299938478554' y='359.3' class='labeltext'>Wolfgang Klas</text>
+</g>
+<g id='s27' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 364.95 L 813.299938478554 370.45 A 6.25 6.25 0 0 1 808.299938478554 370.45 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="364.95" r="1.5"/>
+  <text x='816.299938478554' y='371.2' class='labeltext'>Monika Henzinger</text>
+</g>
+<g id='s28' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 376.85 L 813.299938478554 382.35 A 6.25 6.25 0 0 1 808.299938478554 382.35 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="376.85" r="1.5"/>
+  <text x='816.299938478554' y='383.1' class='labeltext'>Erich Schikuta</text>
+</g>
+<g id='s29' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 388.75 L 813.299938478554 394.25 A 6.25 6.25 0 0 1 808.299938478554 394.25 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="388.75" r="1.5"/>
+  <text x='816.299938478554' y='395.0' class='labeltext'>Christoph Czepa</text>
+</g>
+<g id='s30' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 400.65 L 813.299938478554 406.15 A 6.25 6.25 0 0 1 808.299938478554 406.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="400.65" r="1.5"/>
+  <text x='816.299938478554' y='406.9' class='labeltext'>Margit Schwab</text>
+</g>
+<g id='s31' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 412.55 L 813.299938478554 418.05 A 6.25 6.25 0 0 1 808.299938478554 418.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="412.55" r="1.5"/>
+  <text x='816.299938478554' y='418.8' class='labeltext'>Matej Nezveda</text>
+</g>
+<g id='s32' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 424.45 L 813.299938478554 429.95 A 6.25 6.25 0 0 1 808.299938478554 429.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="424.45" r="1.5"/>
+  <text x='816.299938478554' y='430.7' class='labeltext'>Gabriele Uchida</text>
+</g>
+<g id='s33' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 436.35 L 813.299938478554 441.85 A 6.25 6.25 0 0 1 808.299938478554 441.85 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="436.35" r="1.5"/>
+  <text x='816.299938478554' y='442.6' class='labeltext'>Erich Marth</text>
+</g>
+<g id='s34' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 448.25 L 813.299938478554 453.75 A 6.25 6.25 0 0 1 808.299938478554 453.75 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="448.25" r="1.5"/>
+  <text x='816.299938478554' y='454.5' class='labeltext'>Ludovit Lifka</text>
+</g>
+<g id='s35' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 460.15 L 813.299938478554 465.65 A 6.25 6.25 0 0 1 808.299938478554 465.65 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="460.15" r="1.5"/>
+  <text x='816.299938478554' y='466.4' class='labeltext'>Sven Findeiß</text>
+</g>
+<g id='s36' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 472.05 L 813.299938478554 477.55 A 6.25 6.25 0 0 1 808.299938478554 477.55 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="472.05" r="1.5"/>
+  <text x='816.299938478554' y='478.3' class='labeltext'>Michaela Parzer</text>
+</g>
+<g id='s37' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 483.95 L 813.299938478554 489.45 A 6.25 6.25 0 0 1 808.299938478554 489.45 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="483.95" r="1.5"/>
+  <text x='816.299938478554' y='490.2' class='labeltext'>Peter Beran</text>
+</g>
+<g id='s38' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 495.85 L 813.299938478554 501.35 A 6.25 6.25 0 0 1 808.299938478554 501.35 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="495.85" r="1.5"/>
+  <text x='816.299938478554' y='502.1' class='labeltext'>Hans-Georg Fill</text>
+</g>
+<g id='s39' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 507.75 L 813.299938478554 513.25 A 6.25 6.25 0 0 1 808.299938478554 513.25 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="507.75" r="1.5"/>
+  <text x='816.299938478554' y='514.0' class='labeltext'>Patrik Burzynski</text>
+</g>
+<g id='s40' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 519.65 L 813.299938478554 525.15 A 6.25 6.25 0 0 1 808.299938478554 525.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="519.65" r="1.5"/>
+  <text x='816.299938478554' y='525.9' class='labeltext'>Enes Bajrovic</text>
+</g>
+<g id='s41' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 531.549999999999 L 813.299938478554 537.049999999999 A 6.25 6.25 0 0 1 808.299938478554 537.049999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="531.549999999999" r="1.5"/>
+  <text x='816.299938478554' y='537.799999999999' class='labeltext'>Ibrahim Elsayed</text>
+</g>
+<g id='s42' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 543.449999999999 L 813.299938478554 548.949999999999 A 6.25 6.25 0 0 1 808.299938478554 548.949999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="543.449999999999" r="1.5"/>
+  <text x='816.299938478554' y='549.699999999999' class='labeltext'>Tanja Schwind</text>
+</g>
+<g id='s43' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 555.349999999999 L 813.299938478554 560.849999999999 A 6.25 6.25 0 0 1 808.299938478554 560.849999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="555.349999999999" r="1.5"/>
+  <text x='816.299938478554' y='561.599999999999' class='labeltext'>Shelley Buchinger</text>
+</g>
+<g id='s44' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 567.249999999999 L 813.299938478554 572.749999999999 A 6.25 6.25 0 0 1 808.299938478554 572.749999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="567.249999999999" r="1.5"/>
+  <text x='816.299938478554' y='573.499999999999' class='labeltext'>Andreas Wöber</text>
+</g>
+<g id='s45' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 579.149999999999 L 813.299938478554 584.649999999999 A 6.25 6.25 0 0 1 808.299938478554 584.649999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="579.149999999999" r="1.5"/>
+  <text x='816.299938478554' y='585.399999999999' class='labeltext'>Ramona Bruckner</text>
+</g>
+<g id='s46' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 591.049999999999 L 813.299938478554 596.549999999999 A 6.25 6.25 0 0 1 808.299938478554 596.549999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="591.049999999999" r="1.5"/>
+  <text x='816.299938478554' y='597.299999999999' class='labeltext'>Katharina Funke-Kaiser</text>
+</g>
+<g id='s47' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 602.949999999999 L 813.299938478554 608.449999999999 A 6.25 6.25 0 0 1 808.299938478554 608.449999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="602.949999999999" r="1.5"/>
+  <text x='816.299938478554' y='609.199999999999' class='labeltext'>Melanie Neumeister</text>
+</g>
+<g id='s48' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 614.849999999999 L 813.299938478554 620.349999999999 A 6.25 6.25 0 0 1 808.299938478554 620.349999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="614.849999999999" r="1.5"/>
+  <text x='816.299938478554' y='621.099999999999' class='labeltext'>Bernhard Gruber</text>
+</g>
+<g id='s49' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 626.749999999999 L 813.299938478554 632.249999999999 A 6.25 6.25 0 0 1 808.299938478554 632.249999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="626.749999999999" r="1.5"/>
+  <text x='816.299938478554' y='632.999999999999' class='labeltext'>Xiulian Benesch</text>
+</g>
+<g id='s50' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 638.649999999999 L 813.299938478554 644.149999999999 A 6.25 6.25 0 0 1 808.299938478554 644.149999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="638.649999999999" r="1.5"/>
+  <text x='816.299938478554' y='644.899999999999' class='labeltext'>Diana Schobl</text>
+</g>
+<g id='s51' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 650.549999999999 L 813.299938478554 656.049999999999 A 6.25 6.25 0 0 1 808.299938478554 656.049999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="650.549999999999" r="1.5"/>
+  <text x='816.299938478554' y='656.799999999999' class='labeltext'>Eduard Mehofer</text>
+</g>
+<g id='s52' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 662.449999999999 L 813.299938478554 667.949999999999 A 6.25 6.25 0 0 1 808.299938478554 667.949999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="662.449999999999" r="1.5"/>
+  <text x='816.299938478554' y='668.699999999999' class='labeltext'>Wilfried Gansterer</text>
+</g>
+<g id='s53' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 674.349999999999 L 813.299938478554 679.849999999999 A 6.25 6.25 0 0 1 808.299938478554 679.849999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="674.349999999999" r="1.5"/>
+  <text x='816.299938478554' y='680.599999999999' class='labeltext'>Martin Paul</text>
+</g>
+<g id='s54' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 686.249999999999 L 813.299938478554 691.749999999999 A 6.25 6.25 0 0 1 808.299938478554 691.749999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="686.249999999999" r="1.5"/>
+  <text x='816.299938478554' y='692.499999999999' class='labeltext'>Martin Sandrieser</text>
+</g>
+<g id='s55' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 698.149999999999 L 813.299938478554 703.649999999999 A 6.25 6.25 0 0 1 808.299938478554 703.649999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="698.149999999999" r="1.5"/>
+  <text x='816.299938478554' y='704.399999999999' class='labeltext'>Jamila Baier-Mathews</text>
+</g>
+<g id='s56' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 710.049999999999 L 813.299938478554 715.549999999999 A 6.25 6.25 0 0 1 808.299938478554 715.549999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="710.049999999999" r="1.5"/>
+  <text x='816.299938478554' y='716.299999999999' class='labeltext'>Patrik Hummelbrunner</text>
+</g>
+<g id='s57' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 721.949999999999 L 813.299938478554 727.449999999999 A 6.25 6.25 0 0 1 808.299938478554 727.449999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="721.949999999999" r="1.5"/>
+  <text x='816.299938478554' y='728.199999999999' class='labeltext'>Brigitte Heichinger</text>
+</g>
+<g id='s58' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 733.849999999999 L 813.299938478554 739.349999999999 A 6.25 6.25 0 0 1 808.299938478554 739.349999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="733.849999999999" r="1.5"/>
+  <text x='816.299938478554' y='740.099999999999' class='labeltext'>Martin Starnberger</text>
+</g>
+<g id='s59' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 745.749999999999 L 813.299938478554 751.249999999999 A 6.25 6.25 0 0 1 808.299938478554 751.249999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="745.749999999999" r="1.5"/>
+  <text x='816.299938478554' y='751.999999999999' class='labeltext'>Axel Kittenberger</text>
+</g>
+<g id='s60' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 757.649999999999 L 813.299938478554 763.149999999999 A 6.25 6.25 0 0 1 808.299938478554 763.149999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="757.649999999999" r="1.5"/>
+  <text x='816.299938478554' y='763.899999999999' class='labeltext'>Thomas Treutner</text>
+</g>
+<g id='s61' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 769.549999999999 L 813.299938478554 775.049999999999 A 6.25 6.25 0 0 1 808.299938478554 775.049999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="769.549999999999" r="1.5"/>
+  <text x='816.299938478554' y='775.799999999999' class='labeltext'>Alexandra Ploy</text>
+</g>
+<g id='s62' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 781.449999999999 L 813.299938478554 786.949999999999 A 6.25 6.25 0 0 1 808.299938478554 786.949999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="781.449999999999" r="1.5"/>
+  <text x='816.299938478554' y='787.699999999999' class='labeltext'>Helmut Hlavacs</text>
+</g>
+<g id='s63' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 793.349999999999 L 813.299938478554 798.849999999999 A 6.25 6.25 0 0 1 808.299938478554 798.849999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="793.349999999999" r="1.5"/>
+  <text x='816.299938478554' y='799.599999999999' class='labeltext'>Monika Gregor</text>
+</g>
+<g id='s64' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 805.249999999999 L 813.299938478554 810.749999999999 A 6.25 6.25 0 0 1 808.299938478554 810.749999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="805.249999999999" r="1.5"/>
+  <text x='816.299938478554' y='811.499999999999' class='labeltext'>Bernd Lesser</text>
+</g>
+<g id='s65' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 817.149999999999 L 813.299938478554 822.649999999999 A 6.25 6.25 0 0 1 808.299938478554 822.649999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="817.149999999999" r="1.5"/>
+  <text x='816.299938478554' y='823.399999999999' class='labeltext'>Gerhard Niederbrucker</text>
+</g>
+<g id='s66' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 829.049999999999 L 813.299938478554 834.549999999999 A 6.25 6.25 0 0 1 808.299938478554 834.549999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="829.049999999999" r="1.5"/>
+  <text x='816.299938478554' y='835.299999999999' class='labeltext'>Marcus Hudec</text>
+</g>
+<g id='s67' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 840.949999999999 L 813.299938478554 846.449999999999 A 6.25 6.25 0 0 1 808.299938478554 846.449999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="840.949999999999" r="1.5"/>
+  <text x='816.299938478554' y='847.199999999999' class='labeltext'>Hana Strakova</text>
+</g>
+<g id='s68' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 852.849999999999 L 813.299938478554 858.349999999999 A 6.25 6.25 0 0 1 808.299938478554 858.349999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="852.849999999999" r="1.5"/>
+  <text x='816.299938478554' y='859.099999999999' class='labeltext'>Gabriele Kaiser</text>
+</g>
+<g id='s69' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 864.749999999999 L 813.299938478554 870.249999999999 A 6.25 6.25 0 0 1 808.299938478554 870.249999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="864.749999999999" r="1.5"/>
+  <text x='816.299938478554' y='870.999999999999' class='labeltext'>Albert Rafetseder</text>
+</g>
+<g id='s70' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 876.649999999999 L 813.299938478554 882.149999999999 A 6.25 6.25 0 0 1 808.299938478554 882.149999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="876.649999999999" r="1.5"/>
+  <text x='816.299938478554' y='882.899999999999' class='labeltext'>David Selig</text>
+</g>
+<g id='s71' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 888.549999999999 L 813.299938478554 894.049999999999 A 6.25 6.25 0 0 1 808.299938478554 894.049999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="888.549999999999" r="1.5"/>
+  <text x='816.299938478554' y='894.799999999999' class='labeltext'>Martina Löcker</text>
+</g>
+<g id='s72' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 900.449999999999 L 813.299938478554 905.949999999999 A 6.25 6.25 0 0 1 808.299938478554 905.949999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="900.449999999999" r="1.5"/>
+  <text x='816.299938478554' y='906.699999999999' class='labeltext'>Angelika Wiesinger</text>
+</g>
+<g id='s73' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 912.349999999999 L 813.299938478554 917.849999999999 A 6.25 6.25 0 0 1 808.299938478554 917.849999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="912.349999999999" r="1.5"/>
+  <text x='816.299938478554' y='918.599999999999' class='labeltext'>Peter Brezany</text>
+</g>
+<g id='s74' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 924.249999999999 L 813.299938478554 929.749999999999 A 6.25 6.25 0 0 1 808.299938478554 929.749999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="924.249999999999" r="1.5"/>
+  <text x='816.299938478554' y='930.499999999999' class='labeltext'>Jesper Larsson Träff</text>
+</g>
+<g id='s75' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 936.149999999999 L 813.299938478554 941.649999999999 A 6.25 6.25 0 0 1 808.299938478554 941.649999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="936.149999999999" r="1.5"/>
+  <text x='816.299938478554' y='942.399999999999' class='labeltext'>Renate Motschnig</text>
+</g>
+<g id='s76' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 948.049999999999 L 813.299938478554 953.549999999999 A 6.25 6.25 0 0 1 808.299938478554 953.549999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="948.049999999999" r="1.5"/>
+  <text x='816.299938478554' y='954.299999999999' class='labeltext'>Ivan Janciak</text>
+</g>
+<g id='s77' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 959.949999999999 L 813.299938478554 965.449999999999 A 6.25 6.25 0 0 1 808.299938478554 965.449999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="959.949999999999" r="1.5"/>
+  <text x='816.299938478554' y='966.199999999999' class='labeltext'>Martin Polaschek</text>
+</g>
+<g id='s78' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 971.849999999999 L 813.299938478554 977.349999999999 A 6.25 6.25 0 0 1 808.299938478554 977.349999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="971.849999999999" r="1.5"/>
+  <text x='816.299938478554' y='978.099999999999' class='labeltext'>Karlheinz Wachauer</text>
+</g>
+<g id='s79' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 983.749999999999 L 813.299938478554 989.249999999999 A 6.25 6.25 0 0 1 808.299938478554 989.249999999999 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="983.749999999999" r="1.5"/>
+  <text x='816.299938478554' y='989.999999999999' class='labeltext'>Jan Stankovsky</text>
+</g>
+<g id='s80' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 995.649999999999 L 813.299938478554 1001.15 A 6.25 6.25 0 0 1 808.299938478554 1001.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="995.649999999999" r="1.5"/>
+  <text x='816.299938478554' y='1001.9' class='labeltext'>Wolfgang Philipp</text>
+</g>
+<g id='s81' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1007.55 L 813.299938478554 1013.05 A 6.25 6.25 0 0 1 808.299938478554 1013.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1007.55" r="1.5"/>
+  <text x='816.299938478554' y='1013.8' class='labeltext'>Karl Prikopa</text>
+</g>
+<g id='s82' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1019.45 L 813.299938478554 1024.95 A 6.25 6.25 0 0 1 808.299938478554 1024.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1019.45" r="1.5"/>
+  <text x='816.299938478554' y='1025.7' class='labeltext'>Yuzhang Han</text>
+</g>
+<g id='s83' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1031.35 L 813.299938478554 1036.85 A 6.25 6.25 0 0 1 808.299938478554 1036.85 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1031.35" r="1.5"/>
+  <text x='816.299938478554' y='1037.6' class='labeltext'>Claudia Daniela Müllauer</text>
+</g>
+<g id='s84' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1043.25 L 813.299938478554 1048.75 A 6.25 6.25 0 0 1 808.299938478554 1048.75 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1043.25" r="1.5"/>
+  <text x='816.299938478554' y='1049.5' class='labeltext'>Oliver Michel</text>
+</g>
+<g id='s85' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1055.15 L 813.299938478554 1060.65 A 6.25 6.25 0 0 1 808.299938478554 1060.65 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1055.15" r="1.5"/>
+  <text x='816.299938478554' y='1061.4' class='labeltext'>Dominik Hofbauer</text>
+</g>
+<g id='s86' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1067.05 L 813.299938478554 1072.55 A 6.25 6.25 0 0 1 808.299938478554 1072.55 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1067.05" r="1.5"/>
+  <text x='816.299938478554' y='1073.3' class='labeltext'>Martin Köhler</text>
+</g>
+<g id='s87' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1078.95 L 813.299938478554 1084.45 A 6.25 6.25 0 0 1 808.299938478554 1084.45 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1078.95" r="1.5"/>
+  <text x='816.299938478554' y='1085.2' class='labeltext'>Wilfried Grossmann</text>
+</g>
+<g id='s88' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1090.85 L 813.299938478554 1096.35 A 6.25 6.25 0 0 1 808.299938478554 1096.35 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1090.85" r="1.5"/>
+  <text x='816.299938478554' y='1097.1' class='labeltext'>Siegfried Benkner</text>
+</g>
+<g id='s89' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1102.75 L 813.299938478554 1108.25 A 6.25 6.25 0 0 1 808.299938478554 1108.25 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1102.75" r="1.5"/>
+  <text x='816.299938478554' y='1109.0' class='labeltext'>Claudia Achatz</text>
+</g>
+<g id='s90' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1114.65 L 813.299938478554 1120.15 A 6.25 6.25 0 0 1 808.299938478554 1120.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1114.65" r="1.5"/>
+  <text x='816.299938478554' y='1120.9' class='labeltext'>Elena-Teodora Miron</text>
+</g>
+<g id='s91' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1126.55 L 813.299938478554 1132.05 A 6.25 6.25 0 0 1 808.299938478554 1132.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1126.55" r="1.5"/>
+  <text x='816.299938478554' y='1132.8' class='labeltext'>Alexander Bergmayr</text>
+</g>
+<g id='s92' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1138.45 L 813.299938478554 1143.95 A 6.25 6.25 0 0 1 808.299938478554 1143.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1138.45" r="1.5"/>
+  <text x='816.299938478554' y='1144.7' class='labeltext'>Niko Popitsch</text>
+</g>
+<g id='s93' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1150.35 L 813.299938478554 1155.85 A 6.25 6.25 0 0 1 808.299938478554 1155.85 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1150.35" r="1.5"/>
+  <text x='816.299938478554' y='1156.6' class='labeltext'>Huy Tran</text>
+</g>
+<g id='s94' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1162.25 L 813.299938478554 1167.75 A 6.25 6.25 0 0 1 808.299938478554 1167.75 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1162.25" r="1.5"/>
+  <text x='816.299938478554' y='1168.5' class='labeltext'>Nadine Klein</text>
+</g>
+<g id='s95' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1174.15 L 813.299938478554 1179.65 A 6.25 6.25 0 0 1 808.299938478554 1179.65 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1174.15" r="1.5"/>
+  <text x='816.299938478554' y='1180.4' class='labeltext'>Ivo Hofacker</text>
+</g>
+<g id='s96' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1186.05 L 813.299938478554 1191.55 A 6.25 6.25 0 0 1 808.299938478554 1191.55 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1186.05" r="1.5"/>
+  <text x='816.299938478554' y='1192.3' class='labeltext'>Werner Winiwarter</text>
+</g>
+<g id='s97' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1197.95 L 813.299938478554 1203.45 A 6.25 6.25 0 0 1 808.299938478554 1203.45 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1197.95" r="1.5"/>
+  <text x='816.299938478554' y='1204.2' class='labeltext'>Sandra Hintringer</text>
+</g>
+<g id='s98' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1209.85 L 813.299938478554 1215.35 A 6.25 6.25 0 0 1 808.299938478554 1215.35 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1209.85" r="1.5"/>
+  <text x='816.299938478554' y='1216.1' class='labeltext'>Werner Robitza</text>
+</g>
+<g id='s99' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1221.75 L 813.299938478554 1227.25 A 6.25 6.25 0 0 1 808.299938478554 1227.25 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1221.75" r="1.5"/>
+  <text x='816.299938478554' y='1228.0' class='labeltext'>Kurt Tutschku</text>
+</g>
+<g id='s100' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1233.65 L 813.299938478554 1239.15 A 6.25 6.25 0 0 1 808.299938478554 1239.15 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1233.65" r="1.5"/>
+  <text x='816.299938478554' y='1239.9' class='labeltext'>Christian Mader</text>
+</g>
+<g id='s101' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1245.55 L 813.299938478554 1251.05 A 6.25 6.25 0 0 1 808.299938478554 1251.05 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1245.55" r="1.5"/>
+  <text x='816.299938478554' y='1251.8' class='labeltext'>Peter Kindermann</text>
+</g>
+<g id='s102' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
+  <path d="M 810.799938478554 1257.45 L 813.299938478554 1262.95 A 6.25 6.25 0 0 1 808.299938478554 1262.95 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="810.799938478554" cy="1257.45" r="1.5"/>
+  <text x='816.299938478554' y='1263.7' class='labeltext'>Andrea Hess</text>
+</g>
+  <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u10 r4 s30 s38 s49 s63 s68 s78 s85 s91 s97"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u4 r3 s27"/>
+  <path d="M 302.469305529904 107.586480034 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u8 r8 s21 s42"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u13 r8 s11 s44 s45 s59"/>
+  <path d="M 505.730093018779 189.753263087369 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u2 r4 s8 s22 s71 s94"/>
+  <path d="M 341.113962879297 95.2093694931161 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u7 r8 s63"/>
+  <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u10 r5 s39 s90"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u4 r4 s21 s23 s42 s83"/>
+  <path d="M 261.827485338495 136.337105341926 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u9 r8 s20 s45 s50 s79 s101"/>
+  <path d="M 489.911613455468 158.819501302268 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u3 r3 s99 s99"/>
+  <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u10 r6 s30 s39 s91 s97"/>
+  <path d="M 220.602692031339 215.04569943595 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u11 r3 s15 s95"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u4 r5 s12 s18 s58 s64 s65 s67 s81"/>
+  <path d="M 218.365111137156 247.276501102145 Q 366.623841924687 241.376096553868 255.146660795965 339.295982767838" class="relation u12 r2 s2"/>
+  <path d="M 416.505517146485 101.636036064294 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u5 r3 s51 s73 s74 s88 s88"/>
+  <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 494.111339885958 317.286595775897" class="relation u10 r7 s38"/>
+  <path d="M 220.602692031339 215.04569943595 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u11 r4 s35"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u4 r6 s12 s18 s58 s64 s65 s67 s81"/>
+  <path d="M 218.365111137156 247.276501102145 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u12 r3 s5 s32 s66 s96"/>
+  <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u10 r8 s49 s63 s68 s78 s85 s90"/>
+  <path d="M 489.911613455468 158.819501302268 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u3 r4 s48 s55 s69 s84"/>
+  <path d="M 416.505517146485 101.636036064294 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u5 r4 s34 s53 s72 s86"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 238.528568638908 316.256447717604" class="relation u13 r1 s25"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 494.111339885958 317.286595775897" class="relation u4 r7 s23"/>
+  <path d="M 373.846476692067 93.1758955567715 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u6 r3 s17"/>
+  <path d="M 218.365111137156 247.276501102145 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u12 r4 s4 s36"/>
+  <path d="M 513.921288933657 223.517537451796 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u1 r8 s3 s46 s47 s57 s89"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 255.146660795965 339.295982767838" class="relation u13 r2 s77"/>
+  <path d="M 373.846476692067 93.1758955567715 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u6 r4 s55 s61"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u4 r8 s21 s42 s83"/>
+  <path d="M 416.505517146485 101.636036064294 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u5 r5 s13 s24 s33 s40 s41 s54 s76 s82"/>
+  <path d="M 505.730093018779 189.753263087369 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u2 r8 s8 s22 s71 s94"/>
+  <path d="M 373.846476692067 93.1758955567715 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u6 r5 s93"/>
+  <path d="M 489.911613455468 158.819501302268 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u3 r6 s69"/>
+  <path d="M 302.469305529904 107.586480034 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u8 r3 s62"/>
+  <path d="M 220.602692031339 215.04569943595 Q 366.623841924687 241.376096553868 494.111339885958 317.286595775897" class="relation u11 r7 s35"/>
+  <path d="M 416.505517146485 101.636036064294 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u5 r6 s13 s24 s33 s40 s41 s54 s76 s82 s86"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u13 r3 s10 s28"/>
+  <path d="M 341.113962879297 95.2093694931161 Q 366.623841924687 241.376096553868 255.146660795965 339.295982767838" class="relation u7 r2 s2"/>
+  <path d="M 373.846476692067 93.1758955567715 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u6 r6 s93"/>
+  <path d="M 341.113962879297 95.2093694931161 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u7 r3 s32 s66 s75 s87"/>
+  <path d="M 302.469305529904 107.586480034 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u8 r4 s21 s42 s60 s102"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u13 r4 s11 s37 s44 s45 s59"/>
+  <path d="M 261.827485338495 136.337105341926 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u9 r3 s7 s26"/>
+  <path d="M 341.113962879297 95.2093694931161 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u7 r4 s63"/>
+  <path d="M 489.911613455468 158.819501302268 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u3 r8 s48 s55 s84"/>
+  <path d="M 261.827485338495 136.337105341926 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u9 r4 s45 s50 s79 s80 s92 s101"/>
+  <path d="M 416.505517146485 101.636036064294 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u5 r8 s34 s53 s72"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u13 r5 s19"/>
+  <path d="M 302.469305529904 107.586480034 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u8 r5 s9 s29 s31 s43 s56 s70 s98"/>
+  <path d="M 218.365111137156 247.276501102145 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u12 r8 s4 s36"/>
+  <path d="M 373.846476692067 93.1758955567715 Q 366.623841924687 241.376096553868 511.431307888275 273.722098312462" class="relation u6 r8 s55 s61"/>
+  <path d="M 461.435397444671 127.243564081992 Q 366.623841924687 241.376096553868 255.146660795965 339.295982767838" class="relation u4 r2 s52"/>
+  <path d="M 224.769955586956 284.88403789157 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u13 r6 s19 s37"/>
+  <path d="M 302.469305529904 107.586480034 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u8 r6 s9 s29 s31 s43 s56 s60 s70 s98 s102"/>
+  <path d="M 261.827485338495 136.337105341926 Q 366.623841924687 241.376096553868 410.946508104737 382.977534721898" class="relation u9 r5 s1 s6 s14 s20 s100 s100"/>
+  <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u10 r3 s16 s87"/>
+  <path d="M 513.921288933657 223.517537451796 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u1 r4 s3 s46 s47 s57 s89"/>
+  <path d="M 261.827485338495 136.337105341926 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u9 r6 s1 s6 s14 s80 s92 s100 s100"/>
 <g id='u1' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
-  <circle class='unit' cx="180.975295947766" cy="89.5542293761499" r="8"/>
-  <text x='180.975295947766' y='89.5542293761499' class='subjecticon number'><tspan class='normal' x='180.975295947766' y='91.9342293761499'>0</tspan><tspan class='special inactive' x='180.975295947766' y='91.9342293761499'></tspan></text>
+  <circle class='unit' cx="513.921288933657" cy="223.517537451796" r="12.9019607843137"/>
+  <text x='513.921288933657' y='223.517537451796' class='subjecticon number'><tspan class='normal' x='513.921288933657' y='225.897537451796'>10</tspan><tspan class='special inactive' x='513.921288933657' y='225.897537451796'></tspan></text>
 </g>
-  <text x='191.748210752245' y='90.6616661824048' class='right btext'>WebBank</text>
-  <text x='191.748210752245' y='90.6616661824048' class='right labeltext'>WebBank</text>
+  <text x='529.729456347937' y='224.964656397835' class='right btext'>Studienservicecenter Informatik</text>
+  <text x='529.729456347937' y='224.964656397835' class='right labeltext'>Studienservicecenter Informatik</text>
 <g id='u2' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
-  <circle class='unit' cx="157.860294445641" cy="56.8631898808684" r="23.0"/>
-  <text x='157.860294445641' y='56.8631898808684' class='subjecticon number'><tspan class='normal' x='157.860294445641' y='59.2431898808684'>3</tspan><tspan class='special inactive' x='157.860294445641' y='59.2431898808684'></tspan></text>
+  <circle class='unit' cx="505.730093018779" cy="189.753263087369" r="11.921568627451"/>
+  <text x='505.730093018779' y='189.753263087369' class='subjecticon number'><tspan class='normal' x='505.730093018779' y='192.133263087369'>8</tspan><tspan class='special inactive' x='505.730093018779' y='192.133263087369'></tspan></text>
 </g>
-  <text x='173.440102082457' y='34.6083608808303' class='right btext'>Marketing</text>
-  <text x='173.440102082457' y='34.6083608808303' class='right labeltext'>Marketing</text>
+  <text x='519.906857723083' y='188.605525236003' class='right btext'>Dekanat Informatik</text>
+  <text x='519.906857723083' y='188.605525236003' class='right labeltext'>Dekanat Informatik</text>
 <g id='u3' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
-  <circle class='unit' cx="95.8534129926766" cy="58.5723976958057" r="33.0"/>
-  <text x='95.8534129926766' y='58.5723976958057' class='subjecticon number'><tspan class='normal' x='95.8534129926766' y='60.9523976958057'>5</tspan><tspan class='special inactive' x='95.8534129926766' y='60.9523976958057'></tspan></text>
+  <circle class='unit' cx="489.911613455468" cy="158.819501302268" r="12.9019607843137"/>
+  <text x='489.911613455468' y='158.819501302268' class='subjecticon number'><tspan class='normal' x='489.911613455468' y='161.199501302268'>10</tspan><tspan class='special inactive' x='489.911613455468' y='161.199501302268'></tspan></text>
 </g>
-  <text x='73.3096496547323' y='28.9821492089934' class='left btext'>Accounting</text>
-  <text x='73.3096496547323' y='28.9821492089934' class='left labeltext'>Accounting</text>
+  <text x='503.632032919382' y='154.640838571807' class='right btext'>Future Communication</text>
+  <text x='503.632032919382' y='154.640838571807' class='right labeltext'>Future Communication</text>
+<g id='u4' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="461.435397444671" cy="127.243564081992" r="19.7647058823529"/>
+  <text x='461.435397444671' y='127.243564081992' class='subjecticon number'><tspan class='normal' x='461.435397444671' y='129.623564081992'>24</tspan><tspan class='special inactive' x='461.435397444671' y='129.623564081992'></tspan></text>
+</g>
+  <text x='477.064941910551' y='109.04033399098' class='right btext'>Theory and Applications of Algorithms</text>
+  <text x='477.064941910551' y='109.04033399098' class='right labeltext'>Theory and Applications of Algorithms</text>
+<g id='u5' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="416.505517146485" cy="101.636036064294" r="22.2156862745098"/>
+  <text x='416.505517146485' y='101.636036064294' class='subjecticon number'><tspan class='normal' x='416.505517146485' y='104.016036064294'>29</tspan><tspan class='special inactive' x='416.505517146485' y='104.016036064294'></tspan></text>
+</g>
+  <text x='426.974076256154' y='77.7133846674749' class='right btext'>Scientific Computing</text>
+  <text x='426.974076256154' y='77.7133846674749' class='right labeltext'>Scientific Computing</text>
+<g id='u6' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="373.846476692067" cy="93.1758955567715" r="11.4313725490196"/>
+  <text x='373.846476692067' y='93.1758955567715' class='subjecticon number'><tspan class='normal' x='373.846476692067' y='95.5558955567715'>7</tspan><tspan class='special inactive' x='373.846476692067' y='95.5558955567715'></tspan></text>
+</g>
+  <text x='377.402931746007' y='78.7580745681843' class='right btext'>Software Architectures</text>
+  <text x='377.402931746007' y='78.7580745681843' class='right labeltext'>Software Architectures</text>
+<g id='u7' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="341.113962879297" cy="95.2093694931161" r="11.4313725490196"/>
+  <text x='341.113962879297' y='95.2093694931161' class='subjecticon number'><tspan class='normal' x='341.113962879297' y='97.5893694931161'>7</tspan><tspan class='special inactive' x='341.113962879297' y='97.5893694931161'></tspan></text>
+</g>
+  <text x='336.148599604341' y='80.9482138884753' class='left btext'>Fachdidaktik</text>
+  <text x='336.148599604341' y='80.9482138884753' class='left labeltext'>Fachdidaktik</text>
+<g id='u8' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="302.469305529904" cy="107.586480034" r="19.2745098039216"/>
+  <text x='302.469305529904' y='107.586480034' class='subjecticon number'><tspan class='normal' x='302.469305529904' y='109.966480034'>23</tspan><tspan class='special inactive' x='302.469305529904' y='109.966480034'></tspan></text>
+</g>
+  <text x='291.135434580157' y='87.2067987027899' class='left btext'>Entertainment Computing</text>
+  <text x='291.135434580157' y='87.2067987027899' class='left labeltext'>Entertainment Computing</text>
+<g id='u9' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="261.827485338495" cy="136.337105341926" r="20.7450980392157"/>
+  <text x='261.827485338495' y='136.337105341926' class='subjecticon number'><tspan class='normal' x='261.827485338495' y='138.717105341926'>26</tspan><tspan class='special inactive' x='261.827485338495' y='138.717105341926'></tspan></text>
+</g>
+  <text x='244.175457538694' y='118.651153755102' class='left btext'>Multimedia Information Systems</text>
+  <text x='244.175457538694' y='118.651153755102' class='left labeltext'>Multimedia Information Systems</text>
+<g id='u10' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="232.770706150802" cy="177.354193488896" r="19.7647058823529"/>
+  <text x='232.770706150802' y='177.354193488896' class='subjecticon number'><tspan class='normal' x='232.770706150802' y='179.734193488896'>24</tspan><tspan class='special inactive' x='232.770706150802' y='179.734193488896'></tspan></text>
+</g>
+  <text x='211.940557485036' y='171.826040278933' class='left btext'>Knowledge Engineering</text>
+  <text x='211.940557485036' y='171.826040278933' class='left labeltext'>Knowledge Engineering</text>
+<g id='u11' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="220.602692031339" cy="215.04569943595" r="9.96078431372549"/>
+  <text x='220.602692031339' y='215.04569943595' class='subjecticon number'><tspan class='normal' x='220.602692031339' y='217.42569943595'>4</tspan><tspan class='special inactive' x='220.602692031339' y='217.42569943595'></tspan></text>
+</g>
+  <text x='207.8' y='216.278087181161' class='left btext'>Bioinformatics and Computational Biology</text>
+  <text x='207.8' y='216.278087181161' class='left labeltext'>Bioinformatics and Computational Biology</text>
+<g id='u12' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="218.365111137156" cy="247.276501102145" r="12.4117647058824"/>
+  <text x='218.365111137156' y='247.276501102145' class='subjecticon number'><tspan class='normal' x='218.365111137156' y='249.656501102145'>9</tspan><tspan class='special inactive' x='218.365111137156' y='249.656501102145'></tspan></text>
+</g>
+  <text x='202.963164160074' y='253.720074087442' class='left btext'>Data Analytics and Computing</text>
+  <text x='202.963164160074' y='253.720074087442' class='left labeltext'>Data Analytics and Computing</text>
+<g id='u13' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <circle class='unit' cx="224.769955586956" cy="284.88403789157" r="15.843137254902"/>
+  <text x='224.769955586956' y='284.88403789157' class='subjecticon number'><tspan class='normal' x='224.769955586956' y='287.26403789157'>16</tspan><tspan class='special inactive' x='224.769955586956' y='287.26403789157'></tspan></text>
+</g>
+  <text x='206.623239615937' y='295.479680298271' class='left btext'>Workflow Systems and Technology</text>
+  <text x='206.623239615937' y='295.479680298271' class='left labeltext'>Workflow Systems and Technology</text>
 <g id='r1' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
-  <circle class='role' cx="75.7121640071128" cy="117.241851657626" r="23.0"/>
-  <text x='75.7121640071128' y='117.241851657626' class='subjecticon number'><tspan class='normal' x='75.7121640071128' y='119.621851657626'>3</tspan><tspan class='special inactive' x='75.7121640071128' y='119.621851657626'></tspan></text>
+  <circle class='role' cx="238.528568638908" cy="316.256447717604" r="8.49019607843137"/>
+  <text x='238.528568638908' y='316.256447717604' class='subjecticon number'><tspan class='normal' x='238.528568638908' y='318.636447717604'>1</tspan><tspan class='special inactive' x='238.528568638908' y='318.636447717604'></tspan></text>
 </g>
-  <text x='50.58' y='129.450231349069' class='left btext'>Secretary</text>
-  <text x='50.58' y='129.450231349069' class='left labeltext'>Secretary</text>
+  <text x='228.198857100623' y='326.491159868466' class='left btext'>Senior Lecturer</text>
+  <text x='228.198857100623' y='326.491159868466' class='left labeltext'>Senior Lecturer</text>
 <g id='r2' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
-  <circle class='role' cx="109.003814977652" cy="153.40622504522" r="18.0"/>
-  <text x='109.003814977652' y='153.40622504522' class='subjecticon number'><tspan class='normal' x='109.003814977652' y='155.78622504522'>2</tspan><tspan class='special inactive' x='109.003814977652' y='155.78622504522'></tspan></text>
+  <circle class='role' cx="255.146660795965" cy="339.295982767838" r="9.96078431372549"/>
+  <text x='255.146660795965' y='339.295982767838' class='subjecticon number'><tspan class='normal' x='255.146660795965' y='341.675982767838'>4</tspan><tspan class='special inactive' x='255.146660795965' y='341.675982767838'></tspan></text>
 </g>
-  <text x='99.6923389841822' y='182.163427386767' class='left btext'>Junior Accountant</text>
-  <text x='99.6923389841822' y='182.163427386767' class='left labeltext'>Junior Accountant</text>
+  <text x='244.662974522265' y='351.819540701058' class='left btext'>Ass.Prof.</text>
+  <text x='244.662974522265' y='351.819540701058' class='left labeltext'>Ass.Prof.</text>
 <g id='r3' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
-  <circle class='role' cx="153.55482878301" cy="150.537568632203" r="18.0"/>
-  <text x='153.55482878301' y='150.537568632203' class='subjecticon number'><tspan class='normal' x='153.55482878301' y='152.917568632203'>2</tspan><tspan class='special inactive' x='153.55482878301' y='152.917568632203'></tspan></text>
+  <circle class='role' cx="285.843400895224" cy="365.83487035326" r="20.7450980392157"/>
+  <text x='285.843400895224' y='365.83487035326' class='subjecticon number'><tspan class='normal' x='285.843400895224' y='368.21487035326'>26</tspan><tspan class='special inactive' x='285.843400895224' y='368.21487035326'></tspan></text>
 </g>
-  <text x='164.976104124371' y='178.346123614507' class='right btext'>Analyst</text>
-  <text x='164.976104124371' y='178.346123614507' class='right labeltext'>Analyst</text>
+  <text x='271.54914118811' y='395.135984982068' class='left btext'>Univ.Prof.</text>
+  <text x='271.54914118811' y='395.135984982068' class='left labeltext'>Univ.Prof.</text>
 <g id='r4' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
-  <circle class='role' cx="179.571133759559" cy="120.104704273216" r="13.0"/>
-  <text x='179.571133759559' y='120.104704273216' class='subjecticon number'><tspan class='normal' x='179.571133759559' y='122.484704273216'>1</tspan><tspan class='special inactive' x='179.571133759559' y='122.484704273216'></tspan></text>
+  <circle class='role' cx="345.024394812872" cy="388.171634336958" r="33.0"/>
+  <text x='345.024394812872' y='388.171634336958' class='subjecticon number'><tspan class='normal' x='345.024394812872' y='390.551634336958'>51</tspan><tspan class='special inactive' x='345.024394812872' y='390.551634336958'></tspan></text>
 </g>
-  <text x='194.866757901667' y='130.275797372877' class='right btext'>Senior Accountant</text>
-  <text x='194.866757901667' y='130.275797372877' class='right labeltext'>Senior Accountant</text>
+  <text x='337.220509475243' y='432.720105750837' class='left btext'>Regular</text>
+  <text x='337.220509475243' y='432.720105750837' class='left labeltext'>Regular</text>
+<g id='r5' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <circle class='role' cx="410.946508104737" cy="382.977534721898" r="23.6862745098039"/>
+  <text x='410.946508104737' y='382.977534721898' class='subjecticon number'><tspan class='normal' x='410.946508104737' y='385.357534721898'>32</tspan><tspan class='special inactive' x='410.946508104737' y='385.357534721898'></tspan></text>
+</g>
+  <text x='421.02203349279' y='417.482324936293' class='right btext'>Project</text>
+  <text x='421.02203349279' y='417.482324936293' class='right labeltext'>Project</text>
+<g id='r6' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <circle class='role' cx="464.064047363052" cy="353.272800672854" r="27.6078431372549"/>
+  <text x='464.064047363052' y='353.272800672854' class='subjecticon number'><tspan class='normal' x='464.064047363052' y='355.652800672854'>40</tspan><tspan class='special inactive' x='464.064047363052' y='355.652800672854'></tspan></text>
+</g>
+  <text x='485.194419906096' y='385.993045487498' class='right btext'>Prae.Doc.</text>
+  <text x='485.194419906096' y='385.993045487498' class='right labeltext'>Prae.Doc.</text>
+<g id='r7' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <circle class='role' cx="494.111339885958" cy="317.286595775897" r="9.47058823529412"/>
+  <text x='494.111339885958' y='317.286595775897' class='subjecticon number'><tspan class='normal' x='494.111339885958' y='319.666595775897'>3</tspan><tspan class='special inactive' x='494.111339885958' y='319.666595775897'></tspan></text>
+</g>
+  <text x='505.248645195784' y='328.081830942239' class='right btext'>Post.Doc.</text>
+  <text x='505.248645195784' y='328.081830942239' class='right labeltext'>Post.Doc.</text>
+<g id='r8' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <circle class='role' cx="511.431307888275" cy="273.722098312462" r="27.6078431372549"/>
+  <text x='511.431307888275' y='273.722098312462' class='subjecticon number'><tspan class='normal' x='511.431307888275' y='276.102098312462'>40</tspan><tspan class='special inactive' x='511.431307888275' y='276.102098312462'></tspan></text>
+</g>
+  <text x='541.37514788864' y='285.690610481263' class='right btext'>Staff</text>
+  <text x='541.37514788864' y='285.690610481263' class='right labeltext'>Staff</text>
 </svg>
