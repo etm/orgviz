@@ -246,9 +246,11 @@ s.add_css '.unit.connect.highlight', <<-end
   stroke-opacity: 1;
 end
 s.add_css '.role.connect.highlight', <<-end
+  stroke: #a40000;
   stroke-opacity: 1;
 end
 s.add_css '.connect.inactive', <<-end
+  stroke: #a40000;
   stroke-opacity: 0.1;
 end
 s.add_css '.relation', <<-end

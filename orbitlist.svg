@@ -81,9 +81,11 @@
         stroke-opacity: 1;
       }
       .role.connect.highlight {
+        stroke: #a40000;
         stroke-opacity: 1;
       }
       .connect.inactive {
+        stroke: #a40000;
         stroke-opacity: 0.1;
       }
       .relation {

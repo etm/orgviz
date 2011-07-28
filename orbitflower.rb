@@ -27,7 +27,7 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_textrot => 0, :text_cls => nil, :shortid => '')
 gw.rank_long!
 puts gw.debug if debug
 
@@ -103,20 +103,28 @@ gw.nodes.each do |n|
   n.text_x,n.text_y = SVG::circle_point(center_x,center_y,radius + n.radius,n.angle)
   if n.angle >= 0 && n.angle < 45
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += textgap
+    n.text_textrot = -n.angle
   elsif n.angle >= 45 && n.angle < 90
     n.text_cls = 'right'; n.text_x += textgap; n.text_y -= textgap
+    n.text_textrot = -n.angle
   elsif n.angle >= 90 && n.angle < 135
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y -= textgap
+    n.text_textrot = 180-n.angle
   elsif n.angle >= 135 && n.angle < 180
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += textgap
+    n.text_textrot = 180-n.angle
   elsif n.angle >= 180 && n.angle < 225
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight / 2
+    n.text_textrot = 180-n.angle
   elsif n.angle >= 225 && n.angle < 270
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight
+    n.text_textrot = 180-n.angle
   elsif n.angle >= 270 && n.angle < 315
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight
+    n.text_textrot = -n.angle
   elsif n.angle >= 315 && n.angle < 360
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight / 2
+    n.text_textrot = -n.angle
   end
 
   ### shift center if text is not visible
@@ -306,9 +314,11 @@ s.add_css '.role.connect', <<-end
   stroke-width:1;
 end
 s.add_css '.unit.connect.highlight', <<-end
+  stroke: #a40000;
   stroke-opacity: 1;
 end
 s.add_css '.role.connect.highlight', <<-end
+  stroke: #a40000;
   stroke-opacity: 1;
 end
 s.add_css '.connect.inactive', <<-end
@@ -432,10 +442,10 @@ gw.nodes.each do |n|
       s.add_tspan(:x => x,:y => y + n.theight * 0.2,:cls => 'special inactive') { '' }
     end  
   end
-  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext' do
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext', :transform => "rotate(#{n.text_textrot} #{n.text_x} #{n.text_y})" do
     n.id
   end
-  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext' do
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext', :transform => "rotate(#{n.text_textrot} #{n.text_x} #{n.text_y})" do
     n.id
   end
 end
