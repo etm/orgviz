@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<organisation xmlns="http://cpee.org/ns/organisation/1.0">
+  <units>
+    <unit id="Dekanat Informatik">
+      <permissions/>
+    </unit>
+    <unit id="Studienservicecenter Informatik">
+      <permissions/>
+    </unit>
+    <unit id="Fachdidaktik">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Theory and Applications of Algorithms">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Scientific Computing">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Software Architecture">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Future Communication">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Entertainment Computing">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Multimedia Information Systems">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Knowledge Engineering">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Workflow Systems and Technology">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Data Analytics and Computing">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Bioinformatics and Computational Biology">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+  </units>
+  <roles>
+    <role id="Science">
+      <permissions/>
+    </role>
+    <role id="Teaching">
+      <permissions/>
+    </role>
+    <role id="Administration">
+      <permissions/>
+    </role>
+    <role id="Project">
+      <parent>Science</parent>
+      <parent>Administration</parent>
+      <permissions/>
+    </role>
+    <role id="Senior Lecturer">
+      <parent>Teaching</parent>
+      <permissions/>
+    </role>
+    <role id="Univ.Prof.">
+      <parent>Science</parent>
+      <parent>Teaching</parent>
+      <permissions/>
+    </role>
+    <role id="Post.Doc.">
+      <parent>Science</parent>
+      <parent>Teaching</parent>
+      <parent>Project</parent>
+      <permissions/>
+    </role>
+    <role id="Prae.Doc.">
+      <parent>Science</parent>
+      <parent>Teaching</parent>
+      <parent>Project</parent>
+      <permissions/>
+    </role>
+    <role id="Staff">
+      <parent>Project</parent>
+      <parent>Administration</parent>
+      <permissions/>
+    </role>
+  </roles>
+  <subjects/>
+</organisation>
