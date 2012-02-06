@@ -134,7 +134,6 @@ s.add_js <<-end
     changetspans(tspans,'1','');
     toggle(togglers,'highlight');
     toggle($(nid).find('.subjecticon'),'highlight');
-
   }
 
   function ur_relationstoggle(nid){
@@ -160,7 +159,7 @@ s.add_js <<-end
     subjects = _.map(subjects, function(d){ return '#' + d; });
     toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
     changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
-  
+
     $.each($('.connect.f' + $(nid).attr('id')),function(a,b){
       toggle($(b),'highlight');
     });
@@ -371,7 +370,7 @@ gw.subjects.each do |u|
     subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][1] << u.id
     maxsubjectintensity = subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] if subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] > maxsubjectintensity
   end
-end 
+end
 subjectintensity.each do |key,ui|
   opacity = 2.9 / maxsubjectintensity * ui[0] + 0.5
   bpointx = (ui[2]+ui[4])*0.5

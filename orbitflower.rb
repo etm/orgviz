@@ -27,7 +27,7 @@ end
 fname = ARGV[0] # }}}
 
 ### GraphWorker
-gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_textrot => 0, :text_cls => nil, :shortid => '')
+gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
 gw.rank_long!
 puts gw.debug if debug
 
@@ -103,28 +103,20 @@ gw.nodes.each do |n|
   n.text_x,n.text_y = SVG::circle_point(center_x,center_y,radius + n.radius,n.angle)
   if n.angle >= 0 && n.angle < 45
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += textgap
-    n.text_textrot = -n.angle
   elsif n.angle >= 45 && n.angle < 90
     n.text_cls = 'right'; n.text_x += textgap; n.text_y -= textgap
-    n.text_textrot = -n.angle
   elsif n.angle >= 90 && n.angle < 135
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y -= textgap
-    n.text_textrot = 180-n.angle
   elsif n.angle >= 135 && n.angle < 180
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += textgap
-    n.text_textrot = 180-n.angle
   elsif n.angle >= 180 && n.angle < 225
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight / 2
-    n.text_textrot = 180-n.angle
   elsif n.angle >= 225 && n.angle < 270
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight 
-    n.text_textrot = 180-n.angle
   elsif n.angle >= 270 && n.angle < 315
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight 
-    n.text_textrot = -n.angle
   elsif n.angle >= 315 && n.angle < 360
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight / 2
-    n.text_textrot = -n.angle
   end
 
   ### shift center if text is not visible
@@ -153,7 +145,7 @@ s.add_js <<-end
   }  
   function subjectnumberstoggle() {
     toggle($('.subjecticon.number tspan'),'inactive');
-  }  
+  }
   function orbittoggle() {
     toggle($('.connect' ),'inactive');
   }  
@@ -181,6 +173,8 @@ s.add_js <<-end
       u = RegExp.$1;
       r = RegExp.$2;
       togglers.push(b);
+      togglers.push('#' + r + ' .subjecticon');
+      togglers.push('#' + u + ' .subjecticon');
       togglers.push('#' + r + ' .role');
       togglers.push('#' + u + ' .unit');
       tspans.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
@@ -202,7 +196,6 @@ s.add_js <<-end
         $('.connect.f'+b+'.t'+d).toggleClass('highlight');
       });
     });
-
     changetspans(tspans,'1','');
     toggle(togglers,'highlight');
     toggle($(nid).find('.subjecticon'),'highlight');
@@ -231,7 +224,7 @@ s.add_js <<-end
     subjects = _.map(subjects, function(d){ return '#' + d; });
     toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
     changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
-    
+
     $.each($('.connect.f' + $(nid).attr('id')),function(a,b){
       toggle($(b),'highlight');
     });
@@ -411,7 +404,7 @@ gw.subjects.each do |u|
     subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][1] << u.id
     maxsubjectintensity = subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] if subjectintensity["#{r.unit.shortid}--#{r.role.shortid}"][0] > maxsubjectintensity
   end
-end  
+end
 subjectintensity.each do |key,ui|
   opacity = 2.9 / maxsubjectintensity * ui[0] + 0.5
   s.add_path("M #{ui[2]} #{ui[3]} Q #{center_x} #{center_y} #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
@@ -424,7 +417,7 @@ subjectintensity.each do |key,ui|
     stroke-width:1;
     stroke: #a40000;
   end
-end  
+end
 
 defaultcircle = false
 gw.nodes.each do |n|
@@ -442,10 +435,10 @@ gw.nodes.each do |n|
       s.add_tspan(:x => x,:y => y + n.theight * 0.2,:cls => 'special inactive') { '' }
     end  
   end
-  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext', :transform => "rotate(#{n.text_textrot} #{n.text_x} #{n.text_y})" do
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext' do
     n.id
   end
-  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext', :transform => "rotate(#{n.text_textrot} #{n.text_x} #{n.text_y})" do
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext' do
     n.id
   end
 end
