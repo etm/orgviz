@@ -117,10 +117,10 @@ gw.nodes.each do |n|
     n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight / 2
     n.text_textrot = 180-n.angle
   elsif n.angle >= 225 && n.angle < 270
-    n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight
+    n.text_cls = 'left'; n.text_x -= textgap; n.text_y += n.theight 
     n.text_textrot = 180-n.angle
   elsif n.angle >= 270 && n.angle < 315
-    n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight
+    n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight 
     n.text_textrot = -n.angle
   elsif n.angle >= 315 && n.angle < 360
     n.text_cls = 'right'; n.text_x += textgap; n.text_y += n.theight / 2
