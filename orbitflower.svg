@@ -731,512 +731,512 @@
   <path d="M 220.602692031339 215.04569943595 L 153.681951943378 202.978614200503 A 10 10 0 0 1 145.831991389509 191.405146710807 A 226.376096553868 226.376096553868 0 0 1 575.171922074677 153.320231577598 A 10 10 0 0 1 569.481770641355 166.094784685172 L 505.730093018779 189.753263087369" class="unit connect fu2 tu11" id="o9"/>
   <path d="M 218.365111137156 247.276501102145 L 145.422854271944 250.179458802396 A 10 10 0 0 1 135.249116480827 240.579552592017 A 231.376096553868 231.376096553868 0 0 1 579.863969726973 151.578847423568 A 10 10 0 0 1 574.169393995956 164.355190685011 L 505.730093018779 189.753263087369" class="unit connect fu2 tu12" id="o10"/>
   <path d="M 224.769955586956 284.88403789157 L 150.198623739538 307.755777364166 A 10 10 0 0 1 137.908995868695 301.068459680382 A 236.376096553868 236.376096553868 0 0 1 584.555831283995 149.837541638805 A 10 10 0 0 1 578.857017350557 162.615596684849 L 505.730093018779 189.753263087369" class="unit connect fu2 tu13" id="o11"/>
-<g id='s1' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s1' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 6.5 L 694.499456347937 12.0 A 6.25 6.25 0 0 1 689.499456347937 12.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="6.5" r="1.5"/>
   <text x='697.499456347937' y='12.75' class='labeltext'>Elaheh Momeni Roochi</text>
 </g>
-<g id='s2' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s2' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 18.4 L 694.499456347937 23.9 A 6.25 6.25 0 0 1 689.499456347937 23.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="18.4" r="1.5"/>
   <text x='697.499456347937' y='24.65' class='labeltext'>Christian Cenker</text>
 </g>
-<g id='s3' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s3' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 30.3 L 694.499456347937 35.8 A 6.25 6.25 0 0 1 689.499456347937 35.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="30.3" r="1.5"/>
   <text x='697.499456347937' y='36.55' class='labeltext'>Doris Aberham</text>
 </g>
-<g id='s4' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s4' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 42.2 L 694.499456347937 47.7 A 6.25 6.25 0 0 1 689.499456347937 47.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="42.2" r="1.5"/>
   <text x='697.499456347937' y='48.45' class='labeltext'>Ewald Hellerschmid</text>
 </g>
-<g id='s5' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s5' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 54.1 L 694.499456347937 59.6 A 6.25 6.25 0 0 1 689.499456347937 59.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="54.1" r="1.5"/>
   <text x='697.499456347937' y='60.35' class='labeltext'>Karl Anton Fröschl</text>
 </g>
-<g id='s6' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s6' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 66.0 L 694.499456347937 71.5 A 6.25 6.25 0 0 1 689.499456347937 71.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="66.0" r="1.5"/>
   <text x='697.499456347937' y='72.25' class='labeltext'>Stefan Schiebeck</text>
 </g>
-<g id='s7' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s7' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 77.9 L 694.499456347937 83.4 A 6.25 6.25 0 0 1 689.499456347937 83.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="77.9" r="1.5"/>
   <text x='697.499456347937' y='84.15' class='labeltext'>Gerald Quirchmayr</text>
 </g>
-<g id='s8' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s8' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 89.8 L 694.499456347937 95.3 A 6.25 6.25 0 0 1 689.499456347937 95.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="89.8" r="1.5"/>
   <text x='697.499456347937' y='96.05' class='labeltext'>Werner Schröttner</text>
 </g>
-<g id='s9' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s9' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 101.7 L 694.499456347937 107.2 A 6.25 6.25 0 0 1 689.499456347937 107.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="101.7" r="1.5"/>
   <text x='697.499456347937' y='107.95' class='labeltext'>Benjamin Kitzinger</text>
 </g>
-<g id='s10' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s10' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 113.6 L 694.499456347937 119.1 A 6.25 6.25 0 0 1 689.499456347937 119.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="113.6" r="1.5"/>
   <text x='697.499456347937' y='119.85' class='labeltext'>Stefanie Rinderle-Ma</text>
 </g>
-<g id='s11' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s11' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 125.5 L 694.499456347937 131.0 A 6.25 6.25 0 0 1 689.499456347937 131.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="125.5" r="1.5"/>
   <text x='697.499456347937' y='131.75' class='labeltext'>Monika Hofer-Mozelt</text>
 </g>
-<g id='s12' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s12' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 137.4 L 694.499456347937 142.9 A 6.25 6.25 0 0 1 689.499456347937 142.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="137.4" r="1.5"/>
   <text x='697.499456347937' y='143.65' class='labeltext'>Angelina Vidali</text>
 </g>
-<g id='s13' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s13' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 149.3 L 694.499456347937 154.8 A 6.25 6.25 0 0 1 689.499456347937 154.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="149.3" r="1.5"/>
   <text x='697.499456347937' y='155.55' class='labeltext'>Martin Wimmer</text>
 </g>
-<g id='s14' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s14' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 161.2 L 694.499456347937 166.7 A 6.25 6.25 0 0 1 689.499456347937 166.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="161.2" r="1.5"/>
   <text x='697.499456347937' y='167.45' class='labeltext'>Bernhard Haslhofer</text>
 </g>
-<g id='s15' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s15' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 173.1 L 694.499456347937 178.6 A 6.25 6.25 0 0 1 689.499456347937 178.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="173.1" r="1.5"/>
   <text x='697.499456347937' y='179.35' class='labeltext'>Arndt von Haeseler</text>
 </g>
-<g id='s16' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s16' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 185.0 L 694.499456347937 190.5 A 6.25 6.25 0 0 1 689.499456347937 190.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="185.0" r="1.5"/>
   <text x='697.499456347937' y='191.25' class='labeltext'>Dimitris Karagiannis</text>
 </g>
-<g id='s17' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s17' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 196.9 L 694.499456347937 202.4 A 6.25 6.25 0 0 1 689.499456347937 202.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="196.9" r="1.5"/>
   <text x='697.499456347937' y='203.15' class='labeltext'>Uwe Zdun</text>
 </g>
-<g id='s18' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s18' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 208.8 L 694.499456347937 214.3 A 6.25 6.25 0 0 1 689.499456347937 214.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="208.8" r="1.5"/>
   <text x='697.499456347937' y='215.05' class='labeltext'>Manfred Mücke</text>
 </g>
-<g id='s19' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s19' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 220.7 L 694.499456347937 226.2 A 6.25 6.25 0 0 1 689.499456347937 226.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="220.7" r="1.5"/>
   <text x='697.499456347937' y='226.95' class='labeltext'>Simone Kriglstein</text>
 </g>
-<g id='s20' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s20' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 232.6 L 694.499456347937 238.1 A 6.25 6.25 0 0 1 689.499456347937 238.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="232.6" r="1.5"/>
   <text x='697.499456347937' y='238.85' class='labeltext'>Manuela Schena</text>
 </g>
-<g id='s21' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s21' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 244.5 L 694.499456347937 250.0 A 6.25 6.25 0 0 1 689.499456347937 250.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="244.5" r="1.5"/>
   <text x='697.499456347937' y='250.75' class='labeltext'>Ewald Hotop</text>
 </g>
-<g id='s22' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s22' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 256.4 L 694.499456347937 261.9 A 6.25 6.25 0 0 1 689.499456347937 261.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="256.4" r="1.5"/>
   <text x='697.499456347937' y='262.65' class='labeltext'>Heinz Achtsnit</text>
 </g>
-<g id='s23' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s23' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 268.3 L 694.499456347937 273.8 A 6.25 6.25 0 0 1 689.499456347937 273.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="268.3" r="1.5"/>
   <text x='697.499456347937' y='274.55' class='labeltext'>Danupon Nanongkai</text>
 </g>
-<g id='s24' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s24' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 280.2 L 694.499456347937 285.7 A 6.25 6.25 0 0 1 689.499456347937 285.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="280.2" r="1.5"/>
   <text x='697.499456347937' y='286.45' class='labeltext'>Sabri Pllana</text>
 </g>
-<g id='s25' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s25' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 292.1 L 694.499456347937 297.6 A 6.25 6.25 0 0 1 689.499456347937 297.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="292.1" r="1.5"/>
   <text x='697.499456347937' y='298.35' class='labeltext'>Helmut Wanek</text>
 </g>
-<g id='s26' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s26' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 304.0 L 694.499456347937 309.5 A 6.25 6.25 0 0 1 689.499456347937 309.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="304.0" r="1.5"/>
   <text x='697.499456347937' y='310.25' class='labeltext'>Wolfgang Klas</text>
 </g>
-<g id='s27' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s27' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 315.9 L 694.499456347937 321.4 A 6.25 6.25 0 0 1 689.499456347937 321.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="315.9" r="1.5"/>
   <text x='697.499456347937' y='322.15' class='labeltext'>Monika Henzinger</text>
 </g>
-<g id='s28' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s28' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 327.8 L 694.499456347937 333.3 A 6.25 6.25 0 0 1 689.499456347937 333.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="327.8" r="1.5"/>
   <text x='697.499456347937' y='334.05' class='labeltext'>Erich Schikuta</text>
 </g>
-<g id='s29' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s29' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 339.7 L 694.499456347937 345.2 A 6.25 6.25 0 0 1 689.499456347937 345.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="339.7" r="1.5"/>
   <text x='697.499456347937' y='345.95' class='labeltext'>Christoph Czepa</text>
 </g>
-<g id='s30' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s30' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 351.6 L 694.499456347937 357.1 A 6.25 6.25 0 0 1 689.499456347937 357.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="351.6" r="1.5"/>
   <text x='697.499456347937' y='357.85' class='labeltext'>Margit Schwab</text>
 </g>
-<g id='s31' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s31' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 363.5 L 694.499456347937 369.0 A 6.25 6.25 0 0 1 689.499456347937 369.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="363.5" r="1.5"/>
   <text x='697.499456347937' y='369.75' class='labeltext'>Matej Nezveda</text>
 </g>
-<g id='s32' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s32' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 375.4 L 694.499456347937 380.9 A 6.25 6.25 0 0 1 689.499456347937 380.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="375.4" r="1.5"/>
   <text x='697.499456347937' y='381.65' class='labeltext'>Gabriele Uchida</text>
 </g>
-<g id='s33' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s33' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 387.3 L 694.499456347937 392.8 A 6.25 6.25 0 0 1 689.499456347937 392.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="387.3" r="1.5"/>
   <text x='697.499456347937' y='393.55' class='labeltext'>Erich Marth</text>
 </g>
-<g id='s34' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s34' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 399.2 L 694.499456347937 404.7 A 6.25 6.25 0 0 1 689.499456347937 404.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="399.2" r="1.5"/>
   <text x='697.499456347937' y='405.45' class='labeltext'>Ludovit Lifka</text>
 </g>
-<g id='s35' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s35' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 411.1 L 694.499456347937 416.6 A 6.25 6.25 0 0 1 689.499456347937 416.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="411.1" r="1.5"/>
   <text x='697.499456347937' y='417.35' class='labeltext'>Sven Findeiß</text>
 </g>
-<g id='s36' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s36' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 423.0 L 694.499456347937 428.5 A 6.25 6.25 0 0 1 689.499456347937 428.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="423.0" r="1.5"/>
   <text x='697.499456347937' y='429.25' class='labeltext'>Michaela Parzer</text>
 </g>
-<g id='s37' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s37' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 434.9 L 694.499456347937 440.4 A 6.25 6.25 0 0 1 689.499456347937 440.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="434.9" r="1.5"/>
   <text x='697.499456347937' y='441.15' class='labeltext'>Peter Beran</text>
 </g>
-<g id='s38' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s38' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 446.8 L 694.499456347937 452.3 A 6.25 6.25 0 0 1 689.499456347937 452.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="446.8" r="1.5"/>
   <text x='697.499456347937' y='453.05' class='labeltext'>Hans-Georg Fill</text>
 </g>
-<g id='s39' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s39' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 458.7 L 694.499456347937 464.2 A 6.25 6.25 0 0 1 689.499456347937 464.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="458.7" r="1.5"/>
   <text x='697.499456347937' y='464.95' class='labeltext'>Patrik Burzynski</text>
 </g>
-<g id='s40' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s40' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 470.6 L 694.499456347937 476.1 A 6.25 6.25 0 0 1 689.499456347937 476.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="470.6" r="1.5"/>
   <text x='697.499456347937' y='476.85' class='labeltext'>Enes Bajrovic</text>
 </g>
-<g id='s41' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s41' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 482.5 L 694.499456347937 488.0 A 6.25 6.25 0 0 1 689.499456347937 488.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="482.5" r="1.5"/>
   <text x='697.499456347937' y='488.75' class='labeltext'>Ibrahim Elsayed</text>
 </g>
-<g id='s42' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s42' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 494.4 L 694.499456347937 499.9 A 6.25 6.25 0 0 1 689.499456347937 499.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="494.4" r="1.5"/>
   <text x='697.499456347937' y='500.65' class='labeltext'>Tanja Schwind</text>
 </g>
-<g id='s43' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s43' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 506.3 L 694.499456347937 511.8 A 6.25 6.25 0 0 1 689.499456347937 511.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="506.3" r="1.5"/>
   <text x='697.499456347937' y='512.55' class='labeltext'>Shelley Buchinger</text>
 </g>
-<g id='s44' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s44' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 518.2 L 694.499456347937 523.7 A 6.25 6.25 0 0 1 689.499456347937 523.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="518.2" r="1.5"/>
   <text x='697.499456347937' y='524.45' class='labeltext'>Andreas Wöber</text>
 </g>
-<g id='s45' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s45' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 530.1 L 694.499456347937 535.6 A 6.25 6.25 0 0 1 689.499456347937 535.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="530.1" r="1.5"/>
   <text x='697.499456347937' y='536.35' class='labeltext'>Ramona Bruckner</text>
 </g>
-<g id='s46' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s46' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 542.0 L 694.499456347937 547.5 A 6.25 6.25 0 0 1 689.499456347937 547.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="542.0" r="1.5"/>
   <text x='697.499456347937' y='548.25' class='labeltext'>Katharina Funke-Kaiser</text>
 </g>
-<g id='s47' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s47' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 553.9 L 694.499456347937 559.4 A 6.25 6.25 0 0 1 689.499456347937 559.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="553.9" r="1.5"/>
   <text x='697.499456347937' y='560.15' class='labeltext'>Melanie Neumeister</text>
 </g>
-<g id='s48' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s48' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 565.799999999999 L 694.499456347937 571.299999999999 A 6.25 6.25 0 0 1 689.499456347937 571.299999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="565.799999999999" r="1.5"/>
   <text x='697.499456347937' y='572.049999999999' class='labeltext'>Bernhard Gruber</text>
 </g>
-<g id='s49' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s49' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 577.699999999999 L 694.499456347937 583.199999999999 A 6.25 6.25 0 0 1 689.499456347937 583.199999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="577.699999999999" r="1.5"/>
   <text x='697.499456347937' y='583.949999999999' class='labeltext'>Xiulian Benesch</text>
 </g>
-<g id='s50' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s50' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 589.599999999999 L 694.499456347937 595.099999999999 A 6.25 6.25 0 0 1 689.499456347937 595.099999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="589.599999999999" r="1.5"/>
   <text x='697.499456347937' y='595.849999999999' class='labeltext'>Diana Schobl</text>
 </g>
-<g id='s51' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s51' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 601.499999999999 L 694.499456347937 606.999999999999 A 6.25 6.25 0 0 1 689.499456347937 606.999999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="601.499999999999" r="1.5"/>
   <text x='697.499456347937' y='607.749999999999' class='labeltext'>Eduard Mehofer</text>
 </g>
-<g id='s52' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s52' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 613.399999999999 L 694.499456347937 618.899999999999 A 6.25 6.25 0 0 1 689.499456347937 618.899999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="613.399999999999" r="1.5"/>
   <text x='697.499456347937' y='619.649999999999' class='labeltext'>Wilfried Gansterer</text>
 </g>
-<g id='s53' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s53' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 625.299999999999 L 694.499456347937 630.799999999999 A 6.25 6.25 0 0 1 689.499456347937 630.799999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="625.299999999999" r="1.5"/>
   <text x='697.499456347937' y='631.549999999999' class='labeltext'>Martin Paul</text>
 </g>
-<g id='s54' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s54' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 637.199999999999 L 694.499456347937 642.699999999999 A 6.25 6.25 0 0 1 689.499456347937 642.699999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="637.199999999999" r="1.5"/>
   <text x='697.499456347937' y='643.449999999999' class='labeltext'>Martin Sandrieser</text>
 </g>
-<g id='s55' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s55' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 649.099999999999 L 694.499456347937 654.599999999999 A 6.25 6.25 0 0 1 689.499456347937 654.599999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="649.099999999999" r="1.5"/>
   <text x='697.499456347937' y='655.349999999999' class='labeltext'>Jamila Baier-Mathews</text>
 </g>
-<g id='s56' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s56' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 660.999999999999 L 694.499456347937 666.499999999999 A 6.25 6.25 0 0 1 689.499456347937 666.499999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="660.999999999999" r="1.5"/>
   <text x='697.499456347937' y='667.249999999999' class='labeltext'>Patrik Hummelbrunner</text>
 </g>
-<g id='s57' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s57' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 672.899999999999 L 694.499456347937 678.399999999999 A 6.25 6.25 0 0 1 689.499456347937 678.399999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="672.899999999999" r="1.5"/>
   <text x='697.499456347937' y='679.149999999999' class='labeltext'>Brigitte Heichinger</text>
 </g>
-<g id='s58' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s58' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 684.799999999999 L 694.499456347937 690.299999999999 A 6.25 6.25 0 0 1 689.499456347937 690.299999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="684.799999999999" r="1.5"/>
   <text x='697.499456347937' y='691.049999999999' class='labeltext'>Martin Starnberger</text>
 </g>
-<g id='s59' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s59' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 696.699999999999 L 694.499456347937 702.199999999999 A 6.25 6.25 0 0 1 689.499456347937 702.199999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="696.699999999999" r="1.5"/>
   <text x='697.499456347937' y='702.949999999999' class='labeltext'>Axel Kittenberger</text>
 </g>
-<g id='s60' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s60' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 708.599999999999 L 694.499456347937 714.099999999999 A 6.25 6.25 0 0 1 689.499456347937 714.099999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="708.599999999999" r="1.5"/>
   <text x='697.499456347937' y='714.849999999999' class='labeltext'>Thomas Treutner</text>
 </g>
-<g id='s61' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s61' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 720.499999999999 L 694.499456347937 725.999999999999 A 6.25 6.25 0 0 1 689.499456347937 725.999999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="720.499999999999" r="1.5"/>
   <text x='697.499456347937' y='726.749999999999' class='labeltext'>Alexandra Ploy</text>
 </g>
-<g id='s62' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s62' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 732.399999999999 L 694.499456347937 737.899999999999 A 6.25 6.25 0 0 1 689.499456347937 737.899999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="732.399999999999" r="1.5"/>
   <text x='697.499456347937' y='738.649999999999' class='labeltext'>Helmut Hlavacs</text>
 </g>
-<g id='s63' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s63' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 744.299999999999 L 694.499456347937 749.799999999999 A 6.25 6.25 0 0 1 689.499456347937 749.799999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="744.299999999999" r="1.5"/>
   <text x='697.499456347937' y='750.549999999999' class='labeltext'>Monika Gregor</text>
 </g>
-<g id='s64' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s64' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 756.199999999999 L 694.499456347937 761.699999999999 A 6.25 6.25 0 0 1 689.499456347937 761.699999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="756.199999999999" r="1.5"/>
   <text x='697.499456347937' y='762.449999999999' class='labeltext'>Bernd Lesser</text>
 </g>
-<g id='s65' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s65' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 768.099999999999 L 694.499456347937 773.599999999999 A 6.25 6.25 0 0 1 689.499456347937 773.599999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="768.099999999999" r="1.5"/>
   <text x='697.499456347937' y='774.349999999999' class='labeltext'>Gerhard Niederbrucker</text>
 </g>
-<g id='s66' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s66' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 779.999999999999 L 694.499456347937 785.499999999999 A 6.25 6.25 0 0 1 689.499456347937 785.499999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="779.999999999999" r="1.5"/>
   <text x='697.499456347937' y='786.249999999999' class='labeltext'>Marcus Hudec</text>
 </g>
-<g id='s67' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s67' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 791.899999999999 L 694.499456347937 797.399999999999 A 6.25 6.25 0 0 1 689.499456347937 797.399999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="791.899999999999" r="1.5"/>
   <text x='697.499456347937' y='798.149999999999' class='labeltext'>Hana Strakova</text>
 </g>
-<g id='s68' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s68' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 803.799999999999 L 694.499456347937 809.299999999999 A 6.25 6.25 0 0 1 689.499456347937 809.299999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="803.799999999999" r="1.5"/>
   <text x='697.499456347937' y='810.049999999999' class='labeltext'>Gabriele Kaiser</text>
 </g>
-<g id='s69' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s69' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 815.699999999999 L 694.499456347937 821.199999999999 A 6.25 6.25 0 0 1 689.499456347937 821.199999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="815.699999999999" r="1.5"/>
   <text x='697.499456347937' y='821.949999999999' class='labeltext'>Albert Rafetseder</text>
 </g>
-<g id='s70' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s70' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 827.599999999999 L 694.499456347937 833.099999999999 A 6.25 6.25 0 0 1 689.499456347937 833.099999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="827.599999999999" r="1.5"/>
   <text x='697.499456347937' y='833.849999999999' class='labeltext'>David Selig</text>
 </g>
-<g id='s71' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s71' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 839.499999999999 L 694.499456347937 844.999999999999 A 6.25 6.25 0 0 1 689.499456347937 844.999999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="839.499999999999" r="1.5"/>
   <text x='697.499456347937' y='845.749999999999' class='labeltext'>Martina Löcker</text>
 </g>
-<g id='s72' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s72' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 851.399999999999 L 694.499456347937 856.899999999999 A 6.25 6.25 0 0 1 689.499456347937 856.899999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="851.399999999999" r="1.5"/>
   <text x='697.499456347937' y='857.649999999999' class='labeltext'>Angelika Wiesinger</text>
 </g>
-<g id='s73' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s73' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 863.299999999999 L 694.499456347937 868.799999999999 A 6.25 6.25 0 0 1 689.499456347937 868.799999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="863.299999999999" r="1.5"/>
   <text x='697.499456347937' y='869.549999999999' class='labeltext'>Peter Brezany</text>
 </g>
-<g id='s74' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s74' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 875.199999999999 L 694.499456347937 880.699999999999 A 6.25 6.25 0 0 1 689.499456347937 880.699999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="875.199999999999" r="1.5"/>
   <text x='697.499456347937' y='881.449999999999' class='labeltext'>Jesper Larsson Träff</text>
 </g>
-<g id='s75' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s75' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 887.099999999999 L 694.499456347937 892.599999999999 A 6.25 6.25 0 0 1 689.499456347937 892.599999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="887.099999999999" r="1.5"/>
   <text x='697.499456347937' y='893.349999999999' class='labeltext'>Renate Motschnig</text>
 </g>
-<g id='s76' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s76' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 898.999999999999 L 694.499456347937 904.499999999999 A 6.25 6.25 0 0 1 689.499456347937 904.499999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="898.999999999999" r="1.5"/>
   <text x='697.499456347937' y='905.249999999999' class='labeltext'>Ivan Janciak</text>
 </g>
-<g id='s77' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s77' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 910.899999999999 L 694.499456347937 916.399999999999 A 6.25 6.25 0 0 1 689.499456347937 916.399999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="910.899999999999" r="1.5"/>
   <text x='697.499456347937' y='917.149999999999' class='labeltext'>Martin Polaschek</text>
 </g>
-<g id='s78' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s78' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 922.799999999999 L 694.499456347937 928.299999999999 A 6.25 6.25 0 0 1 689.499456347937 928.299999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="922.799999999999" r="1.5"/>
   <text x='697.499456347937' y='929.049999999999' class='labeltext'>Karlheinz Wachauer</text>
 </g>
-<g id='s79' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s79' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 934.699999999999 L 694.499456347937 940.199999999999 A 6.25 6.25 0 0 1 689.499456347937 940.199999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="934.699999999999" r="1.5"/>
   <text x='697.499456347937' y='940.949999999999' class='labeltext'>Jan Stankovsky</text>
 </g>
-<g id='s80' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s80' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 946.599999999999 L 694.499456347937 952.099999999999 A 6.25 6.25 0 0 1 689.499456347937 952.099999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="946.599999999999" r="1.5"/>
   <text x='697.499456347937' y='952.849999999999' class='labeltext'>Wolfgang Philipp</text>
 </g>
-<g id='s81' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s81' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 958.499999999999 L 694.499456347937 963.999999999999 A 6.25 6.25 0 0 1 689.499456347937 963.999999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="958.499999999999" r="1.5"/>
   <text x='697.499456347937' y='964.749999999999' class='labeltext'>Karl Prikopa</text>
 </g>
-<g id='s82' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s82' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 970.399999999999 L 694.499456347937 975.899999999999 A 6.25 6.25 0 0 1 689.499456347937 975.899999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="970.399999999999" r="1.5"/>
   <text x='697.499456347937' y='976.649999999999' class='labeltext'>Yuzhang Han</text>
 </g>
-<g id='s83' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s83' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 982.299999999999 L 694.499456347937 987.799999999999 A 6.25 6.25 0 0 1 689.499456347937 987.799999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="982.299999999999" r="1.5"/>
   <text x='697.499456347937' y='988.549999999999' class='labeltext'>Claudia Daniela Müllauer</text>
 </g>
-<g id='s84' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s84' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 994.199999999999 L 694.499456347937 999.699999999999 A 6.25 6.25 0 0 1 689.499456347937 999.699999999999 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="994.199999999999" r="1.5"/>
   <text x='697.499456347937' y='1000.45' class='labeltext'>Oliver Michel</text>
 </g>
-<g id='s85' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s85' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1006.1 L 694.499456347937 1011.6 A 6.25 6.25 0 0 1 689.499456347937 1011.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1006.1" r="1.5"/>
   <text x='697.499456347937' y='1012.35' class='labeltext'>Dominik Hofbauer</text>
 </g>
-<g id='s86' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s86' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1018.0 L 694.499456347937 1023.5 A 6.25 6.25 0 0 1 689.499456347937 1023.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1018.0" r="1.5"/>
   <text x='697.499456347937' y='1024.25' class='labeltext'>Martin Köhler</text>
 </g>
-<g id='s87' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s87' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1029.9 L 694.499456347937 1035.4 A 6.25 6.25 0 0 1 689.499456347937 1035.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1029.9" r="1.5"/>
   <text x='697.499456347937' y='1036.15' class='labeltext'>Wilfried Grossmann</text>
 </g>
-<g id='s88' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s88' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1041.8 L 694.499456347937 1047.3 A 6.25 6.25 0 0 1 689.499456347937 1047.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1041.8" r="1.5"/>
   <text x='697.499456347937' y='1048.05' class='labeltext'>Siegfried Benkner</text>
 </g>
-<g id='s89' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s89' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1053.7 L 694.499456347937 1059.2 A 6.25 6.25 0 0 1 689.499456347937 1059.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1053.7" r="1.5"/>
   <text x='697.499456347937' y='1059.95' class='labeltext'>Claudia Achatz</text>
 </g>
-<g id='s90' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s90' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1065.6 L 694.499456347937 1071.1 A 6.25 6.25 0 0 1 689.499456347937 1071.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1065.6" r="1.5"/>
   <text x='697.499456347937' y='1071.85' class='labeltext'>Elena-Teodora Miron</text>
 </g>
-<g id='s91' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s91' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1077.5 L 694.499456347937 1083.0 A 6.25 6.25 0 0 1 689.499456347937 1083.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1077.5" r="1.5"/>
   <text x='697.499456347937' y='1083.75' class='labeltext'>Alexander Bergmayr</text>
 </g>
-<g id='s92' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s92' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1089.4 L 694.499456347937 1094.9 A 6.25 6.25 0 0 1 689.499456347937 1094.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1089.4" r="1.5"/>
   <text x='697.499456347937' y='1095.65' class='labeltext'>Niko Popitsch</text>
 </g>
-<g id='s93' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s93' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1101.3 L 694.499456347937 1106.8 A 6.25 6.25 0 0 1 689.499456347937 1106.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1101.3" r="1.5"/>
   <text x='697.499456347937' y='1107.55' class='labeltext'>Huy Tran</text>
 </g>
-<g id='s94' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s94' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1113.2 L 694.499456347937 1118.7 A 6.25 6.25 0 0 1 689.499456347937 1118.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1113.2" r="1.5"/>
   <text x='697.499456347937' y='1119.45' class='labeltext'>Nadine Klein</text>
 </g>
-<g id='s95' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s95' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1125.1 L 694.499456347937 1130.6 A 6.25 6.25 0 0 1 689.499456347937 1130.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1125.1" r="1.5"/>
   <text x='697.499456347937' y='1131.35' class='labeltext'>Ivo Hofacker</text>
 </g>
-<g id='s96' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s96' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1137.0 L 694.499456347937 1142.5 A 6.25 6.25 0 0 1 689.499456347937 1142.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1137.0" r="1.5"/>
   <text x='697.499456347937' y='1143.25' class='labeltext'>Werner Winiwarter</text>
 </g>
-<g id='s97' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s97' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1148.9 L 694.499456347937 1154.4 A 6.25 6.25 0 0 1 689.499456347937 1154.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1148.9" r="1.5"/>
   <text x='697.499456347937' y='1155.15' class='labeltext'>Sandra Hintringer</text>
 </g>
-<g id='s98' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s98' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1160.8 L 694.499456347937 1166.3 A 6.25 6.25 0 0 1 689.499456347937 1166.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1160.8" r="1.5"/>
   <text x='697.499456347937' y='1167.05' class='labeltext'>Werner Robitza</text>
 </g>
-<g id='s99' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s99' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1172.7 L 694.499456347937 1178.2 A 6.25 6.25 0 0 1 689.499456347937 1178.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1172.7" r="1.5"/>
   <text x='697.499456347937' y='1178.95' class='labeltext'>Kurt Tutschku</text>
 </g>
-<g id='s100' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s100' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1184.6 L 694.499456347937 1190.1 A 6.25 6.25 0 0 1 689.499456347937 1190.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1184.6" r="1.5"/>
   <text x='697.499456347937' y='1190.85' class='labeltext'>Christian Mader</text>
 </g>
-<g id='s101' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s101' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1196.5 L 694.499456347937 1202.0 A 6.25 6.25 0 0 1 689.499456347937 1202.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1196.5" r="1.5"/>
   <text x='697.499456347937' y='1202.75' class='labeltext'>Peter Kindermann</text>
 </g>
-<g id='s102' onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)" class="subject">
+<g id='s102' class="subject" onmouseover="s_relationstoggle(this)" onmouseout="s_relationstoggle(this)">
   <path d="M 691.999456347937 1208.4 L 694.499456347937 1213.9 A 6.25 6.25 0 0 1 689.499456347937 1213.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="691.999456347937" cy="1208.4" r="1.5"/>
   <text x='697.499456347937' y='1214.65' class='labeltext'>Andrea Hess</text>
@@ -1300,127 +1300,127 @@
   <path d="M 232.770706150802 177.354193488896 Q 366.623841924687 241.376096553868 285.843400895224 365.83487035326" class="relation u10 r3 s16 s87"/>
   <path d="M 513.921288933657 223.517537451796 Q 366.623841924687 241.376096553868 345.024394812872 388.171634336958" class="relation u1 r4 s3 s46 s47 s57 s89"/>
   <path d="M 261.827485338495 136.337105341926 Q 366.623841924687 241.376096553868 464.064047363052 353.272800672854" class="relation u9 r6 s1 s6 s14 s80 s92 s100 s100"/>
-<g id='u1' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u1' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="513.921288933657" cy="223.517537451796" r="12.9019607843137"/>
   <text x='513.921288933657' y='223.517537451796' class='subjecticon number'><tspan class='normal' x='513.921288933657' y='225.897537451796'>10</tspan><tspan class='special inactive' x='513.921288933657' y='225.897537451796'></tspan></text>
 </g>
   <text x='529.729456347937' y='224.964656397835' class='right btext'>Studienservicecenter Informatik</text>
   <text x='529.729456347937' y='224.964656397835' class='right labeltext'>Studienservicecenter Informatik</text>
-<g id='u2' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u2' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="505.730093018779" cy="189.753263087369" r="11.921568627451"/>
   <text x='505.730093018779' y='189.753263087369' class='subjecticon number'><tspan class='normal' x='505.730093018779' y='192.133263087369'>8</tspan><tspan class='special inactive' x='505.730093018779' y='192.133263087369'></tspan></text>
 </g>
   <text x='519.906857723083' y='188.605525236003' class='right btext'>Dekanat Informatik</text>
   <text x='519.906857723083' y='188.605525236003' class='right labeltext'>Dekanat Informatik</text>
-<g id='u3' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u3' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="489.911613455468" cy="158.819501302268" r="12.9019607843137"/>
   <text x='489.911613455468' y='158.819501302268' class='subjecticon number'><tspan class='normal' x='489.911613455468' y='161.199501302268'>10</tspan><tspan class='special inactive' x='489.911613455468' y='161.199501302268'></tspan></text>
 </g>
   <text x='503.632032919382' y='154.640838571807' class='right btext'>Future Communication</text>
   <text x='503.632032919382' y='154.640838571807' class='right labeltext'>Future Communication</text>
-<g id='u4' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u4' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="461.435397444671" cy="127.243564081992" r="19.7647058823529"/>
   <text x='461.435397444671' y='127.243564081992' class='subjecticon number'><tspan class='normal' x='461.435397444671' y='129.623564081992'>24</tspan><tspan class='special inactive' x='461.435397444671' y='129.623564081992'></tspan></text>
 </g>
   <text x='477.064941910551' y='109.04033399098' class='right btext'>Theory and Applications of Algorithms</text>
   <text x='477.064941910551' y='109.04033399098' class='right labeltext'>Theory and Applications of Algorithms</text>
-<g id='u5' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u5' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="416.505517146485" cy="101.636036064294" r="22.2156862745098"/>
   <text x='416.505517146485' y='101.636036064294' class='subjecticon number'><tspan class='normal' x='416.505517146485' y='104.016036064294'>29</tspan><tspan class='special inactive' x='416.505517146485' y='104.016036064294'></tspan></text>
 </g>
   <text x='426.974076256154' y='77.7133846674749' class='right btext'>Scientific Computing</text>
   <text x='426.974076256154' y='77.7133846674749' class='right labeltext'>Scientific Computing</text>
-<g id='u6' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u6' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="373.846476692067" cy="93.1758955567715" r="11.4313725490196"/>
   <text x='373.846476692067' y='93.1758955567715' class='subjecticon number'><tspan class='normal' x='373.846476692067' y='95.5558955567715'>7</tspan><tspan class='special inactive' x='373.846476692067' y='95.5558955567715'></tspan></text>
 </g>
-  <text x='377.402931746007' y='78.7580745681843' class='right btext'>Software Architectures</text>
-  <text x='377.402931746007' y='78.7580745681843' class='right labeltext'>Software Architectures</text>
-<g id='u7' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+  <text x='377.402931746007' y='62.8133846674748' class='right btext'>Software Architectures</text>
+  <text x='377.402931746007' y='62.8133846674748' class='right labeltext'>Software Architectures</text>
+<g id='u7' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="341.113962879297" cy="95.2093694931161" r="11.4313725490196"/>
   <text x='341.113962879297' y='95.2093694931161' class='subjecticon number'><tspan class='normal' x='341.113962879297' y='97.5893694931161'>7</tspan><tspan class='special inactive' x='341.113962879297' y='97.5893694931161'></tspan></text>
 </g>
-  <text x='336.148599604341' y='80.9482138884753' class='left btext'>Fachdidaktik</text>
-  <text x='336.148599604341' y='80.9482138884753' class='left labeltext'>Fachdidaktik</text>
-<g id='u8' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+  <text x='336.148599604341' y='72.3067987027898' class='left btext'>Fachdidaktik</text>
+  <text x='336.148599604341' y='72.3067987027898' class='left labeltext'>Fachdidaktik</text>
+<g id='u8' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="302.469305529904" cy="107.586480034" r="19.2745098039216"/>
   <text x='302.469305529904' y='107.586480034' class='subjecticon number'><tspan class='normal' x='302.469305529904' y='109.966480034'>23</tspan><tspan class='special inactive' x='302.469305529904' y='109.966480034'></tspan></text>
 </g>
   <text x='291.135434580157' y='87.2067987027899' class='left btext'>Entertainment Computing</text>
   <text x='291.135434580157' y='87.2067987027899' class='left labeltext'>Entertainment Computing</text>
-<g id='u9' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u9' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="261.827485338495" cy="136.337105341926" r="20.7450980392157"/>
   <text x='261.827485338495' y='136.337105341926' class='subjecticon number'><tspan class='normal' x='261.827485338495' y='138.717105341926'>26</tspan><tspan class='special inactive' x='261.827485338495' y='138.717105341926'></tspan></text>
 </g>
   <text x='244.175457538694' y='118.651153755102' class='left btext'>Multimedia Information Systems</text>
   <text x='244.175457538694' y='118.651153755102' class='left labeltext'>Multimedia Information Systems</text>
-<g id='u10' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u10' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="232.770706150802" cy="177.354193488896" r="19.7647058823529"/>
   <text x='232.770706150802' y='177.354193488896' class='subjecticon number'><tspan class='normal' x='232.770706150802' y='179.734193488896'>24</tspan><tspan class='special inactive' x='232.770706150802' y='179.734193488896'></tspan></text>
 </g>
   <text x='211.940557485036' y='171.826040278933' class='left btext'>Knowledge Engineering</text>
   <text x='211.940557485036' y='171.826040278933' class='left labeltext'>Knowledge Engineering</text>
-<g id='u11' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u11' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="220.602692031339" cy="215.04569943595" r="9.96078431372549"/>
   <text x='220.602692031339' y='215.04569943595' class='subjecticon number'><tspan class='normal' x='220.602692031339' y='217.42569943595'>4</tspan><tspan class='special inactive' x='220.602692031339' y='217.42569943595'></tspan></text>
 </g>
   <text x='207.8' y='216.278087181161' class='left btext'>Bioinformatics and Computational Biology</text>
   <text x='207.8' y='216.278087181161' class='left labeltext'>Bioinformatics and Computational Biology</text>
-<g id='u12' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u12' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="218.365111137156" cy="247.276501102145" r="12.4117647058824"/>
   <text x='218.365111137156' y='247.276501102145' class='subjecticon number'><tspan class='normal' x='218.365111137156' y='249.656501102145'>9</tspan><tspan class='special inactive' x='218.365111137156' y='249.656501102145'></tspan></text>
 </g>
   <text x='202.963164160074' y='253.720074087442' class='left btext'>Data Analytics and Computing</text>
   <text x='202.963164160074' y='253.720074087442' class='left labeltext'>Data Analytics and Computing</text>
-<g id='u13' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="unit">
+<g id='u13' class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="224.769955586956" cy="284.88403789157" r="15.843137254902"/>
   <text x='224.769955586956' y='284.88403789157' class='subjecticon number'><tspan class='normal' x='224.769955586956' y='287.26403789157'>16</tspan><tspan class='special inactive' x='224.769955586956' y='287.26403789157'></tspan></text>
 </g>
   <text x='206.623239615937' y='295.479680298271' class='left btext'>Workflow Systems and Technology</text>
   <text x='206.623239615937' y='295.479680298271' class='left labeltext'>Workflow Systems and Technology</text>
-<g id='r1' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r1' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="238.528568638908" cy="316.256447717604" r="8.49019607843137"/>
   <text x='238.528568638908' y='316.256447717604' class='subjecticon number'><tspan class='normal' x='238.528568638908' y='318.636447717604'>1</tspan><tspan class='special inactive' x='238.528568638908' y='318.636447717604'></tspan></text>
 </g>
   <text x='228.198857100623' y='326.491159868466' class='left btext'>Senior Lecturer</text>
   <text x='228.198857100623' y='326.491159868466' class='left labeltext'>Senior Lecturer</text>
-<g id='r2' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r2' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="255.146660795965" cy="339.295982767838" r="9.96078431372549"/>
   <text x='255.146660795965' y='339.295982767838' class='subjecticon number'><tspan class='normal' x='255.146660795965' y='341.675982767838'>4</tspan><tspan class='special inactive' x='255.146660795965' y='341.675982767838'></tspan></text>
 </g>
   <text x='244.662974522265' y='351.819540701058' class='left btext'>Ass.Prof.</text>
   <text x='244.662974522265' y='351.819540701058' class='left labeltext'>Ass.Prof.</text>
-<g id='r3' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r3' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="285.843400895224" cy="365.83487035326" r="20.7450980392157"/>
   <text x='285.843400895224' y='365.83487035326' class='subjecticon number'><tspan class='normal' x='285.843400895224' y='368.21487035326'>26</tspan><tspan class='special inactive' x='285.843400895224' y='368.21487035326'></tspan></text>
 </g>
   <text x='271.54914118811' y='395.135984982068' class='left btext'>Univ.Prof.</text>
   <text x='271.54914118811' y='395.135984982068' class='left labeltext'>Univ.Prof.</text>
-<g id='r4' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r4' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="345.024394812872" cy="388.171634336958" r="33.0"/>
   <text x='345.024394812872' y='388.171634336958' class='subjecticon number'><tspan class='normal' x='345.024394812872' y='390.551634336958'>51</tspan><tspan class='special inactive' x='345.024394812872' y='390.551634336958'></tspan></text>
 </g>
   <text x='337.220509475243' y='432.720105750837' class='left btext'>Regular</text>
   <text x='337.220509475243' y='432.720105750837' class='left labeltext'>Regular</text>
-<g id='r5' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r5' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="410.946508104737" cy="382.977534721898" r="23.6862745098039"/>
   <text x='410.946508104737' y='382.977534721898' class='subjecticon number'><tspan class='normal' x='410.946508104737' y='385.357534721898'>32</tspan><tspan class='special inactive' x='410.946508104737' y='385.357534721898'></tspan></text>
 </g>
   <text x='421.02203349279' y='417.482324936293' class='right btext'>Project</text>
   <text x='421.02203349279' y='417.482324936293' class='right labeltext'>Project</text>
-<g id='r6' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r6' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="464.064047363052" cy="353.272800672854" r="27.6078431372549"/>
   <text x='464.064047363052' y='353.272800672854' class='subjecticon number'><tspan class='normal' x='464.064047363052' y='355.652800672854'>40</tspan><tspan class='special inactive' x='464.064047363052' y='355.652800672854'></tspan></text>
 </g>
   <text x='485.194419906096' y='385.993045487498' class='right btext'>Prae.Doc.</text>
   <text x='485.194419906096' y='385.993045487498' class='right labeltext'>Prae.Doc.</text>
-<g id='r7' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r7' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="494.111339885958" cy="317.286595775897" r="9.47058823529412"/>
   <text x='494.111339885958' y='317.286595775897' class='subjecticon number'><tspan class='normal' x='494.111339885958' y='319.666595775897'>3</tspan><tspan class='special inactive' x='494.111339885958' y='319.666595775897'></tspan></text>
 </g>
   <text x='505.248645195784' y='328.081830942239' class='right btext'>Post.Doc.</text>
   <text x='505.248645195784' y='328.081830942239' class='right labeltext'>Post.Doc.</text>
-<g id='r8' onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)" class="role">
+<g id='r8' class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="511.431307888275" cy="273.722098312462" r="27.6078431372549"/>
   <text x='511.431307888275' y='273.722098312462' class='subjecticon number'><tspan class='normal' x='511.431307888275' y='276.102098312462'>40</tspan><tspan class='special inactive' x='511.431307888275' y='276.102098312462'></tspan></text>
 </g>

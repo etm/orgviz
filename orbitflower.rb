@@ -141,6 +141,42 @@ end
 center_x += shiftx
 center_y += shifty
 
+# for first and third quarter of the circle
+last_y        = center_y + lineheight
+last_y_height = lineheight
+gw.nodes.each do |n| #{{{
+  if n.angle >= 0 and n.angle < 90
+    if n.text_y > last_y - last_y_height - textgap
+      n.text_y = last_y - last_y_height - textgap
+    end
+  end  
+  if n.angle >= 180 and n.angle < 270
+    if n.text_y - n.theight - textgap < last_y
+      n.text_y = last_y + textgap
+    end  
+  end
+  last_y = n.text_y
+  last_y_height = n.theight
+end   #}}}
+
+# for second and fourth quarter of the circle we have to do it in reverse to in order to ensure  last is correct
+last_y        = center_y - lineheight
+last_y_height = lineheight
+gw.nodes.reverse.each do |n| #{{{
+  if (n.angle >= 270 and n.angle < 360) or n.angle == 0
+    if n.text_y - n.theight - textgap < last_y
+      n.text_y = last_y + textgap
+    end  
+  end  
+  if n.angle >= 90 and n.angle < 180
+    if n.text_y > last_y - last_y_height - textgap
+      n.text_y = last_y - last_y_height - textgap
+    end
+  end
+  last_y = n.text_y
+  last_y_height = n.theight
+end   #}}}
+
 ### Draw
 s = SVG.new
 
