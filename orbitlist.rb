@@ -39,7 +39,7 @@ xgap    = 5
 ygap    = 5
 unity   = ygap
 roley   = ygap
-connectgap   = 0
+connectgap = 0
 usergap = 20
 lineheight   = SVG::height_of('Text') + textgap
 maxtextunitwidth = 0
@@ -376,7 +376,7 @@ subjectintensity.each do |key,ui|
   bpointx = (ui[2]+ui[4])*0.5
 
   s.add_path("M #{ui[2]} #{ui[3]} H #{ui[2]+10} C #{bpointx+10} #{ui[3]} #{bpointx-10} #{ui[5]} #{ui[4]-10} #{ui[5]} H #{ui[4]} ", :class => "relation #{ui[1].join(' ')}")
-#  s.add_path("M #{ui[2]} #{ui[3]} L #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
+# s.add_path("M #{ui[2]} #{ui[3]} L #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
   s.add_css ".relation.#{ui[1].join('.')}", <<-end
     stroke-width: #{opacity};
   end

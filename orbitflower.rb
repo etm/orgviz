@@ -39,7 +39,11 @@ maxtextwidth = 0
 maxradius = 25.0
 orbitgap = 5
 nodegap = 10
-lineheight   = SVG::height_of('Text') + textgap
+lineheight = SVG::height_of('Text') + textgap
+xgap = 5
+ygap = 5
+userbegin = 0
+usergap = 10
 
 ### calculate maximum unit and role size and thus the necessary circumference of the circle
 unodes = rnodes = 0
@@ -132,6 +136,7 @@ end
 gw.nodes.each do |n|
   n.text_x += shiftx
   n.text_y += shifty
+  userbegin = n.text_x + n.twidth if userbegin < n.text_x + n.twidth
 end
 center_x += shiftx
 center_y += shifty
@@ -377,8 +382,10 @@ s.add_css '.plainwhite', <<-end
   stroke-width:2.9;
 end
 
-
 orbits.each do |o|
+  mx,my = SVG::circle_point(center_x,center_y,radius+o[4],0)
+  userbegin = mx if userbegin < mx
+
   orbitid = 'o' + o[5].to_s
   orbitrelation = 'f'+ o[6].to_s + ' t'+ o[7].to_s
   s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4], :class=> o[3].to_s + ' connect'+ ' ' + orbitrelation, :id => orbitid)
@@ -386,11 +393,11 @@ end
 
 subjectintensity = {}
 maxsubjectintensity = 0
-subjectlabely=[ rcount * orbitgap, ucount * orbitgap ].max
+subjectlabely = ygap
 gw.subjects.each do |u|
   s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
-    x,y = s.add_subject_icon(center_x+radius+maxtextwidth+maxnoderadius+[ rcount * orbitgap, ucount * orbitgap ].max,subjectlabely-0.5*lineheight+subjectheadradius,'subjecticon',subjectheadradius)
+    x,y = s.add_subject_icon(userbegin+usergap,subjectlabely,'subjecticon',subjectheadradius)
     s.add_text(x+textgap, y, :cls => 'labeltext') do
       u.shortid
     end
@@ -424,11 +431,11 @@ gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
 
   s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
-   # if (defaultcircle == false) 
-      ### weisser kreis damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
-    #  s.add_circle center_x,center_y,radius,'plainwhite'
-     # defaultcircle = true
-    #end
+    # if (defaultcircle == false) 
+    #   ### weisser kreis damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
+    #   s.add_circle center_x,center_y,radius,'plainwhite'
+    #   defaultcircle = true
+    # end
     s.add_circle x, y, n.radius, n.type
     s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'number') do
       s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'normal') { n.numsubjects }
