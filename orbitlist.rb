@@ -24,7 +24,8 @@ if ARGV.length == 0 || !File.exists?(ARGV[0])
   puts "File #{ARGV[0]} not found!"
   exit
 end
-fname = ARGV[0] # }}}
+fname = ARGV[0]
+oname = fname.gsub(/\.xml$/,'.list.svg') # }}}
 
 ### GraphWorker
 gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :opacity => 1.0, :y =>0, :x =>0, :shortid => '')
@@ -411,4 +412,4 @@ gw.nodes.each do |n|
   end  
 end
 
-File.open('orbitlist.svg','w'){|f|f.write s.dump}
+File.open(oname,'w'){|f|f.write s.dump}

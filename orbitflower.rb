@@ -24,8 +24,8 @@ if ARGV.length == 0 || !File.exists?(ARGV[0])
   puts "File #{ARGV[0]} not found!"
   exit
 end
-fname = ARGV[0] # }}}
-p fname
+fname = ARGV[0]
+oname = fname.gsub(/\.xml$/,'.flower.svg') # }}}
 
 ### GraphWorker
 gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
@@ -487,4 +487,4 @@ gw.nodes.each do |n|
   end
 end
 
-File.open('orbitflower.svg','w'){|f|f.write s.dump}
+File.open(oname,'w'){|f|f.write s.dump}
