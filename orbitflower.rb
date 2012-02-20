@@ -5,6 +5,7 @@ require 'xml/smart'
 require 'optparse'
 require File.expand_path(File.dirname(__FILE__) + '/lib/utils')
 require File.expand_path(File.dirname(__FILE__) + '/lib/node')
+require File.expand_path(File.dirname(__FILE__) + '/lib/html')
 require File.expand_path(File.dirname(__FILE__) + '/lib/svg')
 require File.expand_path(File.dirname(__FILE__) + '/lib/worker')
 
@@ -179,116 +180,24 @@ gw.nodes.reverse.each do |n| #{{{
 end   #}}}
 
 ### Draw
-s = SVG.new
+h = HTML.new('Orbitflower')
 
-s.add_js <<-end
-  function relationstoggle() {
-    toggle($('.relation' ),'inactive');
-  }  
-  function subjectnumberstoggle() {
-    toggle($('.subjecticon.number tspan'),'inactive');
-  }
-  function orbittoggle() {
-    toggle($('.connect' ),'inactive');
-  }  
-  function changetspans(tspans,t1,t2) {
-    $.each(tspans,function(a,d){
-      d.textContent = (d.textContent == t1 ? t2 : t1);
-    });
-  }
-  function toggle(things,cls) {
-    $.each(things,function(a,d){
-      $(d).toggleClass(cls)
-    });
-  }
-  function s_relationstoggle(nid) {
-    relationstoggle();
-    subjectnumberstoggle();
-    orbittoggle();
-    
-    var togglers = [];
-    var tspans = [];
-    var units = [];
-    var roles = [];
-    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).attr('class').match(/(u\\d+) (r\\d+)/);
-      u = RegExp.$1;
-      r = RegExp.$2;
-      togglers.push(b);
-      togglers.push('#' + r + ' .subjecticon');
-      togglers.push('#' + u + ' .subjecticon');
-      togglers.push('#' + r + ' .role');
-      togglers.push('#' + u + ' .unit');
-      tspans.push($('#' + r + ' .subjecticon.number tspan.special')[0]);
-      tspans.push($('#' + u + ' .subjecticon.number tspan.special')[0]);
-      units.push(u);
-      roles.push(r);
-    });
-    togglers = _.uniq(togglers);
-    tspans = _.uniq(tspans);
-    units = _.uniq(units);
-    roles = _.uniq(roles);
-    $.each(units,function(a,b){
-      $.each(units,function(c,d){
-        $('.connect.f'+b+'.t'+d).toggleClass('highlight');
-      });
-    });
-    $.each(roles,function(a,b){
-      $.each(roles,function(c,d){
-        $('.connect.f'+b+'.t'+d).toggleClass('highlight');
-      });
-    });
-    changetspans(tspans,'1','');
-    toggle(togglers,'highlight');
-    toggle($(nid).find('.subjecticon'),'highlight');
-  }
-
-  function ur_relationstoggle(nid){
-    relationstoggle();
-    subjectnumberstoggle();
-    orbittoggle();
-
-    var subjects = [];
-    $.each($('.relation.' + $(nid).attr('id')),function(a,b){
-      $(b).toggleClass($(nid).attr('class'));
-      var res = $(b).attr('class').match(/(s\\d+ )*(s\\d+)/);
-          res = res[0].split(' ');
-      var len = res.length;
-      subjects = _.union(subjects,res);
-      if ($(nid).hasClass('role')) {
-        var target = $(b).attr('class').match(/(u\\d+)/)[1];
-      } else {  
-        var target = $(b).attr('class').match(/(r\\d+)/)[1];
-      }
-      changetspans($('#' + target + ' .subjecticon.number tspan.special'),len,'');
-    });
-    subjects = _.uniq(subjects);
-    subjects = _.map(subjects, function(d){ return '#' + d; });
-    toggle(subjects,$(nid).hasClass('role') ? 'highlightrole': 'highlightunit');
-    changetspans($('#' + $(nid).attr('id') + ' .subjecticon.number tspan.special'),$('#' + $(nid).attr('id') + ' .subjecticon.number tspan.normal')[0].textContent,'');
-
-    $.each($('.connect.f' + $(nid).attr('id')),function(a,b){
-      toggle($(b),'highlight');
-    });
-  }
-end
-
-s.add_css '.unit', <<-end
+h.add_css '.unit', <<-end
   fill: #729fcf;
   stroke: #204a87;
   stroke-width:1.5;
   cursor: pointer;
 end
-s.add_css '.role', <<-end
+h.add_css '.role', <<-end
   fill: #ad7fa8;
   stroke: #5c3566;
   stroke-width:1.5;
   cursor: pointer;
 end
-s.add_css '.subject', <<-end
+h.add_css '.subject', <<-end
   cursor: pointer;
 end
-s.add_css 'text', <<-end
+h.add_css 'text', <<-end
   font-size:10px;
   font-style:normal;
   font-variant:normal;
@@ -304,93 +213,93 @@ s.add_css 'text', <<-end
   stroke:none;
   font-family:Arial;
 end
-s.add_css '.labeltext', <<-end
+h.add_css '.labeltext', <<-end
   font-weight:normal;
 end
-s.add_css '.btext', <<-end
+h.add_css '.btext', <<-end
   fill: #ffffff;
   stroke: #ffffff;
   stroke-width: 2.5;
 end
-s.add_css '.role circle.highlight, .unit circle.highlight', <<-end
+h.add_css '.role circle.highlight, .unit circle.highlight', <<-end
   stroke: #a40000;
 end
-s.add_css '.subject:hover text.labeltext', <<-end
+h.add_css '.subject:hover text.labeltext', <<-end
   fill:#a40000;
 end
-s.add_css '.subject.highlightrole text.labeltext', <<-end
+h.add_css '.subject.highlightrole text.labeltext', <<-end
   fill:#ad7fa8;
 end
-s.add_css '.subject.highlightunit text.labeltext', <<-end
+h.add_css '.subject.highlightunit text.labeltext', <<-end
   fill:#729fcf;
 end
-s.add_css '.subject.highlightrole .subjecticon', <<-end
+h.add_css '.subject.highlightrole .subjecticon', <<-end
   stroke:#ad7fa8;
 end
-s.add_css '.subject.highlightunit .subjecticon', <<-end
+h.add_css '.subject.highlightunit .subjecticon', <<-end
   stroke:#729fcf;
 end
-s.add_css '.left', <<-end
+h.add_css '.left', <<-end
   text-align: end;
   text-anchor: end
 end
-s.add_css '.right', <<-end
+h.add_css '.right', <<-end
   text-align: start;
   text-anchor: start
 end
-s.add_css '.unit.connect', <<-end
+h.add_css '.unit.connect', <<-end
   fill:none;
   stroke: #204a87;
   stroke-width:1;
 end
-s.add_css '.role.connect', <<-end
+h.add_css '.role.connect', <<-end
   fill:none;
   stroke: #5c3566;
   stroke-width:1;
 end
-s.add_css '.unit.connect.highlight', <<-end
+h.add_css '.unit.connect.highlight', <<-end
   stroke: #a40000;
   stroke-opacity: 1;
 end
-s.add_css '.role.connect.highlight', <<-end
+h.add_css '.role.connect.highlight', <<-end
   stroke: #a40000;
   stroke-opacity: 1;
 end
-s.add_css '.connect.inactive', <<-end
+h.add_css '.connect.inactive', <<-end
   stroke-opacity: 0.1;
 end
-s.add_css '.relation', <<-end
+h.add_css '.relation', <<-end
   fill:none;
   stroke: #777676;
   stroke-width:1;
 end
-s.add_css '.relation.inactive', <<-end
+h.add_css '.relation.inactive', <<-end
   stroke-opacity: 0.2;
 end
-s.add_css '.relation.role', <<-end
+h.add_css '.relation.role', <<-end
   stroke-opacity: 1;
   stroke: #5c3566;
 end
-s.add_css '.relation.unit', <<-end
+h.add_css '.relation.unit', <<-end
   stroke-opacity: 1;
   stroke: #204a87;
 end
-s.add_css '.relation.highlight', <<-end
+h.add_css '.relation.highlight', <<-end
   stroke-opacity: 1;
   stroke: #a40000;
 end
-s.add_css '.subject .subjecticon', <<-end
+h.add_css '.subject .subjecticon', <<-end
   fill:#ffffff;
   stroke: #000000;
   stroke-width:1;
 end
-s.add_css '.subjecticon.subjecthighlight', <<-end
+h.add_css '.subjecticon.subjecthighlight', <<-end
   stroke: #a40000;
 end
-s.add_css '.subjecticon.highlight', <<-end
+h.add_css '.subjecticon.highlight', <<-end
   stroke: #a40000;
 end
-s.add_css '.subjecticon.number', <<-end
+h.add_css '.subjecticon.number', <<-end
   font-size:7px;
   font-style:normal;
   font-variant:normal;
@@ -406,18 +315,20 @@ s.add_css '.subjecticon.number', <<-end
   stroke:none;
   font-family:Arial;
 end
-s.add_css '.subjecticon.number tspan', <<-end
+h.add_css '.subjecticon.number tspan', <<-end
   text-anchor:middle;
   text-align:center;
 end
-s.add_css '.subjecticon.number .inactive', <<-end
-  visibility:hidden; 
+h.add_css '.subjecticon.number .inactive', <<-end
+  visibility:hidden;
 end
-s.add_css '.plainwhite', <<-end
+h.add_css '.plainwhite', <<-end
   fill: none;
   stroke: #ffffff;
   stroke-width:2.9;
 end
+
+s = SVG.new
 
 orbits.each do |o|
   mx,my = SVG::circle_point(center_x,center_y,radius+o[4],0)
@@ -452,11 +363,11 @@ end
 subjectintensity.each do |key,ui|
   opacity = 2.9 / maxsubjectintensity * ui[0] + 0.5
   s.add_path("M #{ui[2]} #{ui[3]} Q #{center_x} #{center_y} #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
-  s.add_css ".relation.#{ui[1].join('.')}", <<-end
+  h.add_css ".relation.#{ui[1].join('.')}", <<-end
     stroke-width: #{opacity};
   end
   ### insert this late to overide the dynamically created classes for the relations
-  s.add_css ".relation.highlight.#{ui[1].join('.')}", <<-end
+  h.add_css ".relation.highlight.#{ui[1].join('.')}", <<-end
     stroke-opacity:1;
     stroke-width:1;
     stroke: #a40000;
@@ -487,4 +398,6 @@ gw.nodes.each do |n|
   end
 end
 
-File.open(oname,'w'){|f|f.write s.dump}
+h.add_plain s.dump
+
+File.open(oname,'w'){|f|f.write h.dump}

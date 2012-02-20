@@ -6,20 +6,12 @@ $pdoc.font_size = 10
 class SVG
   def initialize
     @res = ''
-    @css = ''
     @defs = ''
-    @js = ''
     @svg = File.read(File.expand_path(File.dirname(__FILE__) + '/svg.template'))
-  end
-  def add_css(name,content)
-    @css << " " * 6 << name << " {\n" << content.gsub(/^\s*/, ' ' * 8) << " " * 6 << "}\n"
-  end
-  def add_js(content)
-    @js << content.gsub(/^\s*/, ' ' * 6) << "\n"
   end
 
   def dump
-    (@svg % [@css,@js,@defs,@res]).gsub(/\n+/,"\n")
+    (@svg % [@defs,@res]).gsub(/\n+/,"\n")
   end  
 
   def add_group(nid,options={})

@@ -3,16 +3,6 @@
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
-    <style type="text/css"><![CDATA[
-%s
-    ]]></style>
-    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery-min.js"/>
-    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/jquery.svgdom.js"/>
-    <script type="text/ecmascript" xlink:href="http://sumatra.pri.univie.ac.at/underscore-min.js"/>
-    <script type="text/ecmascript"><![CDATA[
-
-%s
-    ]]></script>
 %s
   </defs>
 %s
