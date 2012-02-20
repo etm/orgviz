@@ -164,7 +164,6 @@ s.add_js <<-end
       toggle($(b),'highlight');
     });
   }
-
 end
 
 s.add_css '.unit', <<-end
