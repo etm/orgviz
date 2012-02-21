@@ -26,7 +26,7 @@ if ARGV.length == 0 || !File.exists?(ARGV[0])
   exit
 end
 fname = ARGV[0]
-oname = fname.gsub(/\.xml$/,'.flower.svg') # }}}
+oname = fname.gsub(/\.xml$/,'.flower.html') # }}}
 
 ### GraphWorker
 gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :radius => 8, :angle => 0, :text_x => 0, :text_y => 0, :text_cls => nil, :shortid => '')
@@ -44,7 +44,8 @@ nodegap = 10
 lineheight = SVG::height_of('Text') + textgap
 xgap = 5
 ygap = 5
-userbegin = 0
+maxwidth = 0
+maxheight = 0
 usergap = 10
 
 ### calculate maximum unit and role size and thus the necessary circumference of the circle
@@ -138,7 +139,7 @@ end
 gw.nodes.each do |n|
   n.text_x += shiftx
   n.text_y += shifty
-  userbegin = n.text_x + n.twidth if userbegin < n.text_x + n.twidth
+  maxwidth = n.text_x + n.twidth if maxwidth < n.text_x + n.twidth
 end
 center_x += shiftx
 center_y += shifty
@@ -332,25 +333,28 @@ s = SVG.new
 
 orbits.each do |o|
   mx,my = SVG::circle_point(center_x,center_y,radius+o[4],0)
-  userbegin = mx if userbegin < mx
+  maxwidth = mx if maxwidth < mx
 
   orbitid = 'o' + o[5].to_s
   orbitrelation = 'f'+ o[6].to_s + ' t'+ o[7].to_s
   s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4], :class=> o[3].to_s + ' connect'+ ' ' + orbitrelation, :id => orbitid)
+  maxheight = my + radius + o[4] if maxheight < my + radius + o[4]
 end
 
 subjectintensity = {}
 maxsubjectintensity = 0
-subjectlabely = ygap
+subjects = []
 gw.subjects.each do |u|
-  s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
+  si = SVG.new
+  si.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
-    x,y = s.add_subject_icon(userbegin+usergap,subjectlabely,'subjecticon',subjectheadradius)
-    s.add_text(x+textgap, y, :cls => 'labeltext') do
+    x,y = si.add_subject_icon(3,2,'subjecticon',subjectheadradius)
+    si.add_text(x+textgap, y, :cls => 'labeltext') do
       u.shortid
     end
   end
-  subjectlabely = subjectlabely + lineheight - textgap
+  subjects << h.add_tag('div'){ si.dump(150,11) }
+
   u.relations.each do |r|
     x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
     x2,y2 = SVG::circle_point(center_x,center_y,radius,r.role.angle)
@@ -374,18 +378,13 @@ subjectintensity.each do |key,ui|
   end
 end
 
-defaultcircle = false
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
 
   s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
-    # if (defaultcircle == false) 
-    #   ### weisser kreis damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
-    #   s.add_circle center_x,center_y,radius,'plainwhite'
-    #   defaultcircle = true
-    # end
     s.add_circle x, y, n.radius, n.type
     s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'number') do
+      maxheight = y + n.theight * 0.2 if maxheight < y + n.theight * 0.2
       s.add_tspan(:x => x, :y => y + n.theight * 0.2, :cls => 'normal') { n.numsubjects }
       s.add_tspan(:x => x,:y => y + n.theight * 0.2,:cls => 'special inactive') { '' }
     end  
@@ -396,8 +395,42 @@ gw.nodes.each do |n|
   s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext' do
     n.id
   end
+  maxheight = n.text_y if maxheight < n.text_y
+  maxheight = y + n.radius if maxheight < y + n.radius
 end
 
-h.add_plain s.dump
+c = h.add_tag 'div', :class => "tabbed rest" do
+  h.add_tag 'table', :class => "tabbar" do
+    h.add_tag 'tbody' do
+      h.add_tag 'tr' do
+        h.add_tag 'td', :class => 'tabbefore'
+        h.add_tag 'td', :class => 'tab', :id => 'tabgraph' do
+          h.add_tag('h1'){ 'Orbitflower' }
+        end
+        h.add_tag 'td', :class => 'tabbehind'
+      end
+    end
+  end
+  h.add_tag 'table', :class => "tabbelow columns" do
+    h.add_tag 'tbody' do
+      h.add_tag 'tr' do
+        h.add_tag 'td', :id => 'graphcolumn' do
+          h.add_tag 'div', :class => 'column' do
+            s.dump(maxwidth,maxheight)
+          end
+        end
+        h.add_tag 'td', :id => 'usercolumn', :class => 'ui-resizable' do
+          h.add_tag 'span', :id => "handle2", :class => "ui-resizable-handle ui-resizable-w" do
+            "drag to resize"
+          end
+          h.add_tag 'div', :class => 'column' do
+            subjects.join("\n");
+          end
+        end
+      end
+    end
+  end
+end  
 
+h.add c
 File.open(oname,'w'){|f|f.write h.dump}

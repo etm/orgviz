@@ -26,7 +26,7 @@ if ARGV.length == 0 || !File.exists?(ARGV[0])
   exit
 end
 fname = ARGV[0]
-oname = fname.gsub(/\.xml$/,'.list.svg') # }}}
+oname = fname.gsub(/\.xml$/,'.list.html') # }}}
 
 ### GraphWorker
 gw = GraphWorker.new(fname, "/o:organisation/o:units/o:unit|/o:organisation/o:roles/o:role", "/o:organisation/o:subjects/o:subject", :opacity => 1.0, :y =>0, :x =>0, :shortid => '')
@@ -47,6 +47,8 @@ lineheight   = SVG::height_of('Text') + textgap
 maxtextunitwidth = 0
 maxtextrolewidth = 0
 subjectsymbolwidth = 5
+maxwidth = 0
+maxheight = 0
 
 unodes = rnodes = 0
 gw.nodes.each do |n|
@@ -74,7 +76,7 @@ maxtextunitwidth += 2 * textgap + subjectsymbolwidth
 maxtextrolewidth += 2 * textgap + subjectsymbolwidth
 
 ### Zeichnen
-h = HTML.new('Orbitflower')
+h = HTML.new('Orbitlist')
 
 h.add_css '.unit', <<-end
   fill: #729fcf;
@@ -266,16 +268,18 @@ posx[:role] = posx[:role] - maxtextrolewidth
 
 subjectintensity = {}
 maxsubjectintensity = 0
-subjectlabely = ygap
+subjects = []
 gw.subjects.each do |u|
-  s.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
+  si = SVG.new
+  si.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
-    x,y = s.add_subject_icon(posx[:role]+maxtextrolewidth+rocount*xgap+bogerl+usergap,subjectlabely,'subjecticon',subjectheadradius)
-    s.add_text(x+textgap,y, :cls => 'labeltext') do
+    x,y = si.add_subject_icon(3,2,'subjecticon',subjectheadradius)
+    si.add_text(x+textgap,y, :cls => 'labeltext') do
       u.shortid
     end
   end
-  subjectlabely = subjectlabely + lineheight - textgap
+  subjects << h.add_tag('div'){ si.dump(150,11) }
+
   u.relations.each do |r|
     x1 = posx[:unit] + maxtextunitwidth
     y1 = r.unit.y + 0.5*lineheight
@@ -292,7 +296,7 @@ subjectintensity.each do |key,ui|
   bpointx = (ui[2]+ui[4])*0.5
 
   s.add_path("M #{ui[2]} #{ui[3]} H #{ui[2]+10} C #{bpointx+10} #{ui[3]} #{bpointx-10} #{ui[5]} #{ui[4]-10} #{ui[5]} H #{ui[4]} ", :class => "relation #{ui[1].join(' ')}")
-# s.add_path("M #{ui[2]} #{ui[3]} L #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
+  #s.add_path("M #{ui[2]} #{ui[3]} L #{ui[4]} #{ui[5]}", :class => "relation #{ui[1].join(' ')}")
   h.add_css ".relation.#{ui[1].join('.')}", <<-end
     stroke-width: #{opacity};
   end
@@ -312,6 +316,7 @@ gw.nodes.each do |n|
     ### weisses 4eck damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
     s.add_rectangle(n.x,n.y-ygap/2,1,twidth,lineheight+ygap,'plainwhite')
     s.add_rectangle(n.x,n.y,n.opacity,twidth,lineheight,n.type)
+    maxheight = n.y + lineheight + ygap if maxheight < n.y + lineheight + ygap
     tgap = textgap
     if n.type == :unit
       s.add_subject(n.x+twidth,n.y,n.numsubjects,'subjecticon','number','normal','special inactive')
@@ -327,6 +332,40 @@ gw.nodes.each do |n|
     end
   end  
 end
+maxwidth = posx[:role]+maxtextrolewidth+rocount*xgap+bogerl+usergap
 
-h.add_plain s.dump
+c = h.add_tag 'div', :class => "tabbed rest" do
+  h.add_tag 'table', :class => "tabbar" do
+    h.add_tag 'tbody' do
+      h.add_tag 'tr' do
+        h.add_tag 'td', :class => 'tabbefore'
+        h.add_tag 'td', :class => 'tab', :id => 'tabgraph' do
+          h.add_tag('h1'){ 'Orbitlist' }
+        end
+        h.add_tag 'td', :class => 'tabbehind'
+      end
+    end
+  end
+  h.add_tag 'table', :class => "tabbelow columns" do
+    h.add_tag 'tbody' do
+      h.add_tag 'tr' do
+        h.add_tag 'td', :id => 'graphcolumn' do
+          h.add_tag 'div', :class => 'column' do
+            s.dump(maxwidth,maxheight)
+          end
+        end
+        h.add_tag 'td', :id => 'usercolumn', :class => 'ui-resizable' do
+          h.add_tag 'span', :id => "handle2", :class => "ui-resizable-handle ui-resizable-w" do
+            "drag to resize"
+          end
+          h.add_tag 'div', :class => 'column' do
+            subjects.join("\n");
+          end
+        end
+      end
+    end
+  end
+end  
+
+h.add c
 File.open(oname,'w'){|f|f.write h.dump}

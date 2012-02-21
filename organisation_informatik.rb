@@ -17,6 +17,8 @@ stellungen = [
   [ "3142", "Regular", "Post.Doc."],
   [ "3922", "Regular", "Staff"],
   [ "3932", "Regular", "Staff"],
+  [ "3942", "Regular", "Staff"],
+  [ "3952", "Regular", "Staff"],
   [ "4062", "Project", "Staff"],
   [ "4102", "Univ.Prof."],
   [ "4172", "Project", "Prae.Doc."],
@@ -25,7 +27,9 @@ stellungen = [
   [ "4322", "Regular", "Post.Doc."],
   [ "4342", "Ass.Prof."],
   [ "4552", "Univ.Prof."],
-  [ "4562", "Univ.Prof."]
+  [ "4562", "Univ.Prof."],
+  [ "4262", "Regular", "Prae.Doc."],
+  [ "4292", "Regular", "Prae.Doc."]
 ]
 gruppen = [
   [ 'A780', 'Dekanat Informatik'],

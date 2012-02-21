@@ -10,8 +10,8 @@ class SVG
     @svg = File.read(File.expand_path(File.dirname(__FILE__) + '/svg.template'))
   end
 
-  def dump
-    (@svg % [@defs,@res]).gsub(/\n+/,"\n")
+  def dump(h=100,w=100)
+    (@svg % [h,w,@defs,@res]).gsub(/\n+/,"\n")
   end  
 
   def add_group(nid,options={})
