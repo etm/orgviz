@@ -338,13 +338,13 @@ orbits.each do |o|
   orbitid = 'o' + o[5].to_s
   orbitrelation = 'f'+ o[6].to_s + ' t'+ o[7].to_s
   s.add_orbit(center_x,center_y,o[1],o[2],radius,o[4], :class=> o[3].to_s + ' connect'+ ' ' + orbitrelation, :id => orbitid)
-  maxheight = my + radius + o[4] if maxheight < my + radius + o[4]
+  maxheight = my + radius + o[4] + 2 * orbitgap if maxheight < my + radius + o[4] + 2 * orbitgap 
 end
 
 subjectintensity = {}
 maxsubjectintensity = 0
 subjects = []
-gw.subjects.each do |u|
+gw.subjects.sort_by{|u| u.shortid}.each do |u|
   si = SVG.new
   si.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5

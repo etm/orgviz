@@ -269,7 +269,7 @@ posx[:role] = posx[:role] - maxtextrolewidth
 subjectintensity = {}
 maxsubjectintensity = 0
 subjects = []
-gw.subjects.each do |u|
+gw.subjects.sort_by{|u| u.shortid}.each do |u|
   si = SVG.new
   si.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
     subjectheadradius = 1.5
