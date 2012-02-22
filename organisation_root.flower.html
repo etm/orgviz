@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Orbitflower</title>
+    <title>OrbitFlower</title>
     <style media="screen" type="text/css">
       .unit {
         fill: #729fcf;
@@ -46,14 +46,15 @@
       .role circle.highlight, .unit circle.highlight {
         stroke: #a40000;
       }
-      .subject:hover text.labeltext {
+      .subject:hover .labeltext {
         fill:#a40000;
+        color:#a40000;
       }
-      .subject.highlightrole text.labeltext {
-        fill:#ad7fa8;
+      .subject.highlightrole .labeltext {
+        color:#ad7fa8;
       }
-      .subject.highlightunit text.labeltext {
-        fill:#729fcf;
+      .subject.highlightunit .labeltext {
+        color:#729fcf;
       }
       .subject.highlightrole .subjecticon {
         stroke:#ad7fa8;
@@ -149,6 +150,9 @@
         stroke: #ffffff;
         stroke-width:2.9;
       }
+      .activefilter {
+        fill: #a40000;
+      }
     </style>
     <script type="text/javascript" src="helpers/jquery-min.js"></script>
     <script type="text/javascript" src="helpers/jquery.svgdom.js"></script>
@@ -160,6 +164,7 @@
     <script type="text/javascript">
     </script>
     <script type="text/javascript">
+      var filter = '';
       $(document).ready(function() {
         $('#usercolumn').resizable({
           handles: { 'w' : '#handle2'},
@@ -230,6 +235,32 @@
         toggle(togglers,'highlight');
         toggle($(nid).find('.subjecticon'),'highlight');
       }
+      function ur_filtertoggle(nid){
+        var subjects = [];
+        $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+          var res = $(b).attr('class').match(/(s\d+ )*(s\d+)/);
+              res = res[0].split(' ');
+          subjects = _.union(subjects,res);
+        });
+        subjects = _.uniq(subjects);
+        subjects = _.map(subjects, function(d){ return '#' + d; });
+        $.each($('.subject'),function(a,d){
+          $(d).removeClass('hidden');
+        });
+        $.each($('.activefilter'),function(a,d){
+          $(d).removeClass('activefilter');
+        });
+        if (filter == $(nid).attr('id')) {
+          filter = '';
+        } else {  
+          filter = $(nid).attr('id');
+          $('#' + filter + '_text').addClass('activefilter');
+          var allsubjects = _.map($('.subject'), function(d){ return '#' + $(d).attr('id'); });
+          $.each(_.difference(allsubjects,subjects),function(a,d){
+            $(d).addClass('hidden');
+          });
+        }  
+      }
       function ur_relationstoggle(nid){
         relationstoggle();
         subjectnumberstoggle();
@@ -260,9 +291,10 @@
   </head>
   <body>
 <div class="tabbed rest"><table class="tabbar"><tbody><tr><td class="tabbefore"></td>
-<td class="tab" id="tabgraph"><h1>Orbitflower</h1></td>
+<td class="tab" id="tabgraph"><h1>OrbitFlower</h1></td>
 <td class="tabbehind"></td></tr></tbody></table>
-<table class="tabbelow columns"><tbody><tr><td id="graphcolumn"><div class="column"><svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='190.312684489343' height='190.312684489343'>
+<table class="tabbelow columns"><tbody><tr><td id="graphcolumn"><div class="column"><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='190.312684489343' height='200.312684489343'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
@@ -279,78 +311,78 @@
   <path d="M 62.5440059145442 62.5440059145442 L 46.2805499472536 46.2805499472536 A 10 10 0 0 1 46.6905303728715 32.5828688971041 A 82.6563422446714 82.6563422446714 0 0 1 109.257293376365 15.8181552772886 A 10 10 0 0 1 116.461187365079 27.4757048268458 L 110.508349327721 49.6919988314944" class="unit connect fu3 tu5" id="o5"/>
   <path d="M 49.6919988314944 84.8043351616216 L 22.6460756954005 77.557401898751 A 10 10 0 0 1 16.1197733109813 65.478364336845 A 87.6563422446714 87.6563422446714 0 0 1 65.4783643368449 16.1197733109813 A 10 10 0 0 1 77.557401898751 22.6460756954005 L 84.8043351616216 49.6919988314944" class="unit connect fu4 tu6" id="o6"/>
   <path d="M 62.5440059145442 62.5440059145442 L 39.2094821353881 39.2094821353882 A 10 10 0 0 1 39.5769675929209 25.4622704781941 A 92.6563422446714 92.6563422446714 0 0 1 184.05159201224 64.1741294181403 A 10 10 0 0 1 177.496237925388 76.2633066732384 L 145.620685657848 84.8043351616216" class="unit connect fu5 tu1" id="o1"/>
-<g id='u1' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u1' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="145.620685657848" cy="84.8043351616216" r="8"/>
   <text x='145.620685657848' y='84.8043351616216' class='subjecticon number'><tspan class='normal' x='145.620685657848' y='87.1843351616215'>0</tspan><tspan class='special inactive' x='145.620685657848' y='87.1843351616215'></tspan></text>
 </g>
   <text x='156.348092268161' y='85.7337828008014' class='right btext'>B</text>
-  <text x='156.348092268161' y='85.7337828008014' class='right labeltext'>B</text>
-<g id='u2' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='156.348092268161' y='85.7337828008014' class='right labeltext' id="u1_text">B</text>
+<g id='u2' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="132.768678574798" cy="62.5440059145442" r="8"/>
   <text x='132.768678574798' y='62.5440059145442' class='subjecticon number'><tspan class='normal' x='132.768678574798' y='64.9240059145442'>0</tspan><tspan class='special inactive' x='132.768678574798' y='64.9240059145442'></tspan></text>
 </g>
   <text x='141.425532824291' y='53.8871516650518' class='right btext'>C</text>
-  <text x='141.425532824291' y='53.8871516650518' class='right labeltext'>C</text>
-<g id='u3' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='141.425532824291' y='53.8871516650518' class='right labeltext' id="u2_text">C</text>
+<g id='u3' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="110.508349327721" cy="49.6919988314944" r="8"/>
   <text x='110.508349327721' y='49.6919988314944' class='subjecticon number'><tspan class='normal' x='110.508349327721' y='52.0719988314944'>0</tspan><tspan class='special inactive' x='110.508349327721' y='52.0719988314944'></tspan></text>
 </g>
   <text x='115.578901688541' y='38.9645922211819' class='right btext'>A</text>
-  <text x='115.578901688541' y='38.9645922211819' class='right labeltext'>A</text>
-<g id='u4' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='115.578901688541' y='38.9645922211819' class='right labeltext' id="u3_text">A</text>
+<g id='u4' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="84.8043351616216" cy="49.6919988314944" r="8"/>
   <text x='84.8043351616216' y='49.6919988314944' class='subjecticon number'><tspan class='normal' x='84.8043351616216' y='52.0719988314944'>0</tspan><tspan class='special inactive' x='84.8043351616216' y='52.0719988314944'></tspan></text>
 </g>
   <text x='79.7337828008014' y='38.9645922211819' class='left btext'>D</text>
-  <text x='79.7337828008014' y='38.9645922211819' class='left labeltext'>D</text>
-<g id='u5' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='79.7337828008014' y='38.9645922211819' class='left labeltext' id="u4_text">D</text>
+<g id='u5' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="62.5440059145442" cy="62.5440059145442" r="8"/>
   <text x='62.5440059145442' y='62.5440059145442' class='subjecticon number'><tspan class='normal' x='62.5440059145442' y='64.9240059145442'>0</tspan><tspan class='special inactive' x='62.5440059145442' y='64.9240059145442'></tspan></text>
 </g>
   <text x='53.8871516650518' y='59.8871516650519' class='left btext'>J</text>
-  <text x='53.8871516650518' y='59.8871516650519' class='left labeltext'>J</text>
-<g id='u6' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='53.8871516650518' y='59.8871516650519' class='left labeltext' id="u5_text">J</text>
+<g id='u6' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="49.6919988314944" cy="84.8043351616216" r="8"/>
   <text x='49.6919988314944' y='84.8043351616216' class='subjecticon number'><tspan class='normal' x='49.6919988314944' y='87.1843351616216'>0</tspan><tspan class='special inactive' x='49.6919988314944' y='87.1843351616216'></tspan></text>
 </g>
   <text x='38.9645922211819' y='85.7337828008014' class='left btext'>E</text>
-  <text x='38.9645922211819' y='85.7337828008014' class='left labeltext'>E</text>
-<g id='u7' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='38.9645922211819' y='85.7337828008014' class='left labeltext' id="u6_text">E</text>
+<g id='u7' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="49.6919988314944" cy="110.508349327721" r="8"/>
   <text x='49.6919988314944' y='110.508349327721' class='subjecticon number'><tspan class='normal' x='49.6919988314944' y='112.888349327721'>0</tspan><tspan class='special inactive' x='49.6919988314944' y='112.888349327721'></tspan></text>
 </g>
   <text x='38.9645922211819' y='118.528901688541' class='left btext'>F</text>
-  <text x='38.9645922211819' y='118.528901688541' class='left labeltext'>F</text>
-<g id='u8' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='38.9645922211819' y='118.528901688541' class='left labeltext' id="u7_text">F</text>
+<g id='u8' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="62.5440059145442" cy="132.768678574798" r="8"/>
   <text x='62.5440059145442' y='132.768678574798' class='subjecticon number'><tspan class='normal' x='62.5440059145442' y='135.148678574798'>0</tspan><tspan class='special inactive' x='62.5440059145442' y='135.148678574798'></tspan></text>
 </g>
   <text x='53.8871516650518' y='150.325532824291' class='left btext'>H</text>
-  <text x='53.8871516650518' y='150.325532824291' class='left labeltext'>H</text>
-<g id='u9' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+  <text x='53.8871516650518' y='150.325532824291' class='left labeltext' id="u8_text">H</text>
+<g id='u9' onclick="ur_filtertoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='unit' cx="84.8043351616216" cy="145.620685657848" r="8"/>
   <text x='84.8043351616216' y='145.620685657848' class='subjecticon number'><tspan class='normal' x='84.8043351616216' y='148.000685657848'>0</tspan><tspan class='special inactive' x='84.8043351616216' y='148.000685657848'></tspan></text>
 </g>
   <text x='79.7337828008014' y='165.248092268161' class='left btext'>G</text>
-  <text x='79.7337828008014' y='165.248092268161' class='left labeltext'>G</text>
-<g id='r1' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <text x='79.7337828008014' y='165.248092268161' class='left labeltext' id="u9_text">G</text>
+<g id='r1' onclick="ur_filtertoggle(this)" class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="110.508349327721" cy="145.620685657848" r="8"/>
   <text x='110.508349327721' y='145.620685657848' class='subjecticon number'><tspan class='normal' x='110.508349327721' y='148.000685657848'>0</tspan><tspan class='special inactive' x='110.508349327721' y='148.000685657848'></tspan></text>
 </g>
   <text x='115.578901688541' y='165.248092268161' class='right btext'>X</text>
-  <text x='115.578901688541' y='165.248092268161' class='right labeltext'>X</text>
-<g id='r2' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <text x='115.578901688541' y='165.248092268161' class='right labeltext' id="r1_text">X</text>
+<g id='r2' onclick="ur_filtertoggle(this)" class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="132.768678574799" cy="132.768678574798" r="8"/>
   <text x='132.768678574799' y='132.768678574798' class='subjecticon number'><tspan class='normal' x='132.768678574799' y='135.148678574798'>0</tspan><tspan class='special inactive' x='132.768678574799' y='135.148678574798'></tspan></text>
 </g>
   <text x='141.425532824291' y='144.375532824291' class='right btext'>S</text>
-  <text x='141.425532824291' y='144.375532824291' class='right labeltext'>S</text>
-<g id='r3' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+  <text x='141.425532824291' y='144.375532824291' class='right labeltext' id="r2_text">S</text>
+<g id='r3' onclick="ur_filtertoggle(this)" class="role" onmouseover="ur_relationstoggle(this)" onmouseout="ur_relationstoggle(this)">
   <circle class='role' cx="145.620685657848" cy="110.508349327721" r="8"/>
   <text x='145.620685657848' y='110.508349327721' class='subjecticon number'><tspan class='normal' x='145.620685657848' y='112.888349327721'>0</tspan><tspan class='special inactive' x='145.620685657848' y='112.888349327721'></tspan></text>
 </g>
   <text x='156.348092268161' y='118.528901688541' class='right btext'>T</text>
-  <text x='156.348092268161' y='118.528901688541' class='right labeltext'>T</text>
+  <text x='156.348092268161' y='118.528901688541' class='right labeltext' id="r3_text">T</text>
 </svg></div></td>
 <td class="ui-resizable" id="usercolumn"><span class="ui-resizable-handle ui-resizable-w" id="handle2">drag to resize</span>
 <div class="column"></div></td></tr></tbody></table></div>
