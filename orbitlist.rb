@@ -90,11 +90,6 @@ h.add_css '.role', <<-end
   stroke-width:1.5;
   cursor: pointer;
 end
-h.add_css '.plainwhite', <<-end
-  fill: #ffffff;
-  stroke: none;
-end
-
 h.add_css '.subject', <<-end
   cursor: pointer;
 end
@@ -127,14 +122,15 @@ end
 h.add_css '.role rect.highlight, .unit rect.highlight', <<-end
   stroke: #a40000;
 end
-h.add_css '.subject:hover text.labeltext', <<-end
+h.add_css '.subject:hover .labeltext', <<-end
   fill:#a40000;
+  color:#a40000;
 end
-h.add_css '.subject.highlightrole text.labeltext', <<-end
-  fill:#ad7fa8;
+h.add_css '.subject.highlightrole .labeltext', <<-end
+  color:#ad7fa8;
 end
-h.add_css '.subject.highlightunit text.labeltext', <<-end
-  fill:#729fcf;
+h.add_css '.subject.highlightunit .labeltext', <<-end
+  color:#729fcf;
 end
 h.add_css '.subject.highlightrole .subjecticon', <<-end
   stroke:#ad7fa8;
@@ -225,6 +221,13 @@ end
 h.add_css '.subjecticon.number .inactive', <<-end
   visibility:hidden;
 end
+h.add_css '.plainwhite', <<-end
+  fill: #ffffff;
+  stroke: none;
+end
+h.add_css '.activefilter', <<-end
+  fill: #a40000;
+end
 
 s = SVG.new
 
@@ -270,15 +273,21 @@ subjectintensity = {}
 maxsubjectintensity = 0
 subjects = []
 gw.subjects.sort_by{|u| u.shortid}.each do |u|
-  si = SVG.new
-  si.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
-    subjectheadradius = 1.5
-    x,y = si.add_subject_icon(3,2,'subjecticon',subjectheadradius)
-    si.add_text(x+textgap,y, :cls => 'labeltext') do
-      u.shortid
-    end
+  subjects << h.add_tag('table', :id => u.id, :class=>'subject', :onmouseover=>'s_relationstoggle(this)', :onmouseout=>'s_relationstoggle(this)') do
+    h.add_tag 'tbody' do
+      h.add_tag 'tr' do
+        h.add_tag 'td' do
+          subjectheadradius = 2.0
+          si = SVG.new
+          si.add_subject_icon(4,1,'subjecticon',subjectheadradius)
+          si.dump(8,12)
+        end
+        h.add_tag 'td', :class => 'labeltext' do
+          u.shortid
+        end
+      end  
+    end  
   end
-  subjects << h.add_tag('div'){ si.dump(150,11) }
 
   u.relations.each do |r|
     x1 = posx[:unit] + maxtextunitwidth
@@ -311,7 +320,7 @@ end
 gw.nodes.each do |n|
   n.x = posx[n.type]
   textposy = n.y + lineheight - textgap / 2 - lineheight * 0.2
-  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
+  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)',:onclick=>'ur_filtertoggle(this)') do
     twidth = n.type == :unit ? maxtextunitwidth : maxtextrolewidth
     ### weisses 4eck damit wenn die maus im zwischenraum zwischen den nodes, die relations nicht flackern
     s.add_rectangle(n.x,n.y-ygap/2,1,twidth,lineheight+ygap,'plainwhite')
@@ -324,10 +333,10 @@ gw.nodes.each do |n|
       s.add_subject(n.x,n.y,n.numsubjects,'subjecticon','number','normal','special inactive')
       tgap = textgap + subjectsymbolwidth
     end
-    s.add_text(n.x + tgap, textposy, :cls => 'btext') do
+    s.add_text n.x + tgap, textposy, :cls => 'btext' do
       n.id
     end
-    s.add_text(n.x + tgap, textposy,:cls => 'labeltext') do
+    s.add_text n.x + tgap, textposy,:cls => 'labeltext', :id => n.shortid + '_text' do
       n.id
     end
   end  

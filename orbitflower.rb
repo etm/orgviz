@@ -225,14 +225,15 @@ end
 h.add_css '.role circle.highlight, .unit circle.highlight', <<-end
   stroke: #a40000;
 end
-h.add_css '.subject:hover text.labeltext', <<-end
+h.add_css '.subject:hover .labeltext', <<-end
   fill:#a40000;
+  color:#a40000;
 end
-h.add_css '.subject.highlightrole text.labeltext', <<-end
-  fill:#ad7fa8;
+h.add_css '.subject.highlightrole .labeltext', <<-end
+  color:#ad7fa8;
 end
-h.add_css '.subject.highlightunit text.labeltext', <<-end
-  fill:#729fcf;
+h.add_css '.subject.highlightunit .labeltext', <<-end
+  color:#729fcf;
 end
 h.add_css '.subject.highlightrole .subjecticon', <<-end
   stroke:#ad7fa8;
@@ -328,6 +329,9 @@ h.add_css '.plainwhite', <<-end
   stroke: #ffffff;
   stroke-width:2.9;
 end
+h.add_css '.activefilter', <<-end
+  fill: #a40000;
+end
 
 s = SVG.new
 
@@ -345,15 +349,21 @@ subjectintensity = {}
 maxsubjectintensity = 0
 subjects = []
 gw.subjects.sort_by{|u| u.shortid}.each do |u|
-  si = SVG.new
-  si.add_group(u.id,:class=>'subject',:onmouseover=>'s_relationstoggle(this)',:onmouseout=>'s_relationstoggle(this)') do
-    subjectheadradius = 1.5
-    x,y = si.add_subject_icon(3,2,'subjecticon',subjectheadradius)
-    si.add_text(x+textgap, y, :cls => 'labeltext') do
-      u.shortid
-    end
+  subjects << h.add_tag('table', :id => u.id, :class=>'subject', :onmouseover=>'s_relationstoggle(this)', :onmouseout=>'s_relationstoggle(this)') do
+    h.add_tag 'tbody' do
+      h.add_tag 'tr' do
+        h.add_tag 'td' do
+          subjectheadradius = 2.0
+          si = SVG.new
+          si.add_subject_icon(4,1,'subjecticon',subjectheadradius)
+          si.dump(8,12)
+        end
+        h.add_tag 'td', :class => 'labeltext' do
+          u.shortid
+        end
+      end  
+    end  
   end
-  subjects << h.add_tag('div'){ si.dump(150,11) }
 
   u.relations.each do |r|
     x1,y1 = SVG::circle_point(center_x,center_y,radius,r.unit.angle)
@@ -381,7 +391,7 @@ end
 gw.nodes.each do |n|
   x,y = SVG::circle_point(center_x,center_y,radius,n.angle)
 
-  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)') do
+  s.add_group(n.shortid,:class=>n.type,:onmouseover=>'ur_relationstoggle(this)',:onmouseout=>'ur_relationstoggle(this)',:onclick=>'ur_filtertoggle(this)') do
     s.add_circle x, y, n.radius, n.type
     s.add_text(x, y, :cls => 'subjecticon' + ' ' + 'number') do
       maxheight = y + n.theight * 0.2 if maxheight < y + n.theight * 0.2
@@ -392,7 +402,7 @@ gw.nodes.each do |n|
   s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' btext' do
     n.id
   end
-  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext' do
+  s.add_text n.text_x, n.text_y, :cls => n.text_cls + ' labeltext', :id => n.shortid + '_text' do
     n.id
   end
   maxheight = n.text_y if maxheight < n.text_y

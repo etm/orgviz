@@ -16,10 +16,6 @@
         stroke-width:1.5;
         cursor: pointer;
       }
-      .plainwhite {
-        fill: #ffffff;
-        stroke: none;
-      }
       .subject {
         cursor: pointer;
       }
@@ -52,14 +48,15 @@
       .role rect.highlight, .unit rect.highlight {
         stroke: #a40000;
       }
-      .subject:hover text.labeltext {
+      .subject:hover .labeltext {
         fill:#a40000;
+        color:#a40000;
       }
-      .subject.highlightrole text.labeltext {
-        fill:#ad7fa8;
+      .subject.highlightrole .labeltext {
+        color:#ad7fa8;
       }
-      .subject.highlightunit text.labeltext {
-        fill:#729fcf;
+      .subject.highlightunit .labeltext {
+        color:#729fcf;
       }
       .subject.highlightrole .subjecticon {
         stroke:#ad7fa8;
@@ -149,6 +146,13 @@
       }
       .subjecticon.number .inactive {
         visibility:hidden;
+      }
+      .plainwhite {
+        fill: #ffffff;
+        stroke: none;
+      }
+      .activefilter {
+        fill: #a40000;
       }
       .relation.u4.r3.s112 {
         stroke-width: 0.763636363636364;
@@ -649,6 +653,7 @@
     <script type="text/javascript">
     </script>
     <script type="text/javascript">
+      var filter = '';
       $(document).ready(function() {
         $('#usercolumn').resizable({
           handles: { 'w' : '#handle2'},
@@ -718,6 +723,32 @@
         changetspans(tspans,'1','');
         toggle(togglers,'highlight');
         toggle($(nid).find('.subjecticon'),'highlight');
+      }
+      function ur_filtertoggle(nid){
+        var subjects = [];
+        $.each($('.relation.' + $(nid).attr('id')),function(a,b){
+          var res = $(b).attr('class').match(/(s\d+ )*(s\d+)/);
+              res = res[0].split(' ');
+          subjects = _.union(subjects,res);
+        });
+        subjects = _.uniq(subjects);
+        subjects = _.map(subjects, function(d){ return '#' + d; });
+        $.each($('.subject'),function(a,d){
+          $(d).removeClass('hidden');
+        });
+        $.each($('.activefilter'),function(a,d){
+          $(d).removeClass('activefilter');
+        });
+        if (filter == $(nid).attr('id')) {
+          filter = '';
+        } else {  
+          filter = $(nid).attr('id');
+          $('#' + filter + '_text').addClass('activefilter');
+          var allsubjects = _.map($('.subject'), function(d){ return '#' + $(d).attr('id'); });
+          $.each(_.difference(allsubjects,subjects),function(a,d){
+            $(d).addClass('hidden');
+          });
+        }  
       }
       function ur_relationstoggle(nid){
         relationstoggle();
@@ -836,1717 +867,1483 @@
   <path d="M 283.8 191.55 H 293.8 C 346.3 191.55 326.3 52.25 378.8 52.25 H 388.8 " class="relation u10 r3 s96 s30"/>
   <path d="M 283.8 12.45 H 293.8 C 346.3 12.45 326.3 72.15 378.8 72.15 H 388.8 " class="relation u1 r4 s24 s19 s73 s7 s20"/>
   <path d="M 283.8 171.65 H 293.8 C 346.3 171.65 326.3 111.95 378.8 111.95 H 388.8 " class="relation u9 r6 s42 s62 s63 s82 s34 s55 s36 s85 s27"/>
-<g id='u1' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u1' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="3" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.0833333333333333' x="70" y="5" width="213.8" height="14.9"/>
   <path d="M 283.8 5 L 288.8 16 A 14 14 0 0 1 278.8 16 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="5" r="3"/>
   <text x='283.8' y='15' class='subjecticon number'><tspan class='normal' x='283.8' y='15'>5</tspan><tspan class='special inactive' x='283.8' y='15'></tspan></text>
   <text x='73' y='15.92' class='btext'>Studienservicecenter Informatik</text>
-  <text x='73' y='15.92' class='labeltext'>Studienservicecenter Informatik</text>
+  <text x='73' y='15.92' class='labeltext' id="u1_text">Studienservicecenter Informatik</text>
 </g>
-<g id='u2' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u2' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="22.9" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.0666666666666667' x="70" y="24.9" width="213.8" height="14.9"/>
   <path d="M 283.8 24.9 L 288.8 35.9 A 14 14 0 0 1 278.8 35.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="24.9" r="3"/>
   <text x='283.8' y='34.9' class='subjecticon number'><tspan class='normal' x='283.8' y='34.9'>4</tspan><tspan class='special inactive' x='283.8' y='34.9'></tspan></text>
   <text x='73' y='35.82' class='btext'>Dekanat Informatik</text>
-  <text x='73' y='35.82' class='labeltext'>Dekanat Informatik</text>
+  <text x='73' y='35.82' class='labeltext' id="u2_text">Dekanat Informatik</text>
 </g>
-<g id='u3' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u3' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="42.8" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.1' x="70" y="44.8" width="213.8" height="14.9"/>
   <path d="M 283.8 44.8 L 288.8 55.8 A 14 14 0 0 1 278.8 55.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="44.8" r="3"/>
   <text x='283.8' y='54.8' class='subjecticon number'><tspan class='normal' x='283.8' y='54.8'>6</tspan><tspan class='special inactive' x='283.8' y='54.8'></tspan></text>
   <text x='73' y='55.72' class='btext'>Future Communication</text>
-  <text x='73' y='55.72' class='labeltext'>Future Communication</text>
+  <text x='73' y='55.72' class='labeltext' id="u3_text">Future Communication</text>
 </g>
-<g id='u4' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u4' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="62.7" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.3' x="70" y="64.7" width="213.8" height="14.9"/>
   <path d="M 283.8 64.7 L 288.8 75.7 A 14 14 0 0 1 278.8 75.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="64.7" r="3"/>
   <text x='283.8' y='74.7' class='subjecticon number'><tspan class='normal' x='283.8' y='74.7'>18</tspan><tspan class='special inactive' x='283.8' y='74.7'></tspan></text>
   <text x='73' y='75.62' class='btext'>Theory and Applications of Algorithms</text>
-  <text x='73' y='75.62' class='labeltext'>Theory and Applications of Algorithms</text>
+  <text x='73' y='75.62' class='labeltext' id="u4_text">Theory and Applications of Algorithms</text>
 </g>
-<g id='u5' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u5' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="82.6" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.233333333333333' x="70" y="84.6" width="213.8" height="14.9"/>
   <path d="M 283.8 84.6 L 288.8 95.6 A 14 14 0 0 1 278.8 95.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="84.6" r="3"/>
   <text x='283.8' y='94.6' class='subjecticon number'><tspan class='normal' x='283.8' y='94.6'>14</tspan><tspan class='special inactive' x='283.8' y='94.6'></tspan></text>
   <text x='73' y='95.52' class='btext'>Scientific Computing</text>
-  <text x='73' y='95.52' class='labeltext'>Scientific Computing</text>
+  <text x='73' y='95.52' class='labeltext' id="u5_text">Scientific Computing</text>
 </g>
-<g id='u6' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u6' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="102.5" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.15' x="70" y="104.5" width="213.8" height="14.9"/>
   <path d="M 283.8 104.5 L 288.8 115.5 A 14 14 0 0 1 278.8 115.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="104.5" r="3"/>
   <text x='283.8' y='114.5' class='subjecticon number'><tspan class='normal' x='283.8' y='114.5'>9</tspan><tspan class='special inactive' x='283.8' y='114.5'></tspan></text>
   <text x='73' y='115.42' class='btext'>Software Architectures</text>
-  <text x='73' y='115.42' class='labeltext'>Software Architectures</text>
+  <text x='73' y='115.42' class='labeltext' id="u6_text">Software Architectures</text>
 </g>
-<g id='u7' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u7' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="122.4" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.1' x="70" y="124.4" width="213.8" height="14.9"/>
   <path d="M 283.8 124.4 L 288.8 135.4 A 14 14 0 0 1 278.8 135.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="124.4" r="3"/>
   <text x='283.8' y='134.4' class='subjecticon number'><tspan class='normal' x='283.8' y='134.4'>6</tspan><tspan class='special inactive' x='283.8' y='134.4'></tspan></text>
   <text x='73' y='135.32' class='btext'>Fachdidaktik</text>
-  <text x='73' y='135.32' class='labeltext'>Fachdidaktik</text>
+  <text x='73' y='135.32' class='labeltext' id="u7_text">Fachdidaktik</text>
 </g>
-<g id='u8' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u8' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="142.3" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.216666666666667' x="70" y="144.3" width="213.8" height="14.9"/>
   <path d="M 283.8 144.3 L 288.8 155.3 A 14 14 0 0 1 278.8 155.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="144.3" r="3"/>
   <text x='283.8' y='154.3' class='subjecticon number'><tspan class='normal' x='283.8' y='154.3'>13</tspan><tspan class='special inactive' x='283.8' y='154.3'></tspan></text>
   <text x='73' y='155.22' class='btext'>Entertainment Computing</text>
-  <text x='73' y='155.22' class='labeltext'>Entertainment Computing</text>
+  <text x='73' y='155.22' class='labeltext' id="u8_text">Entertainment Computing</text>
 </g>
-<g id='u9' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u9' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="162.2" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.266666666666667' x="70" y="164.2" width="213.8" height="14.9"/>
   <path d="M 283.8 164.2 L 288.8 175.2 A 14 14 0 0 1 278.8 175.2 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="164.2" r="3"/>
   <text x='283.8' y='174.2' class='subjecticon number'><tspan class='normal' x='283.8' y='174.2'>16</tspan><tspan class='special inactive' x='283.8' y='174.2'></tspan></text>
   <text x='73' y='175.12' class='btext'>Multimedia Information Systems</text>
-  <text x='73' y='175.12' class='labeltext'>Multimedia Information Systems</text>
+  <text x='73' y='175.12' class='labeltext' id="u9_text">Multimedia Information Systems</text>
 </g>
-<g id='u10' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u10' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="182.1" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.266666666666667' x="70" y="184.1" width="213.8" height="14.9"/>
   <path d="M 283.8 184.1 L 288.8 195.1 A 14 14 0 0 1 278.8 195.1 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="184.1" r="3"/>
   <text x='283.8' y='194.1' class='subjecticon number'><tspan class='normal' x='283.8' y='194.1'>16</tspan><tspan class='special inactive' x='283.8' y='194.1'></tspan></text>
   <text x='73' y='195.02' class='btext'>Knowledge Engineering</text>
-  <text x='73' y='195.02' class='labeltext'>Knowledge Engineering</text>
+  <text x='73' y='195.02' class='labeltext' id="u10_text">Knowledge Engineering</text>
 </g>
-<g id='u11' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u11' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="202.0" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.0333333333333333' x="70" y="204.0" width="213.8" height="14.9"/>
   <path d="M 283.8 204.0 L 288.8 215.0 A 14 14 0 0 1 278.8 215.0 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="204.0" r="3"/>
   <text x='283.8' y='214.0' class='subjecticon number'><tspan class='normal' x='283.8' y='214.0'>2</tspan><tspan class='special inactive' x='283.8' y='214.0'></tspan></text>
   <text x='73' y='214.92' class='btext'>Bioinformatics and Computational Biology</text>
-  <text x='73' y='214.92' class='labeltext'>Bioinformatics and Computational Biology</text>
+  <text x='73' y='214.92' class='labeltext' id="u11_text">Bioinformatics and Computational Biology</text>
 </g>
-<g id='u12' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u12' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="221.9" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.116666666666667' x="70" y="223.9" width="213.8" height="14.9"/>
   <path d="M 283.8 223.9 L 288.8 234.9 A 14 14 0 0 1 278.8 234.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="223.9" r="3"/>
   <text x='283.8' y='233.9' class='subjecticon number'><tspan class='normal' x='283.8' y='233.9'>7</tspan><tspan class='special inactive' x='283.8' y='233.9'></tspan></text>
   <text x='73' y='234.82' class='btext'>Data Analytics and Computing</text>
-  <text x='73' y='234.82' class='labeltext'>Data Analytics and Computing</text>
+  <text x='73' y='234.82' class='labeltext' id="u12_text">Data Analytics and Computing</text>
 </g>
-<g id='u13' onmouseout="ur_relationstoggle(this)" class="unit" onmouseover="ur_relationstoggle(this)">
+<g id='u13' class="unit" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="70" y="241.8" width="213.8" height="19.9"/>
   <rect class='unit' fill-opacity='0.216666666666667' x="70" y="243.8" width="213.8" height="14.9"/>
   <path d="M 283.8 243.8 L 288.8 254.8 A 14 14 0 0 1 278.8 254.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="283.8" cy="243.8" r="3"/>
   <text x='283.8' y='253.8' class='subjecticon number'><tspan class='normal' x='283.8' y='253.8'>13</tspan><tspan class='special inactive' x='283.8' y='253.8'></tspan></text>
   <text x='73' y='254.72' class='btext'>Workflow Systems and Technology</text>
-  <text x='73' y='254.72' class='labeltext'>Workflow Systems and Technology</text>
+  <text x='73' y='254.72' class='labeltext' id="u13_text">Workflow Systems and Technology</text>
 </g>
-<g id='r1' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r1' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="3" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.0166666666666667' x="388.8" y="5" width="84.91" height="14.9"/>
   <path d="M 388.8 5 L 393.8 16 A 14 14 0 0 1 383.8 16 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="5" r="3"/>
   <text x='388.8' y='15' class='subjecticon number'><tspan class='normal' x='388.8' y='15'>1</tspan><tspan class='special inactive' x='388.8' y='15'></tspan></text>
   <text x='396.8' y='15.92' class='btext'>Senior Lecturer</text>
-  <text x='396.8' y='15.92' class='labeltext'>Senior Lecturer</text>
+  <text x='396.8' y='15.92' class='labeltext' id="r1_text">Senior Lecturer</text>
 </g>
-<g id='r2' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r2' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="22.9" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.05' x="388.8" y="24.9" width="84.91" height="14.9"/>
   <path d="M 388.8 24.9 L 393.8 35.9 A 14 14 0 0 1 383.8 35.9 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="24.9" r="3"/>
   <text x='388.8' y='34.9' class='subjecticon number'><tspan class='normal' x='388.8' y='34.9'>3</tspan><tspan class='special inactive' x='388.8' y='34.9'></tspan></text>
   <text x='396.8' y='35.82' class='btext'>Ass.Prof.</text>
-  <text x='396.8' y='35.82' class='labeltext'>Ass.Prof.</text>
+  <text x='396.8' y='35.82' class='labeltext' id="r2_text">Ass.Prof.</text>
 </g>
-<g id='r3' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r3' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="42.8" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.316666666666667' x="388.8" y="44.8" width="84.91" height="14.9"/>
   <path d="M 388.8 44.8 L 393.8 55.8 A 14 14 0 0 1 383.8 55.8 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="44.8" r="3"/>
   <text x='388.8' y='54.8' class='subjecticon number'><tspan class='normal' x='388.8' y='54.8'>19</tspan><tspan class='special inactive' x='388.8' y='54.8'></tspan></text>
   <text x='396.8' y='55.72' class='btext'>Univ.Prof.</text>
-  <text x='396.8' y='55.72' class='labeltext'>Univ.Prof.</text>
+  <text x='396.8' y='55.72' class='labeltext' id="r3_text">Univ.Prof.</text>
 </g>
-<g id='r4' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r4' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="62.7" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='1.0' x="388.8" y="64.7" width="84.91" height="14.9"/>
   <path d="M 388.8 64.7 L 393.8 75.7 A 14 14 0 0 1 383.8 75.7 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="64.7" r="3"/>
   <text x='388.8' y='74.7' class='subjecticon number'><tspan class='normal' x='388.8' y='74.7'>60</tspan><tspan class='special inactive' x='388.8' y='74.7'></tspan></text>
   <text x='396.8' y='75.62' class='btext'>Regular</text>
-  <text x='396.8' y='75.62' class='labeltext'>Regular</text>
+  <text x='396.8' y='75.62' class='labeltext' id="r4_text">Regular</text>
 </g>
-<g id='r5' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r5' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="82.6" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.6' x="388.8" y="84.6" width="84.91" height="14.9"/>
   <path d="M 388.8 84.6 L 393.8 95.6 A 14 14 0 0 1 383.8 95.6 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="84.6" r="3"/>
   <text x='388.8' y='94.6' class='subjecticon number'><tspan class='normal' x='388.8' y='94.6'>36</tspan><tspan class='special inactive' x='388.8' y='94.6'></tspan></text>
   <text x='396.8' y='95.52' class='btext'>Project</text>
-  <text x='396.8' y='95.52' class='labeltext'>Project</text>
+  <text x='396.8' y='95.52' class='labeltext' id="r5_text">Project</text>
 </g>
-<g id='r6' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r6' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="102.5" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.866666666666667' x="388.8" y="104.5" width="84.91" height="14.9"/>
   <path d="M 388.8 104.5 L 393.8 115.5 A 14 14 0 0 1 383.8 115.5 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="104.5" r="3"/>
   <text x='388.8' y='114.5' class='subjecticon number'><tspan class='normal' x='388.8' y='114.5'>52</tspan><tspan class='special inactive' x='388.8' y='114.5'></tspan></text>
   <text x='396.8' y='115.42' class='btext'>Prae.Doc.</text>
-  <text x='396.8' y='115.42' class='labeltext'>Prae.Doc.</text>
+  <text x='396.8' y='115.42' class='labeltext' id="r6_text">Prae.Doc.</text>
 </g>
-<g id='r7' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r7' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="122.4" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.05' x="388.8" y="124.4" width="84.91" height="14.9"/>
   <path d="M 388.8 124.4 L 393.8 135.4 A 14 14 0 0 1 383.8 135.4 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="124.4" r="3"/>
   <text x='388.8' y='134.4' class='subjecticon number'><tspan class='normal' x='388.8' y='134.4'>3</tspan><tspan class='special inactive' x='388.8' y='134.4'></tspan></text>
   <text x='396.8' y='135.32' class='btext'>Post.Doc.</text>
-  <text x='396.8' y='135.32' class='labeltext'>Post.Doc.</text>
+  <text x='396.8' y='135.32' class='labeltext' id="r7_text">Post.Doc.</text>
 </g>
-<g id='r8' onmouseout="ur_relationstoggle(this)" class="role" onmouseover="ur_relationstoggle(this)">
+<g id='r8' class="role" onmouseover="ur_relationstoggle(this)" onclick="ur_filtertoggle(this)" onmouseout="ur_relationstoggle(this)">
   <rect class='plainwhite' fill-opacity='1' x="388.8" y="142.3" width="84.91" height="19.9"/>
   <rect class='role' fill-opacity='0.666666666666667' x="388.8" y="144.3" width="84.91" height="14.9"/>
   <path d="M 388.8 144.3 L 393.8 155.3 A 14 14 0 0 1 383.8 155.3 z" class="subjecticon"/>
   <circle class='subjecticon' cx="388.8" cy="144.3" r="3"/>
   <text x='388.8' y='154.3' class='subjecticon number'><tspan class='normal' x='388.8' y='154.3'>40</tspan><tspan class='special inactive' x='388.8' y='154.3'></tspan></text>
   <text x='396.8' y='155.22' class='btext'>Staff</text>
-  <text x='396.8' y='155.22' class='labeltext'>Staff</text>
+  <text x='396.8' y='155.22' class='labeltext' id="r8_text">Staff</text>
 </g>
 </svg></div></td>
 <td class="ui-resizable" id="usercolumn"><span class="ui-resizable-handle ui-resizable-w" id="handle2">drag to resize</span>
-<div class="column"><div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+<div class="column"><table class="subject" onmouseover="s_relationstoggle(this)" id="s28" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s28' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Albert Rafetseder</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Albert Rafetseder</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s38" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s38' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Alexander Bergmayr</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Alexander Bergmayr</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s80" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s80' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Andrea Hess</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Andrea Hess</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s56" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s56' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Andreas Janecek</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Andreas Janecek</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s110" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s110' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Andreas Wöber</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Andreas Wöber</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s35" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s35' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Angelika Wiesinger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Angelika Wiesinger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s117" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s117' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Angelina Vidali</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Angelina Vidali</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s48" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s48' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Axel Kittenberger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Axel Kittenberger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s11" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s11' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Benjamin Kitzinger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Benjamin Kitzinger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s10" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s10' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Bernd Lesser</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Bernd Lesser</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s91" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s91' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Bernhard Gruber</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Bernhard Gruber</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s42" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s42' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Bernhard Haslhofer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Bernhard Haslhofer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s24" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s24' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Brigitte Heichinger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Brigitte Heichinger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s108" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s108' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Christian Cenker</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Christian Cenker</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s62" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s62' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Christian Mader</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Christian Mader</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s86" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s86' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Christoph Czepa</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Christoph Czepa</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s19" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s19' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Claudia Achatz</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Claudia Achatz</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s5" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s5' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Claudia Daniela Müllauer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Claudia Daniela Müllauer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s57" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s57' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Danupon Nanongkai</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Danupon Nanongkai</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s89" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s89' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>David Stezenbach</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">David Stezenbach</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s63" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s63' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Dey-Fuch Chiu</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Dey-Fuch Chiu</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s100" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s100' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Diana Schobl</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Diana Schobl</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s96" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s96' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Dimitris Karagiannis</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Dimitris Karagiannis</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s95" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s95' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Dominik Hofbauer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Dominik Hofbauer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s73" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s73' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Doris Aberham</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Doris Aberham</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s31" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s31' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Eduard Mehofer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Eduard Mehofer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s82" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s82' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Elaheh Momeni Roochi</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Elaheh Momeni Roochi</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s98" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s98' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Elena-Teodora Miron</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Elena-Teodora Miron</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s33" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s33' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Enes Bajrovic</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Enes Bajrovic</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s71" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s71' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Erich Schikuta</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Erich Schikuta</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s116" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s116' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ewa Ciecierska</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ewa Ciecierska</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s46" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s46' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ewald Hellerschmid</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ewald Hellerschmid</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s4" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s4' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ewald Hotop</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ewald Hotop</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s75" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s75' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Florian Metzger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Florian Metzger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s32" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s32' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Franz Staffel</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Franz Staffel</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s1" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s1' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Gabriele Kaiser</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Gabriele Kaiser</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s17" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s17' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Gabriele Uchida</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Gabriele Uchida</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s72" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s72' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Gerald Quirchmayr</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Gerald Quirchmayr</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s60" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s60' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Gerhard Niederbrucker</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Gerhard Niederbrucker</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s61" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s61' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Gerhard Pernecker</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Gerhard Pernecker</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s34" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s34' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Gerhard Sageder</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Gerhard Sageder</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s23" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s23' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Hana Strakova</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Hana Strakova</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s58" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s58' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Hans-Georg Fill</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Hans-Georg Fill</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s78" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s78' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Heinz Achtsnit</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Heinz Achtsnit</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s12" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s12' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Helmut Hlavacs</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Helmut Hlavacs</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s49" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s49' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Helmut Wanek</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Helmut Wanek</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s14" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s14' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Huy Tran</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Huy Tran</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s115" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s115' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ibrahim Elsayed</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ibrahim Elsayed</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s3" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s3' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ioanna Lytra</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ioanna Lytra</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s52" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s52' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ivo Hofacker</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ivo Hofacker</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s106" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s106' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Jamila Baier-Mathews</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Jamila Baier-Mathews</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s81" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s81' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Jan Stankovsky</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Jan Stankovsky</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s6" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s6' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Jasmin Brakmic</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Jasmin Brakmic</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s59" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s59' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Jürgen Mangler</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Jürgen Mangler</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s18" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s18' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Karl Anton Fröschl</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Karl Anton Fröschl</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s40" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s40' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Karl Prikopa</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Karl Prikopa</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s8" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s8' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Karlheinz Wachauer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Karlheinz Wachauer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s7" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s7' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Katharina Funke-Kaiser</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Katharina Funke-Kaiser</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s68" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s68' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Kurt Tutschku</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Kurt Tutschku</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s74" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s74' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ludovit Lifka</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ludovit Lifka</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s13" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s13' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Manfred Mücke</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Manfred Mücke</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s94" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s94' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Manuela Schena</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Manuela Schena</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s2" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s2' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Marcus Hudec</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Marcus Hudec</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s51" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s51' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Marek Lenart</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Marek Lenart</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s67" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s67' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Margit Schwab</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Margit Schwab</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s102" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s102' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Maria Leitner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Maria Leitner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s109" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s109' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Martin Köhler</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Martin Köhler</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s90" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s90' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Martin Paul</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Martin Paul</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s64" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s64' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Martin Polaschek</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Martin Polaschek</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s25" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s25' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Martin Sandrieser</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Martin Sandrieser</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s54" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s54' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Martin Starnberger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Martin Starnberger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s9" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s9' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Martina Löcker</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Martina Löcker</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s70" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s70' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Matej Nezveda</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Matej Nezveda</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s20" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s20' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Melanie Neumeister</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Melanie Neumeister</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s22" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s22' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Michael Moldaschl</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Michael Moldaschl</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s111" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s111' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Michaela Parzer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Michaela Parzer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s84" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s84' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Monika Gregor</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Monika Gregor</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s112" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s112' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Monika Henzinger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Monika Henzinger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s50" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s50' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Monika Hofer-Mozelt</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Monika Hofer-Mozelt</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s37" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s37' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Nadine Klein</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Nadine Klein</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s53" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s53' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Niksa Visic</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Niksa Visic</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s88" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s88' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Patrick Gaubatz</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Patrick Gaubatz</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s41" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s41' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Patrik Burzynski</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Patrik Burzynski</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s104" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s104' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Patrik Hummelbrunner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Patrik Hummelbrunner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s47" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s47' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Peter Brezany</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Peter Brezany</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s55" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s55' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Peter Kalchgruber</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Peter Kalchgruber</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s83" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s83' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Peter Kindermann</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Peter Kindermann</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s65" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s65' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Ramona Bruckner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Ramona Bruckner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s15" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s15' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Reinhold Dunkl</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Reinhold Dunkl</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s103" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s103' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Renate Motschnig</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Renate Motschnig</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s44" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s44' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Rudolf Hürner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Rudolf Hürner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s113" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s113' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Sabri Pllana</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Sabri Pllana</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s77" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s77' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Sebastian Krinninger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Sebastian Krinninger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s16" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s16' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Siegfried Benkner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Siegfried Benkner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s29" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s29' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Simon Tragatschnig</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Simon Tragatschnig</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s39" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s39' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Sonja Kabicher-Fuchs</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Sonja Kabicher-Fuchs</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s36" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s36' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Stefan Schiebeck</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Stefan Schiebeck</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s87" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s87' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Stefan Schulze Grotthoff</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Stefan Schulze Grotthoff</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s85" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s85' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Stefan Zander</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Stefan Zander</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s114" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s114' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Stefanie Rinderle-Ma</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Stefanie Rinderle-Ma</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s66" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s66' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Stephanie Arzberger</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Stephanie Arzberger</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s21" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s21' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Sven Findeiß</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Sven Findeiß</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s101" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s101' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Tanja Schwind</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Tanja Schwind</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s69" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s69' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Thomas Haitzer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Thomas Haitzer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s99" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s99' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Thomas Treutner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Thomas Treutner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s97" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s97' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Tobias Hildebrandt</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Tobias Hildebrandt</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s45" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s45' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Uwe Zdun</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Uwe Zdun</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s76" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s76' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Werner Robitza</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Werner Robitza</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s43" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s43' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Werner Schröttner</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Werner Schröttner</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s79" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s79' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Werner Winiwarter</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Werner Winiwarter</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s26" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s26' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Wilfried Gansterer</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Wilfried Gansterer</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s30" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s30' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Wilfried Grossmann</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Wilfried Grossmann</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s107" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s107' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Wolfgang Klas</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Wolfgang Klas</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s27" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s27' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Wolfgang Philipp</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Wolfgang Philipp</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s105" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s105' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Xiulian Benesch</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Xiulian Benesch</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s92" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s92' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Yohann Pitrey Helpiquet</text>
-</g>
-</svg></div>
-<div><!-- width: -->
-<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='150' height='11'>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Yohann Pitrey Helpiquet</td></tr></tbody></table>
+<table class="subject" onmouseover="s_relationstoggle(this)" id="s93" onmouseout="s_relationstoggle(this)"><tbody><tr><td><!-- width: -->
+<svg id="svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width='8' height='12'>
   <defs>
     <filter id="glow" x="-0.2" width="2" y="-0.1" height="2">
       <feGaussianBlur stdDeviation="0.5" id="feGaussianBlur3794"/>
     </filter>
   </defs>
-<g id='s93' onmouseout="s_relationstoggle(this)" class="subject" onmouseover="s_relationstoggle(this)">
-  <path d="M 3 3.5 L 5.5 9.0 A 6.25 6.25 0 0 1 0.5 9.0 z" class="subjecticon"/>
-  <circle class='subjecticon' cx="3" cy="3.5" r="1.5"/>
-  <text x='8.5' y='9.75' class='labeltext'>Yuriy Kaniovskyi</text>
-</g>
-</svg></div></div></td></tr></tbody></table></div>
+  <path d="M 4 3.0 L 7.33333333333333 10.3333333333333 A 8.66666666666667 8.66666666666667 0 0 1 0.666666666666667 10.3333333333333 z" class="subjecticon"/>
+  <circle class='subjecticon' cx="4" cy="3.0" r="2.0"/>
+</svg></td>
+<td class="labeltext">Yuriy Kaniovskyi</td></tr></tbody></table></div></td></tr></tbody></table></div>
   </body>
 </html>

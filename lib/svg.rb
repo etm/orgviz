@@ -40,6 +40,7 @@ class SVG
     opts = []
     opts << (options[:transform] ? "transform='#{options[:transform]}'" : nil)
     opts << (options[:cls] ? "class='#{options[:cls]}'" : nil)
+    opts << "id=\"#{options[:id]}\"" if options[:id]
     opts.compact!
     @res << "  <text x='#{x}' y='#{y}' #{opts.join(" ")}>"
     @res << yield.to_s.strip
