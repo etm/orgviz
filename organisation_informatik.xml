@@ -355,6 +355,7 @@
     <subject id="Margit Schwab">
       <relation unit="Knowledge Engineering" role="Regular"/>
       <relation unit="Knowledge Engineering" role="Prae.Doc."/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
     </subject>
     <subject id="Kurt Tutschku">
       <relation unit="Future Communication" role="Univ.Prof."/>
