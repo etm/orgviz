@@ -76,7 +76,7 @@ maxtextunitwidth += 2 * textgap + subjectsymbolwidth
 maxtextrolewidth += 2 * textgap + subjectsymbolwidth
 
 ### Zeichnen
-h = HTML.new('Orbitlist')
+h = HTML.new('OrbitList')
 
 h.add_css '.unit', <<-end
   fill: #729fcf;
@@ -340,7 +340,7 @@ c = h.add_tag 'div', :class => "tabbed rest" do
       h.add_tag 'tr' do
         h.add_tag 'td', :class => 'tabbefore'
         h.add_tag 'td', :class => 'tab', :id => 'tabgraph' do
-          h.add_tag('h1'){ 'Orbitlist' }
+          h.add_tag('h1'){ 'OrbitList' }
         end
         h.add_tag 'td', :class => 'tabbehind'
       end

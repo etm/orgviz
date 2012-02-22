@@ -21,7 +21,7 @@ class GraphWorker
         id = ru.attributes['id'].to_s
 
         node = Node.new(id,type,nopts)
-        node.numsubjects = doc.find("count(#{subjects.sub(/\/*$/,'')}/o:relation[@#{type}=\"#{id}\"])").to_i
+        node.numsubjects = doc.find("count(#{subjects.sub(/\/*$/,'')}[o:relation[@#{type}=\"#{id}\"]])").to_i
         @nodes << node
         ru.find('o:parent').each do |pa|
           ru.find("../*[@id=\"#{pa.to_s}\"]").each do |pid|

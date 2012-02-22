@@ -181,7 +181,7 @@ gw.nodes.reverse.each do |n| #{{{
 end   #}}}
 
 ### Draw
-h = HTML.new('Orbitflower')
+h = HTML.new('OrbitFlower')
 
 h.add_css '.unit', <<-end
   fill: #729fcf;
@@ -405,7 +405,7 @@ c = h.add_tag 'div', :class => "tabbed rest" do
       h.add_tag 'tr' do
         h.add_tag 'td', :class => 'tabbefore'
         h.add_tag 'td', :class => 'tab', :id => 'tabgraph' do
-          h.add_tag('h1'){ 'Orbitflower' }
+          h.add_tag('h1'){ 'OrbitFlower' }
         end
         h.add_tag 'td', :class => 'tabbehind'
       end
